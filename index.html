@@ -127,10 +127,77 @@ function openAuth(mode='signup',profileKey=null){
   const profileNote=$('selectedProfileNote');
   if(selectedProfile){profileNote.textContent=`Selected profile: ${selectedProfile.title}. ${selectedProfile.note}`;profileNote.classList.add('show')}
   else{profileNote.textContent='';profileNote.classList.remove('show')}
-  $('authSwitch').innerHTML=mode==='signup'?'Already registered? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Log in</a>':'New to NyumbaLink? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Create account</a>';
+  $('authSwitch').innerHTML=mode==='signup'
+  ? 'Already registered? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Log in</a>'
+  : 'New to NyumbaLink? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Create account</a> · <a href="#" id="forgotPassword" style="color:var(--teal);font-weight:800">Forgot password?</a>';
   $('authNotice').classList.remove('show');showModal('authModal');
   $('switchMode').onclick=e=>{e.preventDefault();openAuth(authMode==='signup'?'login':'signup')};
+  if(mode==='login'){
+  $('forgotPassword').onclick=async e=>{
+    e.preventDefault();
+
+    const email=$('email').value.trim();
+
+    if(!email){
+      notice('authNotice','Enter your email address first.',true);
+      $('email').focus();
+      return;
+    }
+
+    const {error}=await supabase.auth.resetPasswordForEmail(email,{
+      redirectTo:'https://kaanamifivedashboardsreview.vercel.app/?password-recovery=1'
+    });
+
+    if(error){
+      notice('authNotice',error.message,true);
+      return;
+    }
+
+    notice('authNotice','If an account exists for that email, a password reset link has been sent. Check your inbox.');
+  };
 }
+}
+  $('recoveryForm').onsubmit=async e=>{
+  e.preventDefault();
+
+  const password=$('newPassword').value;
+  const confirm=$('confirmPassword').value;
+  const btn=$('recoveryForm').querySelector('button[type="submit"]');
+
+  if(password.length<6){
+    notice('recoveryNotice','Use at least 6 characters.',true);
+    return;
+  }
+
+  if(password!==confirm){
+    notice('recoveryNotice','Passwords do not match.',true);
+    return;
+  }
+
+  btn.disabled=true;
+  btn.textContent='Updating…';
+
+  try{
+    const {error}=await supabase.auth.updateUser({password});
+    if(error)throw error;
+
+    notice('recoveryNotice','Password updated successfully. Please log in with your new password.');
+    $('recoveryForm').reset();
+
+    await supabase.auth.signOut();
+
+    setTimeout(()=>{
+      closeModals();
+      openAuth('login');
+    },1500);
+
+  }catch(err){
+    notice('recoveryNotice',err.message||'Could not update password. Please try again.',true);
+  }finally{
+    btn.disabled=false;
+    btn.textContent='Update password';
+  }
+};
 $('loginBtn').onclick=()=>{selectedProfile=null;openAuth('login')};
 $('gatewayLogin').onclick=()=>{selectedProfile=null;openAuth('login')};
 document.querySelectorAll('[data-profile]').forEach(card=>card.addEventListener('click',()=>openAuth('signup',card.dataset.profile)));
@@ -144,7 +211,20 @@ $('authForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value
   if(result.data.session){currentUser=result.data.user;setTimeout(closeModals,1800)}
 }else{result=await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;currentUser=result.data.user;notice('authNotice','You are now logged in. Your existing account permissions remain unchanged.');setTimeout(closeModals,1000)}await updateAuthUI()}catch(err){notice('authNotice',err.message||'Something went wrong. Please try again.',true)}finally{btn.disabled=false;btn.textContent=authMode==='signup'?'Create account':'Log in'}};
 async function updateAuthUI(){const {data}=await supabase.auth.getUser();currentUser=data.user||null;$('loginBtn').textContent=currentUser?'Account':'Log in';$('signupBtn').textContent=currentUser?'Log out':'Get started';$('signupBtn').onclick=async()=>{if(currentUser){await supabase.auth.signOut();currentUser=null;selectedProfile=null;await updateAuthUI()}else $('profiles').scrollIntoView({behavior:'smooth'})}}
-supabase.auth.onAuthStateChange((_event, session)=>{currentUser=session?.user??null;queueMicrotask(()=>{updateAuthUI()})});updateAuthUI();
+supabase.auth.onAuthStateChange((event,session)=>{
+  currentUser=session?.user??null;
+
+  if(event==='PASSWORD_RECOVERY'){
+    closeModals();
+    showModal('recoveryModal');
+  }
+
+  queueMicrotask(()=>{
+    updateAuthUI();
+  });
+});
+
+updateAuthUI();
 function renderProperties(rows,hasFilters){const root=$('propertyCards');if(!rows.length){root.innerHTML=hasFilters?'<div class="empty"><strong>No homes match those filters yet.</strong><br>Try a higher budget, another area or a different house type. You can also send us a private house request.</div>':'<div class="empty"><strong>No approved homes yet.</strong><br>Check back soon or send us a private house request.</div>';return}root.innerHTML=rows.map(p=>{const photo=Array.isArray(p.photo_urls)&&p.photo_urls.length?p.photo_urls[0]:'';return `<article class="property"><div class="property-img ${photo?'':'photo-placeholder'}" ${photo?`style="background-image:linear-gradient(0deg,#102a4320,transparent),url('${escapeHtml(photo)}')"`:''}>${photo?'':`<span class="photo-note">Genuine property photo not yet supplied</span>`}<span class="tag">NyumbaLink listing</span></div><div class="property-body"><div class="price">${money(p.monthly_rent)} <small>/ month</small></div><h3>${escapeHtml(p.title)}</h3><div class="location">⌖ ${escapeHtml([p.neighbourhood,p.town,p.county].filter(Boolean).join(', '))}</div><div class="meta"><span>⌂ ${escapeHtml(p.property_type)}</span><span>${Number(p.bedrooms)||0} bed</span><span>${Number(p.bathrooms)||0} bath</span></div></div></article>`}).join('')}
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const hiddenPublicPropertyId='6da3eb06-6fef-4a5f-8d81-8f870b5f21c6';
