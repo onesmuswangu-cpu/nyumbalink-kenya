@@ -41,3 +41,9 @@ Scope: read-only schema, policies, function definitions, grants and Supabase Adv
 
 ## Change status
 No SQL, grants, RLS policies, functions, triggers, Auth settings, Storage settings, or live data were changed during this review.
+
+
+## Current integration-branch controls
+- The landlord application form and admin review queue depend on the proposed `landlord_applications` table and `admin_review_landlord_application` RPC.
+- The payment and contact-release UI depends on the proposed payment RPCs in `database/proposals/landlord_and_payment_workflows.sql`.
+- No proposed SQL has been applied to production.
