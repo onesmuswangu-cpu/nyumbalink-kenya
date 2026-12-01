@@ -404,7 +404,7 @@ function notice(id,msg,isError=false){const el=$(id);el.textContent=msg;el.style
 function money(n){return 'KSh '+Number(n).toLocaleString('en-KE')}
 function openAuth(mode='signup',profileKey=null){
   authMode=mode;
-  if(profileKey)selectedProfile=PROFILE_OPTIONS[profileKey]||null;
+  selectedProfile=mode==='signup'&&profileKey?(PROFILE_OPTIONS[profileKey]||null):null;
   $('authTitle').textContent=mode==='signup'?'Create your account':'Welcome back';
   $('authSubmit').textContent=mode==='signup'?'Create account':'Log in';
   $('nameWrap').style.display=mode==='signup'?'block':'none';
