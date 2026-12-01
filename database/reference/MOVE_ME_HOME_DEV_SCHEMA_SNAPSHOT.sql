@@ -531,7 +531,7 @@ begin
  end if;
  raise exception 'Booking update is not permitted';
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.guard_move_dispute_insert()
@@ -545,7 +545,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.guard_move_evidence_insert()
@@ -572,7 +572,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.guard_move_payout_account()
@@ -589,7 +589,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.guard_move_provider_profile_changes()
@@ -614,7 +614,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.guard_move_provider_staff()
@@ -631,7 +631,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.guard_move_quote_status()
@@ -654,7 +654,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.guard_move_request_status()
@@ -678,7 +678,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.guard_move_review_insert()
@@ -692,7 +692,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.guard_move_review_update()
@@ -704,7 +704,7 @@ begin
  if not coalesce(public.is_admin(),false) then raise exception 'Only KAA NAMI can moderate reviews'; end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.guard_move_tracking_event()
@@ -727,7 +727,7 @@ begin
     and v_provider_owner=(select auth.uid()) then return new; end if;
  raise exception 'You are not allowed to create this tracking event';
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.guard_move_vehicle_status()
@@ -744,7 +744,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.guard_move_verification_insert()
@@ -758,7 +758,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.log_move_booking_events()
@@ -789,7 +789,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.move_accept_quote(p_quote_id uuid)
@@ -813,7 +813,7 @@ begin
  update public.move_requests set status='assigned' where id=r.id;
  return v_booking_id;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.move_submit_payment_reference(p_booking_id uuid, p_provider text, p_reference text)
@@ -837,7 +837,7 @@ begin
  returning id into v_id;
  return v_id;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.on_move_payment_verified()
@@ -857,7 +857,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.refresh_move_provider_rating_summary()
@@ -877,7 +877,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.validate_move_booking_insert()
@@ -908,7 +908,7 @@ begin
  new.provider_amount := q.total_price - new.commission_amount;
  return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION public.validate_move_payout_insert()
@@ -930,7 +930,7 @@ begin
  end if;
  return new;
 end;
-$function$
+$function$;
 
 
 drop trigger if exists guard_move_booking_update on public.move_bookings;
