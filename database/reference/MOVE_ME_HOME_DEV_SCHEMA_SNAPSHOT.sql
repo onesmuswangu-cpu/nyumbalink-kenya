@@ -1369,7 +1369,12 @@ grant execute on function public.move_accept_quote(uuid) to authenticated;
 revoke all on function public.move_submit_payment_reference(uuid,text,text) from public,anon;
 grant execute on function public.move_submit_payment_reference(uuid,text,text) to authenticated;
 
-DO $$ BEGIN
+CREATE INDEX IF NOT EXISTS move_booking_staff_assigned_by_idx ON public.move_booking_staff_assignments USING btree (assigned_by);
+CREATE INDEX IF NOT EXISTS move_booking_staff_provider_id_idx ON public.move_booking_staff_assignments USING btree (provider_id);
+CREATE INDEX IF NOT EXISTS move_review_reports_reporter_id_idx ON public.move_review_reports USING btree (reporter_id);
+CREATE INDEX IF NOT EXISTS move_review_reports_reviewed_by_idx ON public.move_review_reports USING btree (reviewed_by);
+
+DO $ BEGIN
  IF NOT EXISTS (SELECT 1 FROM pg_publication_tables WHERE pubname='supabase_realtime' AND schemaname='public' AND tablename='move_messages') THEN ALTER PUBLICATION supabase_realtime ADD TABLE public.move_messages; END IF;
  IF NOT EXISTS (SELECT 1 FROM pg_publication_tables WHERE pubname='supabase_realtime' AND schemaname='public' AND tablename='move_tracking_events') THEN ALTER PUBLICATION supabase_realtime ADD TABLE public.move_tracking_events; END IF;
  IF NOT EXISTS (SELECT 1 FROM pg_publication_tables WHERE pubname='supabase_realtime' AND schemaname='public' AND tablename='move_bookings') THEN ALTER PUBLICATION supabase_realtime ADD TABLE public.move_bookings; END IF;
