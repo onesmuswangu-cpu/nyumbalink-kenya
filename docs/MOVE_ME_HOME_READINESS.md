@@ -14,7 +14,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - Booking chat, realtime message/tracking/quote/booking updates, status timeline, private evidence upload, tenant completion confirmation and 24-hour admin follow-up queue.
 - Two-way review forms, provider rating summaries, review reports and an admin moderation queue.
 - Admin queues for provider, vehicle and staff verification, payment-reference review, payout records and reported reviews.
-- Provider earnings summary and payout-history display.
+- Provider earnings summary, payout history and M-Pesa/bank payout-method preferences. Only a masked reference (last four digits) is stored in the preview; full account details are not collected.
 - No price estimator: customers receive provider quotations.
 
 ## Development database
@@ -25,6 +25,8 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - A schema snapshot containing the current development tables, constraints, indexes, functions, triggers, policies, grants, private buckets and Realtime publication is committed at database/reference/MOVE_ME_HOME_DEV_SCHEMA_SNAPSHOT.sql. It still needs to be replayed and checked on a clean disposable development environment before any production migration.
 - A database trigger now creates the provider's `ready` payout record automatically when a paid booking is confirmed complete by the tenant, provided there is no unresolved dispute. Duplicate payout records are prevented by the unique booking constraint. This is payout bookkeeping only; it does not transfer money.
 - Quote-acceptance simulation using two customer accounts and an admin passed in a rolled-back transaction. The test confirmed provider eligibility, booking creation, request assignment and the 20%/80% arithmetic.
+- A separate rolled-back RLS test confirmed a company owner can add pending staff and a masked payout preference, but cannot self-verify a staff member.
+- Latest Move Me Home JavaScript syntax check passed; this is not a substitute for real mobile browser testing.
 - The full payment-to-completion-to-payout workflow has not yet passed an end-to-end test. A broader simulated payment test was blocked by the tool safety gate and was not retried.
 - No real provider documents, real customer moving requests, payments or payouts have been created.
 - The Supabase Security Advisor still reports existing SECURITY DEFINER rental-workflow RPCs and disabled leaked-password protection. These are not new Move Me Home RPC findings, but they remain pre-launch security work.
