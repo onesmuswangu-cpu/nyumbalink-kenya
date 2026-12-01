@@ -74,6 +74,7 @@ begin
  if new.permission_confirmed is not true then
   raise exception 'Confirm that you are the owner or have owner/authorised representative permission to list this house';
  end if;
+ if new.source_type='estate_agent' then raise exception 'Estate-agent listing submissions are disabled until EARB registration and verification are configured'; end if;
  if new.source_type='community_scout' then
   if (select auth.uid()) is null or new.submitted_by<>(select auth.uid()) then raise exception 'Community listings must be submitted by the signed-in scout'; end if;
   if not exists(select 1 from public.profiles pr join public.contributor_applications ca on ca.user_id=pr.id where pr.id=(select auth.uid()) and pr.role='contributor' and ca.status='approved') then
