@@ -1,28 +1,27 @@
-NyumbaLink Kenya — Five-profile entry screen review build
+NYUMBALINK KENYA — LIVE PRODUCTION BASELINE
+Captured: 2026-12-01
+Source Netlify site: https://bespoke-pastelito-5c2898.netlify.app/
+Source production deploy ID: 6b08be7ba2aecf78dec41e44
 
-STATUS: REVIEW COPY ONLY. This package has not been deployed. The live Netlify production site remains unchanged.
+This branch preserves the HTML currently served by the live Netlify production site as a separate baseline. It was created from main and the root index.html was replaced with the live production HTML captured directly from the public deployment.
 
-WHAT CHANGED
-- Replaces the old opening hero with a profile-selection welcome screen.
-- Adds five entry choices: Renter / Tenant; House-finding Contributor; Landlord / Property Owner; Estate Agent; Investor.
-- Selecting a profile opens the existing Supabase sign-up form and records the selected intent in Supabase Auth user metadata (intended_profile and intended_profile_label).
-- The login flow remains the existing Supabase email/password login.
-- Existing property search, county/town/budget filters, property submissions, house-request form, admin dashboard and existing database integration are retained.
+Verified live-site characteristics:
+- Nationwide rental/property search with 47-county selection
+- Town and neighbourhood fields
+- Monthly rent budget filtering ("Homes within my budget")
+- Property photo upload support using the property-media storage bucket and photo_urls field
+- New property submissions require approval before public display
+- Genuine-property-photo placeholder when a verified photo is not supplied
 
-SECURITY / BACKEND BOUNDARIES
-- No SQL migration is included or required for this UI-only change.
-- No database tables, RLS policies, grants, functions, roles, or storage policies were changed.
-- Profile selection is user metadata only and MUST NOT be treated as proof of role or permission. It does not grant contributor, landlord, estate-agent, investor, or admin access.
-- Existing database role checks and approval workflows remain authoritative.
-- Estate-agent and investor profiles are interest/intent choices only; dedicated roles, dashboards, and investment workflows are not implemented by this change.
-- Contributor access still requires the existing application and approval process; this screen does not submit an application.
+Not present in this production snapshot:
+- Five-profile gateway
+- KAA NAMI branding (the live site still uses NyumbaLink)
+- KSh 2,000 tenant service-fee/payment journey
+- Contributor request-claiming interface
 
-TESTING
-- Check the five profile cards on mobile and desktop.
-- Verify each card opens sign-up with the correct profile explanation.
-- Verify switching between sign-up and login retains the selected profile context.
-- Verify login still works for existing accounts and does not change their database role.
-- Verify existing property search, property submission, house-request submission and admin access continue to work.
-
-DEPLOYMENT
-Do not publish this package until the user has reviewed and approved it and the production deployment pause is explicitly lifted.
+Important safety notes:
+- This is a source backup/reconciliation branch only. It is not connected to Netlify and has not been deployed.
+- The main branch and the live Netlify production site were not changed.
+- No Supabase schema, RLS, grants, policies, functions, storage settings, or data were changed.
+- Do not connect this branch to production until the frontend/backend differences are reviewed and the user explicitly approves.
+- The original live deployment ZIP backup should also be retained separately.
