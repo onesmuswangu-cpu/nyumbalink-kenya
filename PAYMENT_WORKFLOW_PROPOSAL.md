@@ -30,9 +30,9 @@ Status: design only; not applied to Supabase.
 - A configured payment destination (business Paybill/Till) or Safaricom Daraja integration, including secure server-side credentials and callback verification. No payment destination or gateway configuration was found in the inspected project; do not invent one or place secrets in browser code.
 
 ## Proposed implementation design
-- Add nullable `accepted_at timestamptz` to `tenant_service_payments`.
-- `customer_get_ready_introductions()`: returns only property title, county, town, neighbourhood, property type, rent, fee and payment status for completed leads owned by the current customer. Never return landlord contact fields.
-- `customer_accept_service_introduction(payment_id)`: verifies ownership and completed/verified lead state, then records acceptance.
+- Add nullable `accepted_at timestamptz` to `tenant_service_payments` and remove the old payment-on-lead-completion trigger.
+- `customer_get_verified_introductions()`: returns only property title, county, town, neighbourhood, property type, rent, fee and payment status for verified leads owned by the current customer. Never return landlord contact fields.
+- `customer_accept_service_introduction(lead_id)`: verifies ownership and verified-lead state, then creates a pending payment row with an acceptance timestamp.
 - `customer_submit_service_payment_reference(payment_id, provider, reference)`: checks ownership and acceptance, validates a reference, and changes only pending -> processing. It must never mark a payment paid.
 - `customer_get_paid_introduction_contact(payment_id)`: returns landlord name/phone only when the current customer owns the request and the payment is paid with a non-null verified timestamp.
 - Admin verification stays server-side and checks the exact submitted provider/reference. It then marks the lead/request completed; the existing commission trigger should create KSh 600 commission once.
