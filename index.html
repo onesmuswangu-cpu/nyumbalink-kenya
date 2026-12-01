@@ -356,6 +356,17 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
  .profile-card:last-child .profile-icon{height:92px;flex-basis:92px}
 }
 @media(prefers-reduced-motion:reduce){.profile-card{transition:none}.profile-card:hover{transform:none}}
+
+/* KAA NAMI Macho Ground welcome copy */
+.mark{font-size:13px;letter-spacing:-.6px}
+.gateway-head{margin-bottom:30px}
+.gateway-head h1{margin:16px 0 10px}
+.gateway-swahili{font-size:clamp(19px,2.4vw,27px)!important;font-weight:800;color:#91ddd3!important;line-height:1.35!important;margin:0 auto 9px!important}
+.gateway-english{font-size:14px!important;color:#c2cedb!important;line-height:1.65!important;margin:0 auto 16px!important}
+.gateway-slogan{display:inline-flex;align-items:center;justify-content:center;margin:0 auto 24px;padding:9px 15px;border:1px solid rgba(145,221,211,.42);border-radius:999px;color:#91ddd3;font-size:11px;font-weight:900;letter-spacing:1.8px;background:rgba(145,221,211,.08)}
+.gateway-profile-title{font:800 clamp(25px,3.2vw,34px)/1.15 Manrope,sans-serif;color:#fff;margin:4px 0 7px;letter-spacing:-.8px}
+.gateway-instruction{font-size:13px!important;color:#aebdce!important;margin:0 auto!important}
+@media(max-width:680px){.gateway-head{margin-bottom:20px}.gateway-swahili{font-size:19px!important}.gateway-english{font-size:12px!important}.gateway-slogan{margin-bottom:19px}.gateway-profile-title{font-size:25px}}
 </style>
 
 <!-- KAA NAMI development preview. This branch is isolated from production. -->
@@ -371,14 +382,22 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
 <body>
 <div class="topbar"><div class="wrap"><span>KENYA RENTALS, MADE SIMPLE</span><span>Serving all 47 counties across Kenya</span></div></div>
 <header class="nav"><div class="wrap navin">
-<a class="brand" href="/#"><span class="mark">K</span><span>KAA NAMI</span></a>
+<a class="brand" href="/#"><span class="mark">KN</span><span>KAA NAMI</span></a>
 <nav class="links"><a href="/#homes">Find a house</a><a href="/#how">How it works</a><a href="/#request">Request a house</a><a href="/#post">List a property</a><a href="/#admin" id="adminNav" style="display:none">Admin</a></nav>
 <div class="navactions"><a class="btn soft small" href="move-me-home.html">Move Me Home</a><button class="btn outline small" id="loginBtn">Log in</button><button class="btn primary small" id="signupBtn">Get started</button></div>
 </div></header>
 <section class="section account-dashboard" id="accountDashboard" style="display:none"><div class="wrap"><div class="section-head"><div><div class="eyebrow"><span class="dot"></span> YOUR ACCOUNT</div><h2 id="dashboardTitle">Your dashboard</h2><p id="dashboardIntro">Your account and next steps.</p></div></div><div id="dashboardContent"></div></div></section>
 <main>
 <section class="profile-gateway" id="profiles"><div class="wrap">
-<div class="gateway-head"><div class="eyebrow" style="color:var(--teal);justify-content:center"><span class="dot"></span> KAA NAMI KENYA</div><h1>Who is joining KAA NAMI?</h1><p>One community. Five ways to take part. Choose the experience that best describes you and let’s get started.</p></div>
+<div class="gateway-head">
+<div class="eyebrow"><span class="dot"></span> KAA NAMI · MACHO GROUND</div>
+<h1>Usichoke kutafuta nyumba.</h1>
+<p class="gateway-swahili">Tukiwa na macho ground. Tushow, tukusort.</p>
+<p class="gateway-english">We do the ground work. You choose the place that feels like home.</p>
+<div class="gateway-slogan">TUSHOW, TUKUSORT</div>
+<h2 class="gateway-profile-title">Who is using KAA NAMI?</h2>
+<p class="gateway-instruction">Choose your profile to continue.</p>
+</div>
 <div class="profile-grid" aria-label="Choose your KAA NAMI profile">
 <button class="profile-card" type="button" data-profile="renter"><span class="profile-icon" aria-hidden="true">🏡</span><strong>I'm looking for a house</strong><span class="profile-desc">Renter / Tenant — tell us your location, budget and the kind of home you need.</span><span class="profile-cta">Continue as a renter →</span></button>
 <button class="profile-card" type="button" data-profile="contributor"><span class="profile-icon" aria-hidden="true">🧭</span><strong>I find houses for people</strong><span class="profile-desc">House-finding contributor — help customers find homes and earn for successful introductions, subject to approval.</span><span class="profile-cta">Continue as a contributor →</span></button>
@@ -390,12 +409,6 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
 <p class="profile-disclaimer">Your selection helps us understand why you're joining. It does not change your database role, approve an application, or grant access to restricted features. KAA NAMI verifies access separately.</p>
 </div></section>
 
-<section class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow"><span class="dot"></span> YOUR NEXT HOME STARTS HERE</div><h1>Find a place<br>that feels like <span style="color:#83d7cc">home.</span></h1><p>Less house-hunting stress. Discover rental homes, tell us what you need, and let KAA NAMI help you find the right fit.</p>
-<div class="hero-actions"><a class="btn primary" href="/#homes">Explore homes <span>→</span></a><a class="btn outline" href="/#request">Let us find for you</a></div>
-<div class="trustline"><span>Clear rental details</span><span>Local property checks</span><span>Human support</span></div></div>
-<div class="hero-art"><div class="photo-main"><div class="photo-label"><strong>Everyday homes. Clear information.</strong><small>Single rooms, bedsitters and family homes across Kenya.</small></div></div><div class="float-card one"><b>KSh</b><small>Search within your budget</small></div><div class="float-card two"><b>47 counties</b><small>Built for local renting</small></div></div>
-</div></section>
 <div class="wrap"><div class="searchbox"><div class="searchgrid">
 <div class="field"><label>County</label><select id="searchCounty"><option value="">All counties</option><option value="Baringo">Baringo</option><option value="Bomet">Bomet</option><option value="Bungoma">Bungoma</option><option value="Busia">Busia</option><option value="Elgeyo-Marakwet">Elgeyo-Marakwet</option><option value="Embu">Embu</option><option value="Garissa">Garissa</option><option value="Homa Bay">Homa Bay</option><option value="Isiolo">Isiolo</option><option value="Kajiado">Kajiado</option><option value="Kakamega">Kakamega</option><option value="Kericho">Kericho</option><option value="Kiambu">Kiambu</option><option value="Kilifi">Kilifi</option><option value="Kirinyaga">Kirinyaga</option><option value="Kisii">Kisii</option><option value="Kisumu">Kisumu</option><option value="Kitui">Kitui</option><option value="Kwale">Kwale</option><option value="Laikipia">Laikipia</option><option value="Lamu">Lamu</option><option value="Machakos">Machakos</option><option value="Makueni">Makueni</option><option value="Mandera">Mandera</option><option value="Marsabit">Marsabit</option><option value="Meru">Meru</option><option value="Migori">Migori</option><option value="Mombasa">Mombasa</option><option value="Murang’a">Murang’a</option><option value="Nairobi">Nairobi</option><option value="Nakuru">Nakuru</option><option value="Nandi">Nandi</option><option value="Narok">Narok</option><option value="Nyamira">Nyamira</option><option value="Nyandarua">Nyandarua</option><option value="Nyeri">Nyeri</option><option value="Samburu">Samburu</option><option value="Siaya">Siaya</option><option value="Taita-Taveta">Taita-Taveta</option><option value="Tana River">Tana River</option><option value="Tharaka-Nithi">Tharaka-Nithi</option><option value="Trans Nzoia">Trans Nzoia</option><option value="Turkana">Turkana</option><option value="Uasin Gishu">Uasin Gishu</option><option value="Vihiga">Vihiga</option><option value="Wajir">Wajir</option><option value="West Pokot">West Pokot</option></select></div><div class="field"><label>Town or area</label><input id="searchTown" placeholder="e.g. Athi River"></div>
 <div class="field"><label for="searchBudget">Homes within my budget · max rent (KSh)</label><input id="searchBudget" type="number" min="0" placeholder="e.g. 15000" aria-describedby="searchBudgetHint"></div>
