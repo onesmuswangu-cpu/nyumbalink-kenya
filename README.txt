@@ -47,7 +47,7 @@ The integration branch now includes:
 - Contributor application, request claiming, claim release and house-lead submission.
 - Landlord application form and role-gated landlord dashboard.
 - Interest-only estate-agent and investor screens.
-- Admin queues for property reviews, customer requests, contributor applications, landlord applications and service payments.
+- Admin queues for property reviews, customer requests, contributor applications, house-lead verification, landlord applications and service payments.
 
 Backend-dependent additions are documented in:
 - `SECURITY_REVIEW_2026-12-01.md`
