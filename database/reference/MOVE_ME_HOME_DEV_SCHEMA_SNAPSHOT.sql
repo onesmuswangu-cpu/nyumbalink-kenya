@@ -1,7 +1,7 @@
 -- KAA NAMI Move Me Home schema snapshot
 -- Apply only after the KAA NAMI baseline schema (profiles and public.is_admin()) exists.
 -- Exported from the isolated development project on 2026-12-01.
--- One-time reference migration for a fresh environment; do not rerun on an existing database.
+-- Idempotent reference migration. Review on a disposable development project before production use.
 
 create table if not exists public.move_booking_staff_assignments (
   id uuid default gen_random_uuid() not null,
@@ -271,148 +271,148 @@ create table if not exists public.move_tracking_events (
   created_at timestamp with time zone default now() not null
 );
 
-alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_assigned_by_fkey FOREIGN KEY (assigned_by) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_assignment_status_check CHECK ((assignment_status = ANY (ARRAY['assigned'::text, 'completed'::text, 'removed'::text])));
-alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE CASCADE;
-alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_booking_id_staff_id_key UNIQUE (booking_id, staff_id);
-alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_pkey PRIMARY KEY (id);
-alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE RESTRICT;
-alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_staff_id_fkey FOREIGN KEY (staff_id) REFERENCES move_provider_staff(id) ON DELETE RESTRICT;
-alter table public.move_bookings add constraint move_bookings_booking_status_check CHECK ((booking_status = ANY (ARRAY['awaiting_payment'::text, 'confirmed'::text, 'provider_en_route'::text, 'in_progress'::text, 'awaiting_customer_confirmation'::text, 'completed'::text, 'disputed'::text, 'cancelled'::text])));
-alter table public.move_bookings add constraint move_bookings_check CHECK (((commission_amount + provider_amount) = total_price));
-alter table public.move_bookings add constraint move_bookings_commission_amount_check CHECK ((commission_amount >= (0)::numeric));
-alter table public.move_bookings add constraint move_bookings_commission_rate_check CHECK ((commission_rate = 20.00));
-alter table public.move_bookings add constraint move_bookings_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_bookings add constraint move_bookings_payment_status_check CHECK ((payment_status = ANY (ARRAY['pending'::text, 'processing'::text, 'paid'::text, 'failed'::text, 'refunded'::text])));
-alter table public.move_bookings add constraint move_bookings_payout_status_check CHECK ((payout_status = ANY (ARRAY['not_ready'::text, 'ready'::text, 'processing'::text, 'paid'::text, 'held'::text, 'failed'::text])));
-alter table public.move_bookings add constraint move_bookings_pkey PRIMARY KEY (id);
-alter table public.move_bookings add constraint move_bookings_provider_amount_check CHECK ((provider_amount >= (0)::numeric));
-alter table public.move_bookings add constraint move_bookings_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE RESTRICT;
-alter table public.move_bookings add constraint move_bookings_quote_id_fkey FOREIGN KEY (quote_id) REFERENCES move_quotes(id) ON DELETE RESTRICT;
-alter table public.move_bookings add constraint move_bookings_quote_id_key UNIQUE (quote_id);
-alter table public.move_bookings add constraint move_bookings_request_id_fkey FOREIGN KEY (request_id) REFERENCES move_requests(id) ON DELETE RESTRICT;
-alter table public.move_bookings add constraint move_bookings_request_id_key UNIQUE (request_id);
-alter table public.move_bookings add constraint move_bookings_total_price_check CHECK ((total_price > (0)::numeric));
-alter table public.move_disputes add constraint move_disputes_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE RESTRICT;
-alter table public.move_disputes add constraint move_disputes_description_check CHECK (((char_length(btrim(description)) >= 10) AND (char_length(btrim(description)) <= 4000)));
-alter table public.move_disputes add constraint move_disputes_dispute_category_check CHECK ((dispute_category = ANY (ARRAY['damage'::text, 'missing_items'::text, 'provider_no_show'::text, 'incomplete_job'::text, 'payment'::text, 'other'::text])));
-alter table public.move_disputes add constraint move_disputes_opened_by_fkey FOREIGN KEY (opened_by) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_disputes add constraint move_disputes_pkey PRIMARY KEY (id);
-alter table public.move_disputes add constraint move_disputes_resolved_by_fkey FOREIGN KEY (resolved_by) REFERENCES profiles(id);
-alter table public.move_disputes add constraint move_disputes_status_check CHECK ((status = ANY (ARRAY['open'::text, 'under_review'::text, 'resolved_customer'::text, 'resolved_provider'::text, 'refund_required'::text, 'closed'::text])));
-alter table public.move_evidence add constraint move_evidence_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE CASCADE;
-alter table public.move_evidence add constraint move_evidence_evidence_phase_check CHECK ((evidence_phase = ANY (ARRAY['before_loading'::text, 'after_unloading'::text, 'damage_or_missing_item'::text, 'other'::text])));
-alter table public.move_evidence add constraint move_evidence_pkey PRIMARY KEY (id);
-alter table public.move_evidence add constraint move_evidence_uploaded_by_fkey FOREIGN KEY (uploaded_by) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_messages add constraint move_messages_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE CASCADE;
-alter table public.move_messages add constraint move_messages_message_body_check CHECK (((char_length(btrim(message_body)) >= 1) AND (char_length(btrim(message_body)) <= 4000)));
-alter table public.move_messages add constraint move_messages_pkey PRIMARY KEY (id);
-alter table public.move_messages add constraint move_messages_sender_id_fkey FOREIGN KEY (sender_id) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_payment_records add constraint move_payment_records_amount_check CHECK ((amount > (0)::numeric));
-alter table public.move_payment_records add constraint move_payment_records_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE RESTRICT;
-alter table public.move_payment_records add constraint move_payment_records_booking_id_key UNIQUE (booking_id);
-alter table public.move_payment_records add constraint move_payment_records_currency_check CHECK ((currency = 'KES'::text));
-alter table public.move_payment_records add constraint move_payment_records_payment_status_check CHECK ((payment_status = ANY (ARRAY['pending'::text, 'processing'::text, 'paid'::text, 'failed'::text, 'refunded'::text])));
-alter table public.move_payment_records add constraint move_payment_records_pkey PRIMARY KEY (id);
-alter table public.move_payment_records add constraint move_payment_records_provider_reference_key UNIQUE (provider_reference);
-alter table public.move_payment_records add constraint move_payment_records_verified_by_fkey FOREIGN KEY (verified_by) REFERENCES profiles(id);
-alter table public.move_payout_accounts add constraint move_payout_accounts_masked_account_check CHECK (((masked_account IS NULL) OR (char_length(masked_account) <= 40)));
-alter table public.move_payout_accounts add constraint move_payout_accounts_payout_method_check CHECK ((payout_method = ANY (ARRAY['mpesa'::text, 'bank_transfer'::text])));
-alter table public.move_payout_accounts add constraint move_payout_accounts_pkey PRIMARY KEY (id);
-alter table public.move_payout_accounts add constraint move_payout_accounts_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE CASCADE;
-alter table public.move_payout_accounts add constraint move_payout_accounts_verification_status_check CHECK ((verification_status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text])));
-alter table public.move_payout_records add constraint move_payout_records_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE RESTRICT;
-alter table public.move_payout_records add constraint move_payout_records_booking_id_key UNIQUE (booking_id);
-alter table public.move_payout_records add constraint move_payout_records_check CHECK (((commission_amount + net_amount) = gross_amount));
-alter table public.move_payout_records add constraint move_payout_records_commission_amount_check CHECK ((commission_amount >= (0)::numeric));
-alter table public.move_payout_records add constraint move_payout_records_commission_rate_check CHECK ((commission_rate = 20.00));
-alter table public.move_payout_records add constraint move_payout_records_gross_amount_check CHECK ((gross_amount > (0)::numeric));
-alter table public.move_payout_records add constraint move_payout_records_net_amount_check CHECK ((net_amount >= (0)::numeric));
-alter table public.move_payout_records add constraint move_payout_records_payout_method_check CHECK ((payout_method = ANY (ARRAY['mpesa'::text, 'bank_transfer'::text])));
-alter table public.move_payout_records add constraint move_payout_records_payout_status_check CHECK ((payout_status = ANY (ARRAY['ready'::text, 'processing'::text, 'paid'::text, 'held'::text, 'failed'::text])));
-alter table public.move_payout_records add constraint move_payout_records_pkey PRIMARY KEY (id);
-alter table public.move_payout_records add constraint move_payout_records_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE RESTRICT;
-alter table public.move_provider_members add constraint move_provider_members_member_role_check CHECK ((member_role = ANY (ARRAY['manager'::text, 'driver'::text, 'worker'::text])));
-alter table public.move_provider_members add constraint move_provider_members_pkey PRIMARY KEY (id);
-alter table public.move_provider_members add constraint move_provider_members_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE CASCADE;
-alter table public.move_provider_members add constraint move_provider_members_provider_id_user_id_key UNIQUE (provider_id, user_id);
-alter table public.move_provider_members add constraint move_provider_members_status_check CHECK ((status = ANY (ARRAY['invited'::text, 'active'::text, 'suspended'::text])));
-alter table public.move_provider_members add constraint move_provider_members_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_provider_rating_summary add constraint move_provider_rating_summary_average_rating_check CHECK (((average_rating >= (0)::numeric) AND (average_rating <= (5)::numeric)));
-alter table public.move_provider_rating_summary add constraint move_provider_rating_summary_pkey PRIMARY KEY (provider_id);
-alter table public.move_provider_rating_summary add constraint move_provider_rating_summary_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE CASCADE;
-alter table public.move_provider_rating_summary add constraint move_provider_rating_summary_review_count_check CHECK ((review_count >= 0));
-alter table public.move_provider_staff add constraint move_provider_staff_full_name_check CHECK (((char_length(btrim(full_name)) >= 2) AND (char_length(btrim(full_name)) <= 160)));
-alter table public.move_provider_staff add constraint move_provider_staff_phone_check CHECK (((char_length(btrim(phone)) >= 7) AND (char_length(btrim(phone)) <= 30)));
-alter table public.move_provider_staff add constraint move_provider_staff_pkey PRIMARY KEY (id);
-alter table public.move_provider_staff add constraint move_provider_staff_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE CASCADE;
-alter table public.move_provider_staff add constraint move_provider_staff_staff_role_check CHECK ((staff_role = ANY (ARRAY['manager'::text, 'driver'::text, 'loader'::text, 'packer'::text, 'helper'::text])));
-alter table public.move_provider_staff add constraint move_provider_staff_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text, 'suspended'::text])));
-alter table public.move_provider_vehicles add constraint move_provider_vehicles_pkey PRIMARY KEY (id);
-alter table public.move_provider_vehicles add constraint move_provider_vehicles_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE CASCADE;
-alter table public.move_provider_vehicles add constraint move_provider_vehicles_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text])));
-alter table public.move_provider_vehicles add constraint move_provider_vehicles_vehicle_type_check CHECK ((vehicle_type = ANY (ARRAY['pickup'::text, 'van'::text, 'lorry'::text, 'other'::text])));
-alter table public.move_provider_verification add constraint move_provider_verification_legal_name_check CHECK (((char_length(btrim(legal_name)) >= 2) AND (char_length(btrim(legal_name)) <= 160)));
-alter table public.move_provider_verification add constraint move_provider_verification_phone_check CHECK (((char_length(btrim(phone)) >= 7) AND (char_length(btrim(phone)) <= 30)));
-alter table public.move_provider_verification add constraint move_provider_verification_pkey PRIMARY KEY (provider_id);
-alter table public.move_provider_verification add constraint move_provider_verification_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE CASCADE;
-alter table public.move_provider_verification add constraint move_provider_verification_reviewed_by_fkey FOREIGN KEY (reviewed_by) REFERENCES profiles(id);
-alter table public.move_provider_verification add constraint move_provider_verification_submitted_by_fkey FOREIGN KEY (submitted_by) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_provider_verification add constraint move_provider_verification_verification_status_check CHECK ((verification_status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text])));
-alter table public.move_providers add constraint move_providers_display_name_check CHECK (((char_length(btrim(display_name)) >= 2) AND (char_length(btrim(display_name)) <= 120)));
-alter table public.move_providers add constraint move_providers_insurance_status_check CHECK ((insurance_status = ANY (ARRAY['insured'::text, 'uninsured'::text, 'pending_verification'::text])));
-alter table public.move_providers add constraint move_providers_owner_user_id_fkey FOREIGN KEY (owner_user_id) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_providers add constraint move_providers_owner_user_id_key UNIQUE (owner_user_id);
-alter table public.move_providers add constraint move_providers_pkey PRIMARY KEY (id);
-alter table public.move_providers add constraint move_providers_provider_type_check CHECK ((provider_type = ANY (ARRAY['individual'::text, 'company'::text])));
-alter table public.move_providers add constraint move_providers_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text, 'suspended'::text])));
-alter table public.move_providers add constraint move_providers_team_size_check CHECK (((team_size >= 1) AND (team_size <= 500)));
-alter table public.move_quotes add constraint move_quotes_currency_check CHECK ((currency = 'KES'::text));
-alter table public.move_quotes add constraint move_quotes_pkey PRIMARY KEY (id);
-alter table public.move_quotes add constraint move_quotes_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE RESTRICT;
-alter table public.move_quotes add constraint move_quotes_request_id_fkey FOREIGN KEY (request_id) REFERENCES move_requests(id) ON DELETE CASCADE;
-alter table public.move_quotes add constraint move_quotes_request_id_provider_id_key UNIQUE (request_id, provider_id);
-alter table public.move_quotes add constraint move_quotes_status_check CHECK ((status = ANY (ARRAY['submitted'::text, 'accepted'::text, 'declined'::text, 'withdrawn'::text, 'expired'::text])));
-alter table public.move_quotes add constraint move_quotes_total_price_check CHECK ((total_price > (0)::numeric));
-alter table public.move_request_private_locations add constraint move_request_private_locations_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_request_private_locations add constraint move_request_private_locations_pkey PRIMARY KEY (request_id);
-alter table public.move_request_private_locations add constraint move_request_private_locations_request_id_fkey FOREIGN KEY (request_id) REFERENCES move_requests(id) ON DELETE CASCADE;
-alter table public.move_requests add constraint move_requests_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_requests add constraint move_requests_destination_floor_check CHECK (((destination_floor >= 0) AND (destination_floor <= 100)));
-alter table public.move_requests add constraint move_requests_estimated_item_count_check CHECK (((estimated_item_count IS NULL) OR ((estimated_item_count >= 1) AND (estimated_item_count <= 10000))));
-alter table public.move_requests add constraint move_requests_pickup_floor_check CHECK (((pickup_floor >= 0) AND (pickup_floor <= 100)));
-alter table public.move_requests add constraint move_requests_pkey PRIMARY KEY (id);
-alter table public.move_requests add constraint move_requests_services_check CHECK ((cardinality(services) > 0));
-alter table public.move_requests add constraint move_requests_status_check CHECK ((status = ANY (ARRAY['draft'::text, 'open'::text, 'quoted'::text, 'assigned'::text, 'in_progress'::text, 'awaiting_customer_confirmation'::text, 'completed'::text, 'disputed'::text, 'cancelled'::text])));
-alter table public.move_requests add constraint move_requests_urgency_check CHECK ((urgency = ANY (ARRAY['standard'::text, 'urgent'::text])));
-alter table public.move_review_reports add constraint move_review_reports_details_check CHECK (((char_length(btrim(details)) >= 10) AND (char_length(btrim(details)) <= 2000)));
-alter table public.move_review_reports add constraint move_review_reports_pkey PRIMARY KEY (id);
-alter table public.move_review_reports add constraint move_review_reports_reason_check CHECK ((reason = ANY (ARRAY['false_information'::text, 'abusive'::text, 'conflict_of_interest'::text, 'irrelevant'::text, 'other'::text])));
-alter table public.move_review_reports add constraint move_review_reports_reporter_id_fkey FOREIGN KEY (reporter_id) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_review_reports add constraint move_review_reports_review_id_fkey FOREIGN KEY (review_id) REFERENCES move_reviews(id) ON DELETE CASCADE;
-alter table public.move_review_reports add constraint move_review_reports_review_id_reporter_id_key UNIQUE (review_id, reporter_id);
-alter table public.move_review_reports add constraint move_review_reports_reviewed_by_fkey FOREIGN KEY (reviewed_by) REFERENCES profiles(id);
-alter table public.move_review_reports add constraint move_review_reports_status_check CHECK ((status = ANY (ARRAY['open'::text, 'under_review'::text, 'resolved'::text, 'rejected'::text])));
-alter table public.move_reviews add constraint move_reviews_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE CASCADE;
-alter table public.move_reviews add constraint move_reviews_booking_id_reviewer_id_reviewee_type_key UNIQUE (booking_id, reviewer_id, reviewee_type);
-alter table public.move_reviews add constraint move_reviews_care_rating_check CHECK (((care_rating >= 1) AND (care_rating <= 5)));
-alter table public.move_reviews add constraint move_reviews_check CHECK ((((reviewee_type = 'provider'::text) AND (provider_id IS NOT NULL) AND (reviewee_user_id IS NULL)) OR ((reviewee_type = 'customer'::text) AND (reviewee_user_id IS NOT NULL) AND (provider_id IS NULL))));
-alter table public.move_reviews add constraint move_reviews_communication_rating_check CHECK (((communication_rating >= 1) AND (communication_rating <= 5)));
-alter table public.move_reviews add constraint move_reviews_conduct_rating_check CHECK (((conduct_rating >= 1) AND (conduct_rating <= 5)));
-alter table public.move_reviews add constraint move_reviews_moderation_status_check CHECK ((moderation_status = ANY (ARRAY['visible'::text, 'reported'::text, 'under_review'::text, 'hidden'::text])));
-alter table public.move_reviews add constraint move_reviews_overall_rating_check CHECK (((overall_rating >= 1) AND (overall_rating <= 5)));
-alter table public.move_reviews add constraint move_reviews_pkey PRIMARY KEY (id);
-alter table public.move_reviews add constraint move_reviews_professionalism_rating_check CHECK (((professionalism_rating >= 1) AND (professionalism_rating <= 5)));
-alter table public.move_reviews add constraint move_reviews_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE RESTRICT;
-alter table public.move_reviews add constraint move_reviews_punctuality_rating_check CHECK (((punctuality_rating >= 1) AND (punctuality_rating <= 5)));
-alter table public.move_reviews add constraint move_reviews_reviewee_type_check CHECK ((reviewee_type = ANY (ARRAY['provider'::text, 'customer'::text])));
-alter table public.move_reviews add constraint move_reviews_reviewee_user_id_fkey FOREIGN KEY (reviewee_user_id) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_reviews add constraint move_reviews_reviewer_id_fkey FOREIGN KEY (reviewer_id) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_reviews add constraint move_reviews_value_rating_check CHECK (((value_rating >= 1) AND (value_rating <= 5)));
-alter table public.move_tracking_events add constraint move_tracking_events_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE CASCADE;
-alter table public.move_tracking_events add constraint move_tracking_events_created_by_fkey FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE RESTRICT;
-alter table public.move_tracking_events add constraint move_tracking_events_event_type_check CHECK ((event_type = ANY (ARRAY['booking_received'::text, 'provider_selected'::text, 'payment_confirmed'::text, 'provider_on_the_way'::text, 'moving_in_progress'::text, 'move_completed'::text, 'provider_payout_released'::text, 'problem_reported'::text])));
-alter table public.move_tracking_events add constraint move_tracking_events_pkey PRIMARY KEY (id);
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_booking_staff_assignments_assigned_by_fkey' and conrelid='public.move_booking_staff_assignments'::regclass) then alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_assigned_by_fkey FOREIGN KEY (assigned_by) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_booking_staff_assignments_assignment_status_check' and conrelid='public.move_booking_staff_assignments'::regclass) then alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_assignment_status_check CHECK ((assignment_status = ANY (ARRAY['assigned'::text, 'completed'::text, 'removed'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_booking_staff_assignments_booking_id_fkey' and conrelid='public.move_booking_staff_assignments'::regclass) then alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_booking_staff_assignments_booking_id_staff_id_key' and conrelid='public.move_booking_staff_assignments'::regclass) then alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_booking_id_staff_id_key UNIQUE (booking_id, staff_id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_booking_staff_assignments_pkey' and conrelid='public.move_booking_staff_assignments'::regclass) then alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_booking_staff_assignments_provider_id_fkey' and conrelid='public.move_booking_staff_assignments'::regclass) then alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_booking_staff_assignments_staff_id_fkey' and conrelid='public.move_booking_staff_assignments'::regclass) then alter table public.move_booking_staff_assignments add constraint move_booking_staff_assignments_staff_id_fkey FOREIGN KEY (staff_id) REFERENCES move_provider_staff(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_booking_status_check' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_booking_status_check CHECK ((booking_status = ANY (ARRAY['awaiting_payment'::text, 'confirmed'::text, 'provider_en_route'::text, 'in_progress'::text, 'awaiting_customer_confirmation'::text, 'completed'::text, 'disputed'::text, 'cancelled'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_check' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_check CHECK (((commission_amount + provider_amount) = total_price)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_commission_amount_check' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_commission_amount_check CHECK ((commission_amount >= (0)::numeric)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_commission_rate_check' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_commission_rate_check CHECK ((commission_rate = 20.00)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_customer_id_fkey' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_payment_status_check' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_payment_status_check CHECK ((payment_status = ANY (ARRAY['pending'::text, 'processing'::text, 'paid'::text, 'failed'::text, 'refunded'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_payout_status_check' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_payout_status_check CHECK ((payout_status = ANY (ARRAY['not_ready'::text, 'ready'::text, 'processing'::text, 'paid'::text, 'held'::text, 'failed'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_pkey' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_provider_amount_check' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_provider_amount_check CHECK ((provider_amount >= (0)::numeric)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_provider_id_fkey' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_quote_id_fkey' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_quote_id_fkey FOREIGN KEY (quote_id) REFERENCES move_quotes(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_quote_id_key' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_quote_id_key UNIQUE (quote_id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_request_id_fkey' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_request_id_fkey FOREIGN KEY (request_id) REFERENCES move_requests(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_request_id_key' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_request_id_key UNIQUE (request_id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_bookings_total_price_check' and conrelid='public.move_bookings'::regclass) then alter table public.move_bookings add constraint move_bookings_total_price_check CHECK ((total_price > (0)::numeric)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_disputes_booking_id_fkey' and conrelid='public.move_disputes'::regclass) then alter table public.move_disputes add constraint move_disputes_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_disputes_description_check' and conrelid='public.move_disputes'::regclass) then alter table public.move_disputes add constraint move_disputes_description_check CHECK (((char_length(btrim(description)) >= 10) AND (char_length(btrim(description)) <= 4000))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_disputes_dispute_category_check' and conrelid='public.move_disputes'::regclass) then alter table public.move_disputes add constraint move_disputes_dispute_category_check CHECK ((dispute_category = ANY (ARRAY['damage'::text, 'missing_items'::text, 'provider_no_show'::text, 'incomplete_job'::text, 'payment'::text, 'other'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_disputes_opened_by_fkey' and conrelid='public.move_disputes'::regclass) then alter table public.move_disputes add constraint move_disputes_opened_by_fkey FOREIGN KEY (opened_by) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_disputes_pkey' and conrelid='public.move_disputes'::regclass) then alter table public.move_disputes add constraint move_disputes_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_disputes_resolved_by_fkey' and conrelid='public.move_disputes'::regclass) then alter table public.move_disputes add constraint move_disputes_resolved_by_fkey FOREIGN KEY (resolved_by) REFERENCES profiles(id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_disputes_status_check' and conrelid='public.move_disputes'::regclass) then alter table public.move_disputes add constraint move_disputes_status_check CHECK ((status = ANY (ARRAY['open'::text, 'under_review'::text, 'resolved_customer'::text, 'resolved_provider'::text, 'refund_required'::text, 'closed'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_evidence_booking_id_fkey' and conrelid='public.move_evidence'::regclass) then alter table public.move_evidence add constraint move_evidence_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_evidence_evidence_phase_check' and conrelid='public.move_evidence'::regclass) then alter table public.move_evidence add constraint move_evidence_evidence_phase_check CHECK ((evidence_phase = ANY (ARRAY['before_loading'::text, 'after_unloading'::text, 'damage_or_missing_item'::text, 'other'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_evidence_pkey' and conrelid='public.move_evidence'::regclass) then alter table public.move_evidence add constraint move_evidence_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_evidence_uploaded_by_fkey' and conrelid='public.move_evidence'::regclass) then alter table public.move_evidence add constraint move_evidence_uploaded_by_fkey FOREIGN KEY (uploaded_by) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_messages_booking_id_fkey' and conrelid='public.move_messages'::regclass) then alter table public.move_messages add constraint move_messages_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_messages_message_body_check' and conrelid='public.move_messages'::regclass) then alter table public.move_messages add constraint move_messages_message_body_check CHECK (((char_length(btrim(message_body)) >= 1) AND (char_length(btrim(message_body)) <= 4000))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_messages_pkey' and conrelid='public.move_messages'::regclass) then alter table public.move_messages add constraint move_messages_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_messages_sender_id_fkey' and conrelid='public.move_messages'::regclass) then alter table public.move_messages add constraint move_messages_sender_id_fkey FOREIGN KEY (sender_id) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payment_records_amount_check' and conrelid='public.move_payment_records'::regclass) then alter table public.move_payment_records add constraint move_payment_records_amount_check CHECK ((amount > (0)::numeric)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payment_records_booking_id_fkey' and conrelid='public.move_payment_records'::regclass) then alter table public.move_payment_records add constraint move_payment_records_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payment_records_booking_id_key' and conrelid='public.move_payment_records'::regclass) then alter table public.move_payment_records add constraint move_payment_records_booking_id_key UNIQUE (booking_id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payment_records_currency_check' and conrelid='public.move_payment_records'::regclass) then alter table public.move_payment_records add constraint move_payment_records_currency_check CHECK ((currency = 'KES'::text)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payment_records_payment_status_check' and conrelid='public.move_payment_records'::regclass) then alter table public.move_payment_records add constraint move_payment_records_payment_status_check CHECK ((payment_status = ANY (ARRAY['pending'::text, 'processing'::text, 'paid'::text, 'failed'::text, 'refunded'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payment_records_pkey' and conrelid='public.move_payment_records'::regclass) then alter table public.move_payment_records add constraint move_payment_records_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payment_records_provider_reference_key' and conrelid='public.move_payment_records'::regclass) then alter table public.move_payment_records add constraint move_payment_records_provider_reference_key UNIQUE (provider_reference); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payment_records_verified_by_fkey' and conrelid='public.move_payment_records'::regclass) then alter table public.move_payment_records add constraint move_payment_records_verified_by_fkey FOREIGN KEY (verified_by) REFERENCES profiles(id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_accounts_masked_account_check' and conrelid='public.move_payout_accounts'::regclass) then alter table public.move_payout_accounts add constraint move_payout_accounts_masked_account_check CHECK (((masked_account IS NULL) OR (char_length(masked_account) <= 40))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_accounts_payout_method_check' and conrelid='public.move_payout_accounts'::regclass) then alter table public.move_payout_accounts add constraint move_payout_accounts_payout_method_check CHECK ((payout_method = ANY (ARRAY['mpesa'::text, 'bank_transfer'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_accounts_pkey' and conrelid='public.move_payout_accounts'::regclass) then alter table public.move_payout_accounts add constraint move_payout_accounts_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_accounts_provider_id_fkey' and conrelid='public.move_payout_accounts'::regclass) then alter table public.move_payout_accounts add constraint move_payout_accounts_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_accounts_verification_status_check' and conrelid='public.move_payout_accounts'::regclass) then alter table public.move_payout_accounts add constraint move_payout_accounts_verification_status_check CHECK ((verification_status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_records_booking_id_fkey' and conrelid='public.move_payout_records'::regclass) then alter table public.move_payout_records add constraint move_payout_records_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_records_booking_id_key' and conrelid='public.move_payout_records'::regclass) then alter table public.move_payout_records add constraint move_payout_records_booking_id_key UNIQUE (booking_id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_records_check' and conrelid='public.move_payout_records'::regclass) then alter table public.move_payout_records add constraint move_payout_records_check CHECK (((commission_amount + net_amount) = gross_amount)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_records_commission_amount_check' and conrelid='public.move_payout_records'::regclass) then alter table public.move_payout_records add constraint move_payout_records_commission_amount_check CHECK ((commission_amount >= (0)::numeric)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_records_commission_rate_check' and conrelid='public.move_payout_records'::regclass) then alter table public.move_payout_records add constraint move_payout_records_commission_rate_check CHECK ((commission_rate = 20.00)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_records_gross_amount_check' and conrelid='public.move_payout_records'::regclass) then alter table public.move_payout_records add constraint move_payout_records_gross_amount_check CHECK ((gross_amount > (0)::numeric)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_records_net_amount_check' and conrelid='public.move_payout_records'::regclass) then alter table public.move_payout_records add constraint move_payout_records_net_amount_check CHECK ((net_amount >= (0)::numeric)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_records_payout_method_check' and conrelid='public.move_payout_records'::regclass) then alter table public.move_payout_records add constraint move_payout_records_payout_method_check CHECK ((payout_method = ANY (ARRAY['mpesa'::text, 'bank_transfer'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_records_payout_status_check' and conrelid='public.move_payout_records'::regclass) then alter table public.move_payout_records add constraint move_payout_records_payout_status_check CHECK ((payout_status = ANY (ARRAY['ready'::text, 'processing'::text, 'paid'::text, 'held'::text, 'failed'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_records_pkey' and conrelid='public.move_payout_records'::regclass) then alter table public.move_payout_records add constraint move_payout_records_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_payout_records_provider_id_fkey' and conrelid='public.move_payout_records'::regclass) then alter table public.move_payout_records add constraint move_payout_records_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_members_member_role_check' and conrelid='public.move_provider_members'::regclass) then alter table public.move_provider_members add constraint move_provider_members_member_role_check CHECK ((member_role = ANY (ARRAY['manager'::text, 'driver'::text, 'worker'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_members_pkey' and conrelid='public.move_provider_members'::regclass) then alter table public.move_provider_members add constraint move_provider_members_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_members_provider_id_fkey' and conrelid='public.move_provider_members'::regclass) then alter table public.move_provider_members add constraint move_provider_members_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_members_provider_id_user_id_key' and conrelid='public.move_provider_members'::regclass) then alter table public.move_provider_members add constraint move_provider_members_provider_id_user_id_key UNIQUE (provider_id, user_id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_members_status_check' and conrelid='public.move_provider_members'::regclass) then alter table public.move_provider_members add constraint move_provider_members_status_check CHECK ((status = ANY (ARRAY['invited'::text, 'active'::text, 'suspended'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_members_user_id_fkey' and conrelid='public.move_provider_members'::regclass) then alter table public.move_provider_members add constraint move_provider_members_user_id_fkey FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_rating_summary_average_rating_check' and conrelid='public.move_provider_rating_summary'::regclass) then alter table public.move_provider_rating_summary add constraint move_provider_rating_summary_average_rating_check CHECK (((average_rating >= (0)::numeric) AND (average_rating <= (5)::numeric))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_rating_summary_pkey' and conrelid='public.move_provider_rating_summary'::regclass) then alter table public.move_provider_rating_summary add constraint move_provider_rating_summary_pkey PRIMARY KEY (provider_id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_rating_summary_provider_id_fkey' and conrelid='public.move_provider_rating_summary'::regclass) then alter table public.move_provider_rating_summary add constraint move_provider_rating_summary_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_rating_summary_review_count_check' and conrelid='public.move_provider_rating_summary'::regclass) then alter table public.move_provider_rating_summary add constraint move_provider_rating_summary_review_count_check CHECK ((review_count >= 0)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_staff_full_name_check' and conrelid='public.move_provider_staff'::regclass) then alter table public.move_provider_staff add constraint move_provider_staff_full_name_check CHECK (((char_length(btrim(full_name)) >= 2) AND (char_length(btrim(full_name)) <= 160))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_staff_phone_check' and conrelid='public.move_provider_staff'::regclass) then alter table public.move_provider_staff add constraint move_provider_staff_phone_check CHECK (((char_length(btrim(phone)) >= 7) AND (char_length(btrim(phone)) <= 30))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_staff_pkey' and conrelid='public.move_provider_staff'::regclass) then alter table public.move_provider_staff add constraint move_provider_staff_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_staff_provider_id_fkey' and conrelid='public.move_provider_staff'::regclass) then alter table public.move_provider_staff add constraint move_provider_staff_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_staff_staff_role_check' and conrelid='public.move_provider_staff'::regclass) then alter table public.move_provider_staff add constraint move_provider_staff_staff_role_check CHECK ((staff_role = ANY (ARRAY['manager'::text, 'driver'::text, 'loader'::text, 'packer'::text, 'helper'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_staff_status_check' and conrelid='public.move_provider_staff'::regclass) then alter table public.move_provider_staff add constraint move_provider_staff_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text, 'suspended'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_vehicles_pkey' and conrelid='public.move_provider_vehicles'::regclass) then alter table public.move_provider_vehicles add constraint move_provider_vehicles_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_vehicles_provider_id_fkey' and conrelid='public.move_provider_vehicles'::regclass) then alter table public.move_provider_vehicles add constraint move_provider_vehicles_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_vehicles_status_check' and conrelid='public.move_provider_vehicles'::regclass) then alter table public.move_provider_vehicles add constraint move_provider_vehicles_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_vehicles_vehicle_type_check' and conrelid='public.move_provider_vehicles'::regclass) then alter table public.move_provider_vehicles add constraint move_provider_vehicles_vehicle_type_check CHECK ((vehicle_type = ANY (ARRAY['pickup'::text, 'van'::text, 'lorry'::text, 'other'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_verification_legal_name_check' and conrelid='public.move_provider_verification'::regclass) then alter table public.move_provider_verification add constraint move_provider_verification_legal_name_check CHECK (((char_length(btrim(legal_name)) >= 2) AND (char_length(btrim(legal_name)) <= 160))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_verification_phone_check' and conrelid='public.move_provider_verification'::regclass) then alter table public.move_provider_verification add constraint move_provider_verification_phone_check CHECK (((char_length(btrim(phone)) >= 7) AND (char_length(btrim(phone)) <= 30))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_verification_pkey' and conrelid='public.move_provider_verification'::regclass) then alter table public.move_provider_verification add constraint move_provider_verification_pkey PRIMARY KEY (provider_id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_verification_provider_id_fkey' and conrelid='public.move_provider_verification'::regclass) then alter table public.move_provider_verification add constraint move_provider_verification_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_verification_reviewed_by_fkey' and conrelid='public.move_provider_verification'::regclass) then alter table public.move_provider_verification add constraint move_provider_verification_reviewed_by_fkey FOREIGN KEY (reviewed_by) REFERENCES profiles(id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_verification_submitted_by_fkey' and conrelid='public.move_provider_verification'::regclass) then alter table public.move_provider_verification add constraint move_provider_verification_submitted_by_fkey FOREIGN KEY (submitted_by) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_provider_verification_verification_status_check' and conrelid='public.move_provider_verification'::regclass) then alter table public.move_provider_verification add constraint move_provider_verification_verification_status_check CHECK ((verification_status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_providers_display_name_check' and conrelid='public.move_providers'::regclass) then alter table public.move_providers add constraint move_providers_display_name_check CHECK (((char_length(btrim(display_name)) >= 2) AND (char_length(btrim(display_name)) <= 120))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_providers_insurance_status_check' and conrelid='public.move_providers'::regclass) then alter table public.move_providers add constraint move_providers_insurance_status_check CHECK ((insurance_status = ANY (ARRAY['insured'::text, 'uninsured'::text, 'pending_verification'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_providers_owner_user_id_fkey' and conrelid='public.move_providers'::regclass) then alter table public.move_providers add constraint move_providers_owner_user_id_fkey FOREIGN KEY (owner_user_id) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_providers_owner_user_id_key' and conrelid='public.move_providers'::regclass) then alter table public.move_providers add constraint move_providers_owner_user_id_key UNIQUE (owner_user_id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_providers_pkey' and conrelid='public.move_providers'::regclass) then alter table public.move_providers add constraint move_providers_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_providers_provider_type_check' and conrelid='public.move_providers'::regclass) then alter table public.move_providers add constraint move_providers_provider_type_check CHECK ((provider_type = ANY (ARRAY['individual'::text, 'company'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_providers_status_check' and conrelid='public.move_providers'::regclass) then alter table public.move_providers add constraint move_providers_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'verified'::text, 'rejected'::text, 'suspended'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_providers_team_size_check' and conrelid='public.move_providers'::regclass) then alter table public.move_providers add constraint move_providers_team_size_check CHECK (((team_size >= 1) AND (team_size <= 500))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_quotes_currency_check' and conrelid='public.move_quotes'::regclass) then alter table public.move_quotes add constraint move_quotes_currency_check CHECK ((currency = 'KES'::text)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_quotes_pkey' and conrelid='public.move_quotes'::regclass) then alter table public.move_quotes add constraint move_quotes_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_quotes_provider_id_fkey' and conrelid='public.move_quotes'::regclass) then alter table public.move_quotes add constraint move_quotes_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_quotes_request_id_fkey' and conrelid='public.move_quotes'::regclass) then alter table public.move_quotes add constraint move_quotes_request_id_fkey FOREIGN KEY (request_id) REFERENCES move_requests(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_quotes_request_id_provider_id_key' and conrelid='public.move_quotes'::regclass) then alter table public.move_quotes add constraint move_quotes_request_id_provider_id_key UNIQUE (request_id, provider_id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_quotes_status_check' and conrelid='public.move_quotes'::regclass) then alter table public.move_quotes add constraint move_quotes_status_check CHECK ((status = ANY (ARRAY['submitted'::text, 'accepted'::text, 'declined'::text, 'withdrawn'::text, 'expired'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_quotes_total_price_check' and conrelid='public.move_quotes'::regclass) then alter table public.move_quotes add constraint move_quotes_total_price_check CHECK ((total_price > (0)::numeric)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_request_private_locations_customer_id_fkey' and conrelid='public.move_request_private_locations'::regclass) then alter table public.move_request_private_locations add constraint move_request_private_locations_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_request_private_locations_pkey' and conrelid='public.move_request_private_locations'::regclass) then alter table public.move_request_private_locations add constraint move_request_private_locations_pkey PRIMARY KEY (request_id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_request_private_locations_request_id_fkey' and conrelid='public.move_request_private_locations'::regclass) then alter table public.move_request_private_locations add constraint move_request_private_locations_request_id_fkey FOREIGN KEY (request_id) REFERENCES move_requests(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_requests_customer_id_fkey' and conrelid='public.move_requests'::regclass) then alter table public.move_requests add constraint move_requests_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_requests_destination_floor_check' and conrelid='public.move_requests'::regclass) then alter table public.move_requests add constraint move_requests_destination_floor_check CHECK (((destination_floor >= 0) AND (destination_floor <= 100))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_requests_estimated_item_count_check' and conrelid='public.move_requests'::regclass) then alter table public.move_requests add constraint move_requests_estimated_item_count_check CHECK (((estimated_item_count IS NULL) OR ((estimated_item_count >= 1) AND (estimated_item_count <= 10000)))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_requests_pickup_floor_check' and conrelid='public.move_requests'::regclass) then alter table public.move_requests add constraint move_requests_pickup_floor_check CHECK (((pickup_floor >= 0) AND (pickup_floor <= 100))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_requests_pkey' and conrelid='public.move_requests'::regclass) then alter table public.move_requests add constraint move_requests_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_requests_services_check' and conrelid='public.move_requests'::regclass) then alter table public.move_requests add constraint move_requests_services_check CHECK ((cardinality(services) > 0)); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_requests_status_check' and conrelid='public.move_requests'::regclass) then alter table public.move_requests add constraint move_requests_status_check CHECK ((status = ANY (ARRAY['draft'::text, 'open'::text, 'quoted'::text, 'assigned'::text, 'in_progress'::text, 'awaiting_customer_confirmation'::text, 'completed'::text, 'disputed'::text, 'cancelled'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_requests_urgency_check' and conrelid='public.move_requests'::regclass) then alter table public.move_requests add constraint move_requests_urgency_check CHECK ((urgency = ANY (ARRAY['standard'::text, 'urgent'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_review_reports_details_check' and conrelid='public.move_review_reports'::regclass) then alter table public.move_review_reports add constraint move_review_reports_details_check CHECK (((char_length(btrim(details)) >= 10) AND (char_length(btrim(details)) <= 2000))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_review_reports_pkey' and conrelid='public.move_review_reports'::regclass) then alter table public.move_review_reports add constraint move_review_reports_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_review_reports_reason_check' and conrelid='public.move_review_reports'::regclass) then alter table public.move_review_reports add constraint move_review_reports_reason_check CHECK ((reason = ANY (ARRAY['false_information'::text, 'abusive'::text, 'conflict_of_interest'::text, 'irrelevant'::text, 'other'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_review_reports_reporter_id_fkey' and conrelid='public.move_review_reports'::regclass) then alter table public.move_review_reports add constraint move_review_reports_reporter_id_fkey FOREIGN KEY (reporter_id) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_review_reports_review_id_fkey' and conrelid='public.move_review_reports'::regclass) then alter table public.move_review_reports add constraint move_review_reports_review_id_fkey FOREIGN KEY (review_id) REFERENCES move_reviews(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_review_reports_review_id_reporter_id_key' and conrelid='public.move_review_reports'::regclass) then alter table public.move_review_reports add constraint move_review_reports_review_id_reporter_id_key UNIQUE (review_id, reporter_id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_review_reports_reviewed_by_fkey' and conrelid='public.move_review_reports'::regclass) then alter table public.move_review_reports add constraint move_review_reports_reviewed_by_fkey FOREIGN KEY (reviewed_by) REFERENCES profiles(id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_review_reports_status_check' and conrelid='public.move_review_reports'::regclass) then alter table public.move_review_reports add constraint move_review_reports_status_check CHECK ((status = ANY (ARRAY['open'::text, 'under_review'::text, 'resolved'::text, 'rejected'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_booking_id_fkey' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_booking_id_reviewer_id_reviewee_type_key' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_booking_id_reviewer_id_reviewee_type_key UNIQUE (booking_id, reviewer_id, reviewee_type); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_care_rating_check' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_care_rating_check CHECK (((care_rating >= 1) AND (care_rating <= 5))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_check' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_check CHECK ((((reviewee_type = 'provider'::text) AND (provider_id IS NOT NULL) AND (reviewee_user_id IS NULL)) OR ((reviewee_type = 'customer'::text) AND (reviewee_user_id IS NOT NULL) AND (provider_id IS NULL)))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_communication_rating_check' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_communication_rating_check CHECK (((communication_rating >= 1) AND (communication_rating <= 5))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_conduct_rating_check' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_conduct_rating_check CHECK (((conduct_rating >= 1) AND (conduct_rating <= 5))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_moderation_status_check' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_moderation_status_check CHECK ((moderation_status = ANY (ARRAY['visible'::text, 'reported'::text, 'under_review'::text, 'hidden'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_overall_rating_check' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_overall_rating_check CHECK (((overall_rating >= 1) AND (overall_rating <= 5))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_pkey' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_pkey PRIMARY KEY (id); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_professionalism_rating_check' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_professionalism_rating_check CHECK (((professionalism_rating >= 1) AND (professionalism_rating <= 5))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_provider_id_fkey' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_provider_id_fkey FOREIGN KEY (provider_id) REFERENCES move_providers(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_punctuality_rating_check' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_punctuality_rating_check CHECK (((punctuality_rating >= 1) AND (punctuality_rating <= 5))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_reviewee_type_check' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_reviewee_type_check CHECK ((reviewee_type = ANY (ARRAY['provider'::text, 'customer'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_reviewee_user_id_fkey' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_reviewee_user_id_fkey FOREIGN KEY (reviewee_user_id) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_reviewer_id_fkey' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_reviewer_id_fkey FOREIGN KEY (reviewer_id) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_reviews_value_rating_check' and conrelid='public.move_reviews'::regclass) then alter table public.move_reviews add constraint move_reviews_value_rating_check CHECK (((value_rating >= 1) AND (value_rating <= 5))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_tracking_events_booking_id_fkey' and conrelid='public.move_tracking_events'::regclass) then alter table public.move_tracking_events add constraint move_tracking_events_booking_id_fkey FOREIGN KEY (booking_id) REFERENCES move_bookings(id) ON DELETE CASCADE; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_tracking_events_created_by_fkey' and conrelid='public.move_tracking_events'::regclass) then alter table public.move_tracking_events add constraint move_tracking_events_created_by_fkey FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE RESTRICT; end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_tracking_events_event_type_check' and conrelid='public.move_tracking_events'::regclass) then alter table public.move_tracking_events add constraint move_tracking_events_event_type_check CHECK ((event_type = ANY (ARRAY['booking_received'::text, 'provider_selected'::text, 'payment_confirmed'::text, 'provider_on_the_way'::text, 'moving_in_progress'::text, 'move_completed'::text, 'provider_payout_released'::text, 'problem_reported'::text]))); end if; end $$;
+do $$ begin if not exists (select 1 from pg_constraint where conname='move_tracking_events_pkey' and conrelid='public.move_tracking_events'::regclass) then alter table public.move_tracking_events add constraint move_tracking_events_pkey PRIMARY KEY (id); end if; end $$;
 
 CREATE UNIQUE INDEX IF NOT EXISTS move_booking_staff_assignments_booking_id_staff_id_key ON public.move_booking_staff_assignments USING btree (booking_id, staff_id)
 CREATE UNIQUE INDEX IF NOT EXISTS move_booking_staff_assignments_pkey ON public.move_booking_staff_assignments USING btree (id)
@@ -933,28 +933,48 @@ end;
 $function$
 
 
+drop trigger if exists guard_move_booking_update on public.move_bookings;
 CREATE TRIGGER guard_move_booking_update BEFORE UPDATE ON move_bookings FOR EACH ROW EXECUTE FUNCTION guard_move_booking_update();
+drop trigger if exists log_move_booking_events on public.move_bookings;
 CREATE TRIGGER log_move_booking_events AFTER INSERT OR UPDATE OF booking_status ON move_bookings FOR EACH ROW EXECUTE FUNCTION log_move_booking_events();
+drop trigger if exists validate_move_booking_insert on public.move_bookings;
 CREATE TRIGGER validate_move_booking_insert BEFORE INSERT ON move_bookings FOR EACH ROW EXECUTE FUNCTION validate_move_booking_insert();
+drop trigger if exists guard_move_dispute_insert on public.move_disputes;
 CREATE TRIGGER guard_move_dispute_insert BEFORE INSERT ON move_disputes FOR EACH ROW EXECUTE FUNCTION guard_move_dispute_insert();
+drop trigger if exists guard_move_evidence_insert on public.move_evidence;
 CREATE TRIGGER guard_move_evidence_insert BEFORE INSERT ON move_evidence FOR EACH ROW EXECUTE FUNCTION guard_move_evidence_insert();
+drop trigger if exists on_move_payment_verified on public.move_payment_records;
 CREATE TRIGGER on_move_payment_verified AFTER UPDATE OF payment_status ON move_payment_records FOR EACH ROW EXECUTE FUNCTION on_move_payment_verified();
+drop trigger if exists guard_move_payout_account on public.move_payout_accounts;
 CREATE TRIGGER guard_move_payout_account BEFORE INSERT OR UPDATE ON move_payout_accounts FOR EACH ROW EXECUTE FUNCTION guard_move_payout_account();
+drop trigger if exists validate_move_payout_insert on public.move_payout_records;
 CREATE TRIGGER validate_move_payout_insert BEFORE INSERT ON move_payout_records FOR EACH ROW EXECUTE FUNCTION validate_move_payout_insert();
+drop trigger if exists guard_move_provider_staff on public.move_provider_staff;
 CREATE TRIGGER guard_move_provider_staff BEFORE INSERT OR UPDATE ON move_provider_staff FOR EACH ROW EXECUTE FUNCTION guard_move_provider_staff();
+drop trigger if exists guard_move_vehicle_status on public.move_provider_vehicles;
 CREATE TRIGGER guard_move_vehicle_status BEFORE INSERT OR UPDATE ON move_provider_vehicles FOR EACH ROW EXECUTE FUNCTION guard_move_vehicle_status();
+drop trigger if exists guard_move_verification_insert on public.move_provider_verification;
 CREATE TRIGGER guard_move_verification_insert BEFORE INSERT ON move_provider_verification FOR EACH ROW EXECUTE FUNCTION guard_move_verification_insert();
+drop trigger if exists guard_move_provider_profile_changes on public.move_providers;
 CREATE TRIGGER guard_move_provider_profile_changes BEFORE INSERT OR UPDATE ON move_providers FOR EACH ROW EXECUTE FUNCTION guard_move_provider_profile_changes();
+drop trigger if exists guard_move_quote_status on public.move_quotes;
 CREATE TRIGGER guard_move_quote_status BEFORE UPDATE ON move_quotes FOR EACH ROW EXECUTE FUNCTION guard_move_quote_status();
+drop trigger if exists guard_move_request_status on public.move_requests;
 CREATE TRIGGER guard_move_request_status BEFORE UPDATE ON move_requests FOR EACH ROW EXECUTE FUNCTION guard_move_request_status();
+drop trigger if exists guard_move_review_insert on public.move_reviews;
 CREATE TRIGGER guard_move_review_insert BEFORE INSERT ON move_reviews FOR EACH ROW EXECUTE FUNCTION guard_move_review_insert();
+drop trigger if exists guard_move_review_update on public.move_reviews;
 CREATE TRIGGER guard_move_review_update BEFORE UPDATE ON move_reviews FOR EACH ROW EXECUTE FUNCTION guard_move_review_update();
+drop trigger if exists refresh_move_provider_rating_summary on public.move_reviews;
 CREATE TRIGGER refresh_move_provider_rating_summary AFTER INSERT OR UPDATE OF moderation_status ON move_reviews FOR EACH ROW EXECUTE FUNCTION refresh_move_provider_rating_summary();
+drop trigger if exists guard_move_tracking_event on public.move_tracking_events;
 CREATE TRIGGER guard_move_tracking_event BEFORE INSERT ON move_tracking_events FOR EACH ROW EXECUTE FUNCTION guard_move_tracking_event();
 
+drop policy if exists move_booking_staff_provider_admin_read on public.move_booking_staff_assignments;
 create policy move_booking_staff_provider_admin_read on public.move_booking_staff_assignments as permissive for SELECT to authenticated using ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_booking_staff_assignments.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))));
+drop policy if exists move_booking_staff_provider_insert on public.move_booking_staff_assignments;
 create policy move_booking_staff_provider_insert on public.move_booking_staff_assignments as permissive for INSERT to authenticated with check (((assigned_by = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_booking_staff_assignments.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)) AND (p.provider_type = 'company'::text)))) AND (EXISTS ( SELECT 1
@@ -962,111 +982,145 @@ create policy move_booking_staff_provider_insert on public.move_booking_staff_as
   WHERE ((b.id = move_booking_staff_assignments.booking_id) AND (b.provider_id = move_booking_staff_assignments.provider_id) AND (b.booking_status = ANY (ARRAY['confirmed'::text, 'provider_en_route'::text, 'in_progress'::text]))))) AND (EXISTS ( SELECT 1
    FROM move_provider_staff s
   WHERE ((s.id = move_booking_staff_assignments.staff_id) AND (s.provider_id = move_booking_staff_assignments.provider_id) AND (s.status = 'verified'::text))))));
+drop policy if exists move_booking_staff_provider_update on public.move_booking_staff_assignments;
 create policy move_booking_staff_provider_update on public.move_booking_staff_assignments as permissive for UPDATE to authenticated using ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_booking_staff_assignments.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))))) with check ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_booking_staff_assignments.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))));
+drop policy if exists move_bookings_customer_insert on public.move_bookings;
 create policy move_bookings_customer_insert on public.move_bookings as permissive for INSERT to authenticated with check (((customer_id = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1
    FROM move_requests r
   WHERE ((r.id = move_bookings.request_id) AND (r.customer_id = ( SELECT auth.uid() AS uid)))))));
+drop policy if exists move_bookings_participant_read on public.move_bookings;
 create policy move_bookings_participant_read on public.move_bookings as permissive for SELECT to authenticated using (((customer_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_bookings.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_bookings_participant_update on public.move_bookings;
 create policy move_bookings_participant_update on public.move_bookings as permissive for UPDATE to authenticated using ((((customer_id = ( SELECT auth.uid() AS uid)) AND (booking_status = 'awaiting_customer_confirmation'::text)) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_bookings.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT is_admin() AS is_admin))) with check ((((customer_id = ( SELECT auth.uid() AS uid)) AND (booking_status = ANY (ARRAY['completed'::text, 'disputed'::text]))) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_bookings.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_disputes_admin_update on public.move_disputes;
 create policy move_disputes_admin_update on public.move_disputes as permissive for UPDATE to authenticated using (( SELECT is_admin() AS is_admin)) with check (( SELECT is_admin() AS is_admin));
+drop policy if exists move_disputes_participant_insert on public.move_disputes;
 create policy move_disputes_participant_insert on public.move_disputes as permissive for INSERT to authenticated with check (((opened_by = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1
    FROM move_bookings b
   WHERE ((b.id = move_disputes.booking_id) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
            FROM move_providers p
           WHERE ((p.id = b.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))))))));
+drop policy if exists move_disputes_participant_read on public.move_disputes;
 create policy move_disputes_participant_read on public.move_disputes as permissive for SELECT to authenticated using (((EXISTS ( SELECT 1
    FROM move_bookings b
   WHERE ((b.id = move_disputes.booking_id) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
            FROM move_providers p
           WHERE ((p.id = b.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))))))) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_evidence_booking_participant_insert on public.move_evidence;
 create policy move_evidence_booking_participant_insert on public.move_evidence as permissive for INSERT to authenticated with check (((uploaded_by = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1
    FROM move_bookings b
   WHERE ((b.id = move_evidence.booking_id) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
            FROM move_providers p
           WHERE ((p.id = b.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))))))));
+drop policy if exists move_evidence_booking_participant_read on public.move_evidence;
 create policy move_evidence_booking_participant_read on public.move_evidence as permissive for SELECT to authenticated using (((EXISTS ( SELECT 1
    FROM move_bookings b
   WHERE ((b.id = move_evidence.booking_id) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
            FROM move_providers p
           WHERE ((p.id = b.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))))))) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_messages_booking_participant_insert on public.move_messages;
 create policy move_messages_booking_participant_insert on public.move_messages as permissive for INSERT to authenticated with check (((sender_id = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1
    FROM move_bookings b
   WHERE ((b.id = move_messages.booking_id) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
            FROM move_providers p
           WHERE ((p.id = b.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))))))));
+drop policy if exists move_messages_booking_participant_read on public.move_messages;
 create policy move_messages_booking_participant_read on public.move_messages as permissive for SELECT to authenticated using (((EXISTS ( SELECT 1
    FROM move_bookings b
   WHERE ((b.id = move_messages.booking_id) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
            FROM move_providers p
           WHERE ((p.id = b.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))))))) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_payments_admin_read on public.move_payment_records;
 create policy move_payments_admin_read on public.move_payment_records as permissive for SELECT to authenticated using ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_bookings b
   WHERE ((b.id = move_payment_records.booking_id) AND (b.customer_id = ( SELECT auth.uid() AS uid)))))));
+drop policy if exists move_payments_admin_update on public.move_payment_records;
 create policy move_payments_admin_update on public.move_payment_records as permissive for UPDATE to authenticated using (( SELECT is_admin() AS is_admin)) with check (( SELECT is_admin() AS is_admin));
+drop policy if exists move_payments_customer_insert_processing on public.move_payment_records;
 create policy move_payments_customer_insert_processing on public.move_payment_records as permissive for INSERT to authenticated with check (((payment_status = 'processing'::text) AND (EXISTS ( SELECT 1
    FROM move_bookings b
   WHERE ((b.id = move_payment_records.booking_id) AND (b.customer_id = ( SELECT auth.uid() AS uid)) AND (b.total_price = move_payment_records.amount) AND (b.booking_status = 'awaiting_payment'::text))))));
+drop policy if exists move_payout_accounts_owner_admin on public.move_payout_accounts;
 create policy move_payout_accounts_owner_admin on public.move_payout_accounts as permissive for ALL to authenticated using ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_payout_accounts.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))))) with check ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_payout_accounts.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))));
+drop policy if exists move_payout_records_admin_insert on public.move_payout_records;
 create policy move_payout_records_admin_insert on public.move_payout_records as permissive for INSERT to authenticated with check (( SELECT is_admin() AS is_admin));
+drop policy if exists move_payout_records_admin_update on public.move_payout_records;
 create policy move_payout_records_admin_update on public.move_payout_records as permissive for UPDATE to authenticated using (( SELECT is_admin() AS is_admin)) with check (( SELECT is_admin() AS is_admin));
+drop policy if exists move_payout_records_provider_admin_read on public.move_payout_records;
 create policy move_payout_records_provider_admin_read on public.move_payout_records as permissive for SELECT to authenticated using ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_payout_records.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))));
+drop policy if exists move_provider_members_insert_company_owner on public.move_provider_members;
 create policy move_provider_members_insert_company_owner on public.move_provider_members as permissive for INSERT to authenticated with check (((member_role = ANY (ARRAY['manager'::text, 'driver'::text, 'worker'::text])) AND (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_provider_members.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)) AND (p.provider_type = 'company'::text))))));
+drop policy if exists move_provider_members_read_self_owner_admin on public.move_provider_members;
 create policy move_provider_members_read_self_owner_admin on public.move_provider_members as permissive for SELECT to authenticated using (((user_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_provider_members.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_provider_members_update_company_owner_admin on public.move_provider_members;
 create policy move_provider_members_update_company_owner_admin on public.move_provider_members as permissive for UPDATE to authenticated using ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_provider_members.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))))) with check ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_provider_members.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))));
+drop policy if exists move_provider_rating_summary_read on public.move_provider_rating_summary;
 create policy move_provider_rating_summary_read on public.move_provider_rating_summary as permissive for SELECT to authenticated using (true);
+drop policy if exists move_provider_staff_company_owner_insert on public.move_provider_staff;
 create policy move_provider_staff_company_owner_insert on public.move_provider_staff as permissive for INSERT to authenticated with check (((status = 'pending'::text) AND (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_provider_staff.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)) AND (p.provider_type = 'company'::text))))));
+drop policy if exists move_provider_staff_owner_admin_read on public.move_provider_staff;
 create policy move_provider_staff_owner_admin_read on public.move_provider_staff as permissive for SELECT to authenticated using ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_provider_staff.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))));
+drop policy if exists move_provider_staff_owner_admin_update on public.move_provider_staff;
 create policy move_provider_staff_owner_admin_update on public.move_provider_staff as permissive for UPDATE to authenticated using ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_provider_staff.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))))) with check ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_provider_staff.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))));
+drop policy if exists move_provider_vehicles_owner_admin on public.move_provider_vehicles;
 create policy move_provider_vehicles_owner_admin on public.move_provider_vehicles as permissive for ALL to authenticated using ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_provider_vehicles.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))))) with check ((( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_provider_vehicles.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))));
+drop policy if exists move_provider_verification_admin_update on public.move_provider_verification;
 create policy move_provider_verification_admin_update on public.move_provider_verification as permissive for UPDATE to authenticated using (( SELECT is_admin() AS is_admin)) with check (( SELECT is_admin() AS is_admin));
+drop policy if exists move_provider_verification_insert_owner on public.move_provider_verification;
 create policy move_provider_verification_insert_owner on public.move_provider_verification as permissive for INSERT to authenticated with check (((submitted_by = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_provider_verification.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))));
+drop policy if exists move_provider_verification_read_owner_admin on public.move_provider_verification;
 create policy move_provider_verification_read_owner_admin on public.move_provider_verification as permissive for SELECT to authenticated using (((submitted_by = ( SELECT auth.uid() AS uid)) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_providers_insert_own_pending on public.move_providers;
 create policy move_providers_insert_own_pending on public.move_providers as permissive for INSERT to authenticated with check (((owner_user_id = ( SELECT auth.uid() AS uid)) AND (status = 'pending'::text) AND (insurance_status = ANY (ARRAY['uninsured'::text, 'pending_verification'::text]))));
+drop policy if exists move_providers_owner_or_admin_update on public.move_providers;
 create policy move_providers_owner_or_admin_update on public.move_providers as permissive for UPDATE to authenticated using (((owner_user_id = ( SELECT auth.uid() AS uid)) OR ( SELECT is_admin() AS is_admin))) with check (((owner_user_id = ( SELECT auth.uid() AS uid)) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_providers_read_verified_or_owner on public.move_providers;
 create policy move_providers_read_verified_or_owner on public.move_providers as permissive for SELECT to authenticated using (((status = 'verified'::text) OR (owner_user_id = ( SELECT auth.uid() AS uid)) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_quotes_customer_provider_admin_read on public.move_quotes;
 create policy move_quotes_customer_provider_admin_read on public.move_quotes as permissive for SELECT to authenticated using (((EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_quotes.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))) OR (EXISTS ( SELECT 1
    FROM move_requests r
   WHERE ((r.id = move_quotes.request_id) AND (r.customer_id = ( SELECT auth.uid() AS uid))))) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_quotes_participant_update on public.move_quotes;
 create policy move_quotes_participant_update on public.move_quotes as permissive for UPDATE to authenticated using (((EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_quotes.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))) OR ((status = 'submitted'::text) AND (EXISTS ( SELECT 1
@@ -1076,6 +1130,7 @@ create policy move_quotes_participant_update on public.move_quotes as permissive
   WHERE ((p.id = move_quotes.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))) OR ((status = 'accepted'::text) AND (EXISTS ( SELECT 1
    FROM move_requests r
   WHERE ((r.id = move_quotes.request_id) AND (r.customer_id = ( SELECT auth.uid() AS uid)))))) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_quotes_verified_provider_insert on public.move_quotes;
 create policy move_quotes_verified_provider_insert on public.move_quotes as permissive for INSERT to authenticated with check (((status = 'submitted'::text) AND (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.id = move_quotes.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)) AND (p.status = 'verified'::text) AND (EXISTS ( SELECT 1
@@ -1083,67 +1138,87 @@ create policy move_quotes_verified_provider_insert on public.move_quotes as perm
           WHERE ((r.id = move_quotes.request_id) AND (r.status = ANY (ARRAY['open'::text, 'quoted'::text])) AND ((r.services <@ p.services) OR ('full_service'::text = ANY (p.services))) AND ((NOT ('transport'::text = ANY (r.services))) OR (EXISTS ( SELECT 1
                    FROM move_provider_vehicles v
                   WHERE ((v.provider_id = p.id) AND (v.status = 'verified'::text)))))))))))));
+drop policy if exists move_private_locations_customer_insert on public.move_request_private_locations;
 create policy move_private_locations_customer_insert on public.move_request_private_locations as permissive for INSERT to authenticated with check (((customer_id = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1
    FROM move_requests r
   WHERE ((r.id = move_request_private_locations.request_id) AND (r.customer_id = ( SELECT auth.uid() AS uid)))))));
+drop policy if exists move_private_locations_customer_or_paid_provider_read on public.move_request_private_locations;
 create policy move_private_locations_customer_or_paid_provider_read on public.move_request_private_locations as permissive for SELECT to authenticated using (((customer_id = ( SELECT auth.uid() AS uid)) OR ( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM (move_bookings b
      JOIN move_providers p ON ((p.id = b.provider_id)))
   WHERE ((b.request_id = move_request_private_locations.request_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)) AND (b.payment_status = 'paid'::text))))));
+drop policy if exists move_requests_customer_insert on public.move_requests;
 create policy move_requests_customer_insert on public.move_requests as permissive for INSERT to authenticated with check (((customer_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'open'::text]))));
+drop policy if exists move_requests_customer_update on public.move_requests;
 create policy move_requests_customer_update on public.move_requests as permissive for UPDATE to authenticated using (((customer_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'open'::text, 'quoted'::text])))) with check (((customer_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'open'::text, 'quoted'::text, 'assigned'::text, 'cancelled'::text]))));
+drop policy if exists move_requests_customer_verified_provider_admin_read on public.move_requests;
 create policy move_requests_customer_verified_provider_admin_read on public.move_requests as permissive for SELECT to authenticated using (((customer_id = ( SELECT auth.uid() AS uid)) OR ((status = ANY (ARRAY['open'::text, 'quoted'::text])) AND (EXISTS ( SELECT 1
    FROM move_providers p
   WHERE ((p.owner_user_id = ( SELECT auth.uid() AS uid)) AND (p.status = 'verified'::text))))) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_review_reports_admin_update on public.move_review_reports;
 create policy move_review_reports_admin_update on public.move_review_reports as permissive for UPDATE to authenticated using (( SELECT is_admin() AS is_admin)) with check (( SELECT is_admin() AS is_admin));
+drop policy if exists move_review_reports_participant_insert on public.move_review_reports;
 create policy move_review_reports_participant_insert on public.move_review_reports as permissive for INSERT to authenticated with check (((reporter_id = ( SELECT auth.uid() AS uid)) AND (status = 'open'::text) AND (EXISTS ( SELECT 1
    FROM (move_reviews r
      JOIN move_bookings b ON ((b.id = r.booking_id)))
   WHERE ((r.id = move_review_reports.review_id) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
            FROM move_providers p
           WHERE ((p.id = b.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))))))));
+drop policy if exists move_review_reports_participant_read on public.move_review_reports;
 create policy move_review_reports_participant_read on public.move_review_reports as permissive for SELECT to authenticated using (((reporter_id = ( SELECT auth.uid() AS uid)) OR ( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM (move_reviews r
      JOIN move_bookings b ON ((b.id = r.booking_id)))
   WHERE ((r.id = move_review_reports.review_id) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
            FROM move_providers p
           WHERE ((p.id = b.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))))))));
+drop policy if exists move_reviews_admin_update on public.move_reviews;
 create policy move_reviews_admin_update on public.move_reviews as permissive for UPDATE to authenticated using (( SELECT is_admin() AS is_admin)) with check (( SELECT is_admin() AS is_admin));
+drop policy if exists move_reviews_completed_participant_insert on public.move_reviews;
 create policy move_reviews_completed_participant_insert on public.move_reviews as permissive for INSERT to authenticated with check (((reviewer_id = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1
    FROM move_bookings b
   WHERE ((b.id = move_reviews.booking_id) AND (b.booking_status = 'completed'::text) AND (((move_reviews.reviewee_type = 'provider'::text) AND (b.customer_id = ( SELECT auth.uid() AS uid)) AND (b.provider_id = b.provider_id)) OR ((move_reviews.reviewee_type = 'customer'::text) AND (move_reviews.reviewee_user_id = b.customer_id) AND (EXISTS ( SELECT 1
            FROM move_providers p
           WHERE ((p.id = b.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))))))))));
+drop policy if exists move_reviews_participant_read on public.move_reviews;
 create policy move_reviews_participant_read on public.move_reviews as permissive for SELECT to authenticated using (((EXISTS ( SELECT 1
    FROM move_bookings b
   WHERE ((b.id = move_reviews.booking_id) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
            FROM move_providers p
           WHERE ((p.id = b.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))))))) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_tracking_booking_participant_insert on public.move_tracking_events;
 create policy move_tracking_booking_participant_insert on public.move_tracking_events as permissive for INSERT to authenticated with check (((created_by = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1
    FROM move_bookings b
   WHERE ((b.id = move_tracking_events.booking_id) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
            FROM move_providers p
           WHERE ((p.id = b.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)))))))))));
+drop policy if exists move_tracking_booking_participant_read on public.move_tracking_events;
 create policy move_tracking_booking_participant_read on public.move_tracking_events as permissive for SELECT to authenticated using (((EXISTS ( SELECT 1
    FROM move_bookings b
   WHERE ((b.id = move_tracking_events.booking_id) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
            FROM move_providers p
           WHERE ((p.id = b.provider_id) AND (p.owner_user_id = ( SELECT auth.uid() AS uid))))))))) OR ( SELECT is_admin() AS is_admin)));
+drop policy if exists move_job_evidence_read_participant on storage.objects;
 create policy move_job_evidence_read_participant on storage.objects as permissive for SELECT to authenticated using (((bucket_id = 'move-job-evidence'::text) AND (( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM (move_bookings b
      JOIN move_providers p ON ((p.id = b.provider_id)))
   WHERE ((b.id = ((storage.foldername(objects.name))[1])::uuid) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (p.owner_user_id = ( SELECT auth.uid() AS uid)))))))));
+drop policy if exists move_job_evidence_upload_participant on storage.objects;
 create policy move_job_evidence_upload_participant on storage.objects as permissive for INSERT to authenticated with check (((bucket_id = 'move-job-evidence'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND (EXISTS ( SELECT 1
    FROM (move_bookings b
      JOIN move_providers p ON ((p.id = b.provider_id)))
   WHERE ((b.id = ((storage.foldername(objects.name))[1])::uuid) AND ((b.customer_id = ( SELECT auth.uid() AS uid)) OR (p.owner_user_id = ( SELECT auth.uid() AS uid))))))));
+drop policy if exists move_provider_private_delete_own on storage.objects;
 create policy move_provider_private_delete_own on storage.objects as permissive for DELETE to authenticated using (((bucket_id = 'move-provider-private'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text)));
+drop policy if exists move_provider_private_read_owner_admin on storage.objects;
 create policy move_provider_private_read_owner_admin on storage.objects as permissive for SELECT to authenticated using (((bucket_id = 'move-provider-private'::text) AND (((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text) OR ( SELECT is_admin() AS is_admin))));
+drop policy if exists move_provider_private_upload_own on storage.objects;
 create policy move_provider_private_upload_own on storage.objects as permissive for INSERT to authenticated with check (((bucket_id = 'move-provider-private'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text)));
+drop policy if exists move_request_photos_read_customer_or_paid_provider on storage.objects;
 create policy move_request_photos_read_customer_or_paid_provider on storage.objects as permissive for SELECT to authenticated using (((bucket_id = 'move-request-photos'::text) AND (((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text) OR ( SELECT is_admin() AS is_admin) OR (EXISTS ( SELECT 1
    FROM (move_bookings b
      JOIN move_providers p ON ((p.id = b.provider_id)))
   WHERE ((b.request_id = ((storage.foldername(objects.name))[2])::uuid) AND (p.owner_user_id = ( SELECT auth.uid() AS uid)) AND (b.payment_status = 'paid'::text)))))));
+drop policy if exists move_request_photos_upload_own on storage.objects;
 create policy move_request_photos_upload_own on storage.objects as permissive for INSERT to authenticated with check (((bucket_id = 'move-request-photos'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text)));
 
 alter table public.move_booking_staff_assignments enable row level security;
