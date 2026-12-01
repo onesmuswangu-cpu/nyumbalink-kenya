@@ -430,17 +430,35 @@ function showDashboard(title,intro,html){$('profiles').style.display='none';$('a
 async function loadAccountDashboard(){
  if(!currentUser)return;
  $('dashboardContent').innerHTML='<div class="dashboard-panel">Checking your account permissions…</div>';
- const [pr,ar]=await Promise.all([supabase.from('profiles').select('role').eq('id',currentUser.id).maybeSingle(),supabase.from('contributor_applications').select('status,admin_notes').eq('user_id',currentUser.id).maybeSingle()]);
+ const [pr,ar,lr]=await Promise.all([supabase.from('profiles').select('role').eq('id',currentUser.id).maybeSingle(),supabase.from('contributor_applications').select('status,admin_notes').eq('user_id',currentUser.id).maybeSingle(),supabase.from('landlord_applications').select('status,admin_notes').eq('user_id',currentUser.id).maybeSingle()]);
  if(pr.error){showDashboard('Account dashboard','Secure account check required.','<div class="dashboard-alert dashboard-warning">We could not verify your account permissions. Please refresh and try again.</div>');return;}
  const role=pr.data?.role||'customer', app=ar.data, intended=currentUser.user_metadata?.intended_profile||'renter';
  if(role==='landlord'){await loadLandlordDashboard();return;}
  if(app?.status==='approved'){await loadContributorDashboard();return;}
  if(app?.status==='pending'){showDashboard('Contributor application','Your application is awaiting review.','<div class="dashboard-alert">Your application is pending. You cannot claim customer requests until approved.</div>');return;}
+ if(app?.status==='rejected'){showDashboard('Contributor application not approved','Your application has been reviewed.','<div class="dashboard-alert dashboard-warning">Your contributor application was not approved. Please contact the KAA NAMI team for clarification; do not submit a duplicate application.</div>');return;}
+ if(lr.data?.status==='pending'){showDashboard('Landlord application','Your property-owner verification is awaiting review.','<div class="dashboard-alert">Your landlord application is pending. Property submission access will be enabled only after administrator approval.</div>');return;}
+ if(lr.data?.status==='rejected'){showDashboard('Landlord application not approved','Your property-owner application has been reviewed.','<div class="dashboard-alert dashboard-warning">Your landlord application was not approved. Please contact the KAA NAMI team for clarification.</div>');return;}
  if(intended==='contributor'){showContributorApplication();return;}
- if(intended==='landlord'){showDashboard('Property owner onboarding','Verification is required before property-owner access.','<div class="dashboard-alert dashboard-warning">Selecting Landlord during registration does not grant landlord permissions. The current backend has no landlord application/approval workflow yet. Property submissions are restricted to approved database roles.</div>');return;}
+ if(intended==='landlord'){showLandlordApplication();return;}
  if(intended==='estate_agent'||intended==='investor'){const t=intended==='estate_agent'?'Estate agent':'Investor';showDashboard(t+' — coming soon','This programme is not enabled for live access.','<div class="dashboard-alert dashboard-warning">'+t+' selection records interest only. It does not grant special access or represent an investment offer.</div>');return;}
  await loadRenterDashboard();
 }
+
+function showLandlordApplication(){
+ showDashboard('Landlord verification','Apply to list rental property as an owner or authorised representative.',`
+ <div class="dashboard-alert">Selecting Landlord does not grant property access. The team must review your details and approve the application before the landlord dashboard is enabled.</div>
+ <form id="landlordApplicationForm" class="dashboard-panel dashboard-form">
+ <div class="field"><label>Full name</label><input name="full_name" required minlength="2" maxlength="120" value="${dashEscape(currentUser.user_metadata?.full_name||'')}"></div>
+ <div class="field"><label>Phone</label><input name="phone" required minlength="7" maxlength="30" value="${dashEscape(currentUser.user_metadata?.phone||'')}"></div>
+ <div class="field"><label>County</label><select name="county" required><option value="">Choose county</option>${(KENYA_COUNTIES||[]).map(c=>'<option>'+dashEscape(c)+'</option>').join('')}</select></div>
+ <div class="field"><label>Your relationship to the property</label><select name="relationship" required><option value="">Choose</option><option value="owner">I am the owner</option><option value="authorised_agent">I am authorised by the owner</option><option value="property_manager">I am the property manager</option></select></div>
+ <div class="field wide"><label>Towns / neighbourhoods</label><textarea name="areas" required minlength="2" maxlength="500" placeholder="Where are your rental properties located?"></textarea></div>
+ <div class="field wide"><label><input type="checkbox" name="permission_confirmed" required> I confirm I own or am authorised to represent the property/properties I submit.</label></div>
+ <div class="field wide"><button class="btn primary" type="submit">Submit landlord application</button></div>
+ </form>`);
+}
+
 function showContributorApplication(){
  const opts=(KENYA_COUNTIES||[]).map(c=>'<option value="'+dashEscape(c)+'">'+dashEscape(c)+'</option>').join('');
  showDashboard('Contributor application','Tell us the counties and areas where you can help customers find homes.',`
@@ -477,6 +495,11 @@ if($('dashboardContent')){
   const p=e.target.closest('[data-open-property]');if(p){showModal('postModal');return;}
  });
  $('dashboardContent').addEventListener('submit',async e=>{
+  if(e.target.id==='landlordApplicationForm'){
+   e.preventDefault();const form=e.target,fd=new FormData(form),btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Submitting…';
+   const {error}=await supabase.from('landlord_applications').insert({user_id:currentUser.id,full_name:String(fd.get('full_name')).trim(),phone:String(fd.get('phone')).trim(),county:String(fd.get('county')),areas:String(fd.get('areas')).trim(),relationship:String(fd.get('relationship')),permission_confirmed:fd.get('permission_confirmed')==='on',status:'pending'});
+   if(error){alert('Landlord applications are not yet enabled on the connected database. '+error.message);btn.disabled=false;btn.textContent='Submit landlord application';return;}await loadAccountDashboard();return;
+  }
   if(e.target.id==='contributorApplicationForm'){
    e.preventDefault();const form=e.target,fd=new FormData(form),counties=Array.from(form.elements.counties.selectedOptions).map(o=>o.value);
    if(!counties.length){alert('Select at least one county.');return;}
