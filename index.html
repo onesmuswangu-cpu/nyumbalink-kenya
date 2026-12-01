@@ -459,6 +459,7 @@ function showLandlordApplication(){
  <div class="field"><label>County</label><select name="county" required><option value="">Choose county</option>${(KENYA_COUNTIES||[]).map(c=>'<option>'+dashEscape(c)+'</option>').join('')}</select></div>
  <div class="field"><label>Your relationship to the property</label><select name="relationship" required><option value="">Choose</option><option value="owner">I am the owner</option><option value="authorised_agent">I am authorised by the owner</option><option value="property_manager">I am the property manager</option></select></div>
  <div class="field wide"><label>Towns / neighbourhoods</label><textarea name="areas" required minlength="2" maxlength="500" placeholder="Where are your rental properties located?"></textarea></div>
+ <div class="field wide"><label>Supporting verification notes (optional)</label><textarea name="proof_notes" maxlength="1500" placeholder="Optional: explain how the team can verify your ownership or authorisation. Do not enter passwords or private account details."></textarea></div>
  <div class="field wide"><label><input type="checkbox" name="permission_confirmed" required> I confirm I own or am authorised to represent the property/properties I submit.</label></div>
  <div class="field wide"><button class="btn primary" type="submit">Submit landlord application</button></div>
  </form>`);
@@ -517,7 +518,7 @@ if($('dashboardContent')){
  $('dashboardContent').addEventListener('submit',async e=>{
   if(e.target.id==='landlordApplicationForm'){
    e.preventDefault();const form=e.target,fd=new FormData(form),btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Submitting…';
-   const {error}=await supabase.from('landlord_applications').insert({user_id:currentUser.id,full_name:String(fd.get('full_name')).trim(),phone:String(fd.get('phone')).trim(),county:String(fd.get('county')),areas:String(fd.get('areas')).trim(),relationship:String(fd.get('relationship')),permission_confirmed:fd.get('permission_confirmed')==='on',status:'pending'});
+   const {error}=await supabase.from('landlord_applications').insert({user_id:currentUser.id,full_name:String(fd.get('full_name')).trim(),phone:String(fd.get('phone')).trim(),county:String(fd.get('county')),areas:String(fd.get('areas')).trim(),relationship:String(fd.get('relationship')),permission_confirmed:fd.get('permission_confirmed')==='on',proof_notes:String(fd.get('proof_notes')||'').trim(),status:'pending'});
    if(error){alert('Landlord applications are not yet enabled on the connected database. '+error.message);btn.disabled=false;btn.textContent='Submit landlord application';return;}await loadAccountDashboard();return;
   }
   if(e.target.id==='contributorApplicationForm'){
