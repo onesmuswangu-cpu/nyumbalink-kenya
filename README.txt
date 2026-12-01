@@ -38,3 +38,22 @@ Profile selection is stored only as Supabase Auth user metadata (`intended_profi
 The selected profile is displayed during signup. Existing login and signup behavior is retained. No new dashboard routing has been implemented; this branch is a gateway integration for review/testing, not a claim that five separate dashboards are complete.
 
 No Supabase schema, RLS, grants, policies, functions, storage settings, or data were changed. No Netlify connection or deployment was made. Do not connect/deploy until review and explicit approval.
+
+
+## Integration branch update — 2026-12-01
+The integration branch now includes:
+- Five-profile gateway and role-aware account routing.
+- Renter dashboard and safe verified-introduction display.
+- Contributor application, request claiming, claim release and house-lead submission.
+- Landlord application form and role-gated landlord dashboard.
+- Interest-only estate-agent and investor screens.
+- Admin queues for property reviews, customer requests, contributor applications, landlord applications and service payments.
+
+Backend-dependent additions are documented in:
+- `SECURITY_REVIEW_2026-12-01.md`
+- `PAYMENT_WORKFLOW_PROPOSAL.md`
+- `database/proposals/landlord_and_payment_workflows.sql`
+
+The online payment UI is deliberately gated by `PAYMENT_CHANNEL_CONFIGURED=false`. Do not enable it until the official KAA NAMI M-Pesa Paybill/Till or Daraja STK Push is configured and tested.
+
+The SQL file is a proposal only. It has not been applied to any Supabase project. The live Supabase project, Netlify site, and GitHub main branch remain unchanged.
