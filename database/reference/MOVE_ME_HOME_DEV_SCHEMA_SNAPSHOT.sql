@@ -1687,6 +1687,12 @@ grant execute on function public.admin_mark_move_refund_paid(uuid,text) to authe
 revoke all on function public.admin_mark_move_cancellation_compensation_paid(uuid,text,text) from public,anon;
 grant execute on function public.admin_mark_move_cancellation_compensation_paid(uuid,text,text) to authenticated;
 
+CREATE INDEX IF NOT EXISTS move_cancel_comp_processed_by_idx ON public.move_cancellation_compensation_records USING btree (processed_by);
+CREATE INDEX IF NOT EXISTS move_cancellation_requests_requested_by_idx ON public.move_cancellation_requests USING btree (requested_by);
+CREATE INDEX IF NOT EXISTS move_cancellation_requests_reviewed_by_idx ON public.move_cancellation_requests USING btree (reviewed_by);
+CREATE INDEX IF NOT EXISTS move_refund_records_payment_record_idx ON public.move_refund_records USING btree (payment_record_id);
+CREATE INDEX IF NOT EXISTS move_refund_records_processed_by_idx ON public.move_refund_records USING btree (processed_by);
+
 DO $do$ BEGIN
  IF NOT EXISTS (SELECT 1 FROM pg_publication_tables WHERE pubname='supabase_realtime' AND schemaname='public' AND tablename='move_messages') THEN ALTER PUBLICATION supabase_realtime ADD TABLE public.move_messages; END IF;
  IF NOT EXISTS (SELECT 1 FROM pg_publication_tables WHERE pubname='supabase_realtime' AND schemaname='public' AND tablename='move_tracking_events') THEN ALTER PUBLICATION supabase_realtime ADD TABLE public.move_tracking_events; END IF;
