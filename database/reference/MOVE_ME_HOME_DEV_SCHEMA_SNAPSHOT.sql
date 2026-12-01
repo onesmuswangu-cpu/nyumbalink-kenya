@@ -1437,7 +1437,8 @@ create policy move_private_locations_customer_or_paid_provider_read on public.mo
 drop policy if exists move_requests_customer_insert on public.move_requests;
 create policy move_requests_customer_insert on public.move_requests as permissive for INSERT to authenticated with check (((customer_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'open'::text]))));
 drop policy if exists move_requests_customer_update on public.move_requests;
-create policy move_requests_customer_update on public.move_requests as permissive for UPDATE to authenticated using (((customer_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'open'::text, 'quoted'::text])))) with check (((customer_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'open'::text, 'quoted'::text, 'assigned'::text, 'cancelled'::text]))));
+drop policy if exists move_requests_customer_or_admin_update on public.move_requests;
+create policy move_requests_customer_or_admin_update on public.move_requests as permissive for UPDATE to authenticated using ((((customer_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'open'::text, 'quoted'::text]))) OR ( SELECT is_admin() AS is_admin))) with check ((((customer_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'open'::text, 'quoted'::text, 'assigned'::text, 'cancelled'::text]))) OR ( SELECT is_admin() AS is_admin)));
 drop policy if exists move_requests_customer_verified_provider_admin_read on public.move_requests;
 create policy move_requests_customer_verified_provider_admin_read on public.move_requests as permissive for SELECT to authenticated using (((customer_id = ( SELECT auth.uid() AS uid)) OR ((status = ANY (ARRAY['open'::text, 'quoted'::text])) AND (EXISTS ( SELECT 1
    FROM move_providers p
@@ -1627,6 +1628,7 @@ grant UPDATE (admin_notes, reviewed_at, reviewed_by, verification_status) on tab
 grant UPDATE (amount, booking_id, created_at, currency, id, payment_provider, payment_status, provider_reference, verified_at, verified_by) on table public.move_payment_records to authenticated;
 grant UPDATE (assigned_by, assignment_status, booking_id, created_at, id, provider_id, staff_id) on table public.move_booking_staff_assignments to authenticated;
 grant UPDATE (belongings_description, customer_notes, destination_area, destination_county, destination_floor, destination_has_lift, destination_town, estimated_item_count, moving_date, photo_paths, pickup_area, pickup_county, pickup_floor, pickup_has_lift, pickup_town, preferred_time, services, status, urgency) on table public.move_requests to authenticated;
+grant update (status, updated_at) on table public.move_requests to authenticated;
 grant UPDATE (booking_id, created_at, description, dispute_category, id, opened_by, resolution_notes, resolved_at, resolved_by, status) on table public.move_disputes to authenticated;
 grant UPDATE (booking_status, customer_confirmed_at, payment_status, payout_status) on table public.move_bookings to authenticated;
 grant UPDATE (capacity_notes, insurance_document_path, logbook_document_path, make_model, registration_number, status, vehicle_type) on table public.move_provider_vehicles to authenticated;
