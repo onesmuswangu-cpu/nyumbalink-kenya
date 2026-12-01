@@ -379,6 +379,7 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
 .account-dashboard[data-dashboard-theme="landlord"]{--role:#b45309;--role-dark:#78350f;--role-soft:#fffbeb;--role-line:#fde68a}
 .account-dashboard[data-dashboard-theme="agent"]{--role:#7e22ce;--role-dark:#581c87;--role-soft:#faf5ff;--role-line:#e9d5ff}
 .account-dashboard[data-dashboard-theme="investor"]{--role:#4338ca;--role-dark:#312e81;--role-soft:#eef2ff;--role-line:#c7d2fe}
+.account-dashboard[data-dashboard-theme="admin"]{--role:#0f172a;--role-dark:#111827;--role-soft:#f1f5f9;--role-line:#cbd5e1}
 .account-dashboard .section-head{border-bottom:3px solid var(--role-line);padding-bottom:16px}
 .account-dashboard #dashboardTitle{color:var(--role-dark)}
 .account-dashboard #dashboardContent .dashboard-panel{border-top:3px solid var(--role-line)}
@@ -546,6 +547,7 @@ function dashboardThemeFor(title){
  if(t.includes('landlord')||t.includes('property owner'))return 'landlord';
  if(t.includes('estate agent'))return 'agent';
  if(t.includes('investor'))return 'investor';
+ if(t.includes('admin'))return 'admin';
  return 'renter';
 }
 function showDashboard(title,intro,html){
@@ -559,6 +561,7 @@ async function loadAccountDashboard(){
  const [pr,ar,lr]=await Promise.all([supabase.from('profiles').select('role').eq('id',currentUser.id).maybeSingle(),supabase.from('contributor_applications').select('status,admin_notes').eq('user_id',currentUser.id).maybeSingle(),supabase.from('landlord_applications').select('status,admin_notes').eq('user_id',currentUser.id).maybeSingle()]);
  if(pr.error){showDashboard('Account dashboard','Secure account check required.','<div class="dashboard-alert dashboard-warning">We could not verify your account permissions. Please refresh and try again.</div>');return;}
  const role=pr.data?.role||'customer', app=ar.data, intended=currentUser.user_metadata?.intended_profile||'renter';
+ if(role==='admin'){showAdminDashboard();return;}
  if(role==='landlord'){await loadLandlordDashboard();return;}
  if(app?.status==='approved'){await loadContributorDashboard();return;}
  if(app?.status==='pending'){showDashboard('Contributor application','Your application is awaiting review.','<div class="dashboard-alert">Your application is pending. You cannot claim customer requests until approved.</div>');return;}
@@ -571,6 +574,19 @@ async function loadAccountDashboard(){
  await loadRenterDashboard();
 }
 
+function showAdminDashboard(){
+ showDashboard('KAA NAMI Admin Dashboard','Your control centre for reviewing activity across the rental marketplace.',`
+  <div class="role-hero"><div class="role-hero-icon">🛡️</div><div><span class="role-kicker">ADMIN CONTROL CENTRE</span><h3>Keep every part of KAA NAMI moving.</h3><p>Review new submissions, verify applications and monitor service activity. Sensitive actions remain permission-checked.</p></div></div>
+  <div class="dashboard-grid">
+   <div class="dashboard-card"><h3>Property reviews</h3><p class="dashboard-muted">Check new rental listings before publication.</p><a class="btn primary small" href="#admin" data-admin-jump="adminPropertiesTab">Open property reviews</a></div>
+   <div class="dashboard-card"><h3>Customer requests</h3><p class="dashboard-muted">See renters waiting for house-finding help.</p><a class="btn primary small" href="#admin" data-admin-jump="adminRequestsTab">Open requests</a></div>
+   <div class="dashboard-card"><h3>Contributor applications</h3><p class="dashboard-muted">Review people applying to join the network.</p><a class="btn primary small" href="#admin" data-admin-jump="adminContributorsTab">Review contributors</a></div>
+   <div class="dashboard-card"><h3>House leads</h3><p class="dashboard-muted">Check submitted leads and verification details.</p><a class="btn primary small" href="#admin" data-admin-jump="adminLeadsTab">Review house leads</a></div>
+   <div class="dashboard-card"><h3>Landlord applications</h3><p class="dashboard-muted">Review property-owner access requests.</p><a class="btn primary small" href="#admin" data-admin-jump="adminLandlordsTab">Review landlords</a></div>
+   <div class="dashboard-card"><h3>Service payments</h3><p class="dashboard-muted">Monitor payment records and verification status.</p><a class="btn primary small" href="#admin" data-admin-jump="adminPaymentsTab">View payments</a></div>
+  </div>`);
+ document.querySelectorAll('[data-admin-jump]').forEach(a=>a.addEventListener('click',()=>{const target=$(a.dataset.adminJump);if(target)target.click();}));
+}
 function showEstateAgentDashboard(){
  showDashboard('Estate agent workspace','A professional space for property agents interested in working with KAA NAMI.',`
  <div class="role-hero"><div class="role-hero-icon">🏢</div><div><span class="role-kicker">PROPERTY PROFESSIONAL</span><h3>Grow your property connections.</h3><p>Explore how verified estate professionals may collaborate with KAA NAMI. This programme is not yet open for live agent access.</p></div></div>
