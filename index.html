@@ -581,6 +581,7 @@ if($('dashboardContent')){
   const become=e.target.closest('[data-become-contributor]');if(become){become.disabled=true;become.textContent='Opening application…';const {error}=await supabase.auth.updateUser({data:{intended_profile:'contributor',intended_profile_label:'House-finding contributor'}});if(error){alert(error.message);become.disabled=false;become.textContent='Apply as a contributor';return;}const {data}=await supabase.auth.getUser();currentUser=data.user;await loadAccountDashboard();return;}
   const c=e.target.closest('[data-claim-request]');if(c){c.disabled=true;const {error}=await supabase.rpc('claim_house_request',{p_house_request_id:c.dataset.claimRequest});if(error)alert(error.message);await loadContributorDashboard();return;}
   const r=e.target.closest('[data-release-claim]');if(r){r.disabled=true;const {error}=await supabase.rpc('release_house_request_claim',{p_claim_id:r.dataset.releaseClaim});if(error)alert(error.message);await loadContributorDashboard();return;}
+  const reconfirm=e.target.closest('[data-reconfirm-property]');if(reconfirm){if(!confirm('Confirm that this house is still available and you still have the owner/authorised representative permission? This renews the listing for 7 days.'))return;reconfirm.disabled=true;const {error}=await supabase.rpc('reconfirm_community_property',{p_property_id:reconfirm.dataset.reconfirmProperty,p_still_available:true,p_permission_confirmed:true});if(error){alert(error.message);reconfirm.disabled=false;return;}alert('Listing renewed for 7 days.');await loadContributorDashboard();return;}
   const s=e.target.closest('[data-scroll]');if(s){document.getElementById(s.dataset.scroll)?.scrollIntoView({behavior:'smooth'});return;}
   const p=e.target.closest('[data-open-property]');if(p){showModal('postModal');return;}
   const accept=e.target.closest('[data-accept-intro]');
@@ -606,6 +607,25 @@ if($('dashboardContent')){
    e.preventDefault();const form=e.target,fd=new FormData(form),btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Submitting…';
    const {error}=await supabase.rpc('customer_submit_service_payment_reference',{p_payment_id:form.dataset.paymentReference,p_provider:'M-Pesa',p_reference:String(fd.get('reference')).trim()});
    if(error){alert(error.message);btn.disabled=false;btn.textContent='Submit payment reference';return;}await loadRenterDashboard();
+  }
+  if(e.target.id==='communityPropertyForm'){
+   e.preventDefault();const form=e.target,fd=new FormData(form),btn=form.querySelector('button[type="submit"]'),photos=Array.from(form.elements.photos.files||[]),video=form.elements.video.files?.[0]||null;
+   if(photos.length<5||photos.length>10){alert('Upload between 5 and 10 genuine house photos.');return;}
+   for(const file of photos){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5242880){alert('Each house photo must be JPG, PNG or WebP and no larger than 5 MB.');return;}}
+   if(video&&(!['video/mp4','video/quicktime','video/webm'].includes(video.type)||video.size>52428800)){alert('The optional walkthrough must be MP4, MOV or WebM and no larger than 50 MB.');return;}
+   if(fd.get('permission_confirmed')!=='on'){alert('Confirm owner/authorised representative permission before submitting.');return;}
+   btn.disabled=true;btn.textContent='Uploading secure property evidence…';const photoPaths=[];let videoPath=null;
+   try{
+    for(const file of photos){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=currentUser.id+'/'+crypto.randomUUID()+'.'+ext;const up=await supabase.storage.from('property-media').upload(path,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;photoPaths.push(path);}
+    if(video){const ext=video.type==='video/quicktime'?'mov':video.type==='video/webm'?'webm':'mp4';videoPath=currentUser.id+'/'+crypto.randomUUID()+'.'+ext;const up=await supabase.storage.from('property-video').upload(videoPath,video,{contentType:video.type,upsert:false});if(up.error)throw up.error;}
+    const amenities=String(fd.get('amenities')||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,20);
+    const {error}=await supabase.rpc('submit_community_property',{p_title:String(fd.get('title')).trim(),p_description:String(fd.get('description')||'').trim(),p_property_type:String(fd.get('property_type')),p_county:String(fd.get('county')),p_town:String(fd.get('town')).trim(),p_neighbourhood:String(fd.get('neighbourhood')||'').trim(),p_monthly_rent:Number(fd.get('monthly_rent')),p_bedrooms:Number(fd.get('bedrooms'))||0,p_bathrooms:Number(fd.get('bathrooms'))||0,p_amenities:amenities,p_available_from:String(fd.get('available_from')),p_photo_paths:photoPaths,p_video_path:videoPath,p_contact_name:String(fd.get('contact_name')).trim(),p_contact_phone:String(fd.get('contact_phone')).trim(),p_permission_method:String(fd.get('permission_method'))});
+    if(error)throw error;
+    alert('House submitted for KAA NAMI verification. It will appear in public search only after approval. If approved, it stays active for 7 days before you need to reconfirm it.');
+    form.reset();await loadContributorDashboard();
+   }catch(err){if(photoPaths.length)await supabase.storage.from('property-media').remove(photoPaths);if(videoPath)await supabase.storage.from('property-video').remove([videoPath]);alert(err.message||'Property submission failed. Please try again.');}
+   finally{btn.disabled=false;btn.textContent='Submit house for verification';}
+   return;
   }
   if(e.target.matches('[data-lead-form]')){
    e.preventDefault();const form=e.target,fd=new FormData(form),btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Submitting…';
