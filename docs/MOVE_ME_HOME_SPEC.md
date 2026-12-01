@@ -76,3 +76,11 @@ A nationwide Kenyan moving-services marketplace. It is open to anyone moving hou
 - No public rollout until Kenyan legal review covers data protection, identity-document handling, consumer protection, insurance disclosure/liability, tax and payment-provider obligations.
 - Run end-to-end tests for customer, individual provider, company manager, team member and admin/support roles; test cross-account isolation, RLS, storage access, cancellation, refund, dispute, payment replay and duplicate payout prevention.
 - Add monitoring, audit logs, support escalation and operational procedures before launch.
+
+
+## Launch compliance gates
+- The rental marketplace and paid scout/contributor model must be reviewed against the Estate Agents Act and EARB registration requirements. Contributor naming does not itself create an exemption.
+- Provider payment collection and 80% remittance must use an appropriately authorised payment provider and receive legal confirmation under the National Payment System Act before live money is processed.
+- Data protection registration, ID-document minimisation/retention, privacy notices and cross-border hosting safeguards must be reviewed before collecting real identity documents or customer addresses.
+- The Consumer Protection Act online/remote agreement disclosure, cancellation and copy-of-agreement requirements must be built into the final booking flow.
+- No production payments, public launch or real ID uploads until written legal and operational sign-off.
