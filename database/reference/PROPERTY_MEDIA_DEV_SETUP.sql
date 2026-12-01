@@ -8,6 +8,7 @@ on conflict(id) do update set public=false,file_size_limit=excluded.file_size_li
 
 drop policy if exists property_media_select_approved on storage.objects;
 drop policy if exists property_media_select_owner_admin on storage.objects;
+drop policy if exists property_media_select_authenticated on storage.objects;
 drop policy if exists property_media_insert_own on storage.objects;
 drop policy if exists property_media_delete_own_admin on storage.objects;
 
@@ -19,11 +20,15 @@ for select to anon using (
  )
 );
 
-create policy property_media_select_owner_admin on storage.objects
+create policy property_media_select_authenticated on storage.objects
 for select to authenticated using (
  bucket_id='property-media' and (
   (storage.foldername(name))[1]=(select auth.uid())::text
   or (select public.is_admin())
+  or exists (
+   select 1 from public.properties p
+   where p.status='approved' and p.photo_urls @> array[storage.objects.name]
+  )
  )
 );
 
