@@ -1,57 +1,315 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+:root { --navy: #102a43; --ink: #172b4d; --muted: #64748b; --teal: #087e8b; --mint: #e7f5f2; --gold: #f3b544; --paper: #f7f9fc; --line: #e5eaf0; --white: #fff; --shadow: 0 16px 45px rgba(16,42,67,.10); }
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body { margin: 0px; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; }
+
+button, input, select, textarea { font: inherit; }
+
+button, a { -webkit-tap-highlight-color: transparent; }
+
+a { color: inherit; text-decoration: none; }
+
+.wrap { width: min(1160px, 100% - 36px); margin: auto; }
+
+.topbar { background: var(--navy); color: rgb(219, 232, 244); font-size: 12px; padding: 9px 0px; }
+
+.topbar .wrap { display: flex; justify-content: space-between; gap: 12px; }
+
+.nav { height: 76px; background: rgb(255, 255, 255); display: flex; align-items: center; border-bottom: 1px solid var(--line); position: sticky; top: 0px; z-index: 10; }
+
+.navin { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+.brand { display: flex; align-items: center; gap: 10px; font: 800 22px Manrope, sans-serif; letter-spacing: -0.8px; color: var(--navy); }
+
+.mark { width: 39px; height: 39px; border-radius: 13px; background: linear-gradient(145deg, rgb(11, 135, 144), rgb(7, 91, 112)); display: grid; place-items: center; color: white; font-weight: 800; font-size: 19px; box-shadow: rgba(8, 126, 139, 0.2) 0px 7px 15px; }
+
+.brand span em { font-style: normal; color: var(--teal); }
+
+.links { display: flex; align-items: center; gap: 25px; font-size: 14px; font-weight: 700; color: rgb(65, 85, 109); }
+
+.links a:hover { color: var(--teal); }
+
+.navactions { display: flex; gap: 10px; align-items: center; }
+
+.btn { border: 0px; border-radius: 12px; padding: 12px 17px; font-weight: 800; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+
+.btn:hover { transform: translateY(-1px); }
+
+.primary { background: var(--teal); color: white; box-shadow: rgba(8, 126, 139, 0.19) 0px 7px 16px; }
+
+.dark { background: var(--navy); color: white; }
+
+.soft { background: var(--mint); color: var(--teal); }
+
+.outline { background: rgb(255, 255, 255); border: 1px solid var(--line); color: var(--navy); }
+
+.small { padding: 9px 13px; font-size: 13px; }
+
+.hero { background: radial-gradient(circle at 82% 15%, rgb(45, 130, 144) 0px, transparent 29%), linear-gradient(120deg, rgb(16, 42, 67) 0%, rgb(18, 61, 85) 58%, rgb(12, 104, 113) 100%); color: white; padding: 76px 0px 88px; overflow: hidden; position: relative; }
+
+.hero::after { content: ""; position: absolute; width: 430px; height: 430px; border: 1px solid rgba(255, 255, 255, 0.125); border-radius: 50%; right: -130px; bottom: -240px; box-shadow: rgba(255, 255, 255, 0.03) 0px 0px 0px 45px, rgba(255, 255, 255, 0.024) 0px 0px 0px 90px; }
+
+.hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: center; gap: 48px; position: relative; z-index: 1; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: rgb(185, 231, 226); font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+
+h1, h2, h3, p { margin-top: 0px; }
+
+h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing: -2.5px; margin: 18px 0px; }
+
+.hero p { font-size: 17px; line-height: 1.7; color: rgb(215, 230, 237); max-width: 550px; }
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+.hero .btn { padding: 15px 20px; }
+
+.hero .outline { background: rgba(255, 255, 255, 0.08); color: rgb(255, 255, 255); border-color: rgba(255, 255, 255, 0.314); }
+
+.trustline { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 28px; color: rgb(196, 216, 226); font-size: 12px; }
+
+.trustline span::before { content: "✓"; color: rgb(117, 213, 200); font-weight: 900; margin-right: 7px; }
+
+.hero-art { min-height: 360px; position: relative; }
+
+.photo-main { position: absolute; inset: 18px 20px 18px 35px; border-radius: 28px; background: linear-gradient(145deg, rgb(229, 244, 239) 0%, rgb(198, 227, 220) 48%, rgb(145, 196, 189) 100%); box-shadow: rgba(6, 24, 39, 0.4) 0px 25px 60px; overflow: hidden; }
+
+.photo-main::after { content: ""; position: absolute; inset: 18% 12% 0px; border-radius: 18px 18px 0px 0px; background: linear-gradient(145deg, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 48%, rgb(233, 241, 237) 48%); clip-path: polygon(50% 0px, 100% 28%, 100% 100%, 0px 100%, 0px 28%); opacity: 0.92; }
+
+.photo-main::before { content: ""; position: absolute; z-index: 1; left: 42%; bottom: 0px; width: 18%; height: 34%; background: rgb(154, 184, 176); border-radius: 8px 8px 0px 0px; }
+
+.photo-label { position: absolute; z-index: 2; bottom: 22px; left: 24px; right: 24px; background: rgba(16, 42, 67, 0.93); color: rgb(255, 255, 255); padding: 15px 18px; border-radius: 14px; }
+
+.photo-label strong { font: 800 20px Manrope; }
+
+.photo-label small { display: block; color: rgb(220, 233, 237); margin-top: 5px; }
+
+.float-card { position: absolute; background: white; color: var(--ink); padding: 15px 17px; border-radius: 16px; box-shadow: var(--shadow); }
+
+.float-card.one { left: 0px; top: 0px; }
+
+.float-card.two { right: 0px; bottom: 0px; }
+
+.float-card b { display: block; font-size: 20px; font-family: Manrope; }
+
+.float-card small { color: var(--muted); }
+
+.searchbox { background: rgb(255, 255, 255); border-radius: 18px; padding: 18px; box-shadow: rgba(6, 24, 39, 0.208) 0px 18px 45px; margin-top: -36px; position: relative; z-index: 2; }
+
+.searchgrid { display: grid; grid-template-columns: 1fr 1fr 1.55fr 1fr auto; align-items: end; gap: 10px; }
+
+.field label { display: block; font-size: 11px; font-weight: 800; color: rgb(113, 128, 150); text-transform: uppercase; letter-spacing: 0.8px; margin: 0px 0px 7px; }
+
+.field input, .field select, .field textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 13px; background: rgb(255, 255, 255); color: var(--ink); outline: none; min-width: 0px; }
+
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--teal); box-shadow: rgba(8, 126, 139, 0.086) 0px 0px 0px 3px; }
+
+.searchgrid .btn { align-self: end; height: 46px; }
+
+.searchgrid .hint { grid-column: 1 / -1; margin: 0px; }
+
+.section { padding: 72px 0px; }
+
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; }
+
+.kicker { color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+
+.section h2 { font: 800 clamp(27px, 3.2vw, 38px) / 1.15 Manrope; letter-spacing: -1.1px; margin: 9px 0px; }
+
+.sub { color: var(--muted); line-height: 1.65; max-width: 600px; margin: 0px; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.property { background: white; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: rgba(16, 42, 67, 0.03) 0px 5px 18px; }
+
+.property-img { height: 190px; background: center center / cover rgb(234, 241, 242); position: relative; }
+
+.property-img.photo-placeholder { display: grid; place-items: center; background: linear-gradient(145deg, rgb(237, 244, 242), rgb(220, 233, 231)); color: rgb(82, 107, 112); text-align: center; padding: 22px; }
+
+.photo-placeholder .photo-note { display: block; font-size: 13px; font-weight: 700; line-height: 1.5; max-width: 220px; }
+
+.tag { position: absolute; top: 13px; left: 13px; background: rgb(255, 255, 255); color: var(--teal); padding: 7px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+
+.property-body { padding: 18px; }
+
+.price { font: 800 21px Manrope; color: var(--navy); }
+
+.price small { font: 500 12px "DM Sans"; color: var(--muted); }
+
+.property h3 { font: 800 17px Manrope; margin: 8px 0px; }
+
+.location { font-size: 13px; color: var(--muted); }
+
+.meta { display: flex; gap: 15px; border-top: 1px solid var(--line); padding-top: 13px; margin-top: 15px; color: rgb(83, 103, 125); font-size: 12px; }
+
+.empty { background: rgb(255, 255, 255); border: 1px dashed rgb(184, 200, 211); border-radius: 18px; padding: 32px; text-align: center; color: var(--muted); grid-column: 1 / -1; }
+
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+.step { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 23px; }
+
+.num { width: 38px; height: 38px; background: var(--mint); color: var(--teal); border-radius: 12px; display: grid; place-items: center; font-weight: 900; margin-bottom: 18px; }
+
+.step h3 { font: 800 17px Manrope; margin-bottom: 8px; }
+
+.step p { font-size: 13px; color: var(--muted); line-height: 1.65; margin: 0px; }
+
+.cta { background: linear-gradient(120deg, rgb(233, 245, 243), rgb(237, 243, 250)); border: 1px solid rgb(220, 235, 233); border-radius: 24px; padding: 38px; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+
+.cta h2 { font: 800 29px Manrope; margin: 8px 0px; }
+
+.cta p { color: var(--muted); margin: 0px; }
+
+.footer { background: rgb(13, 34, 55); color: rgb(213, 225, 233); padding: 48px 0px 25px; }
+
+.footgrid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 30px; }
+
+.footer .brand { color: white; }
+
+.footer p, .footer a { font-size: 13px; color: rgb(174, 191, 203); line-height: 1.8; }
+
+.footer h4 { color: rgb(255, 255, 255); margin: 0px 0px 14px; }
+
+.footlinks { display: grid; gap: 7px; }
+
+.copyright { border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 32px; padding-top: 18px; color: rgb(145, 165, 181); font-size: 12px; }
+
+.modal { position: fixed; inset: 0px; background: rgba(7, 27, 45, 0.8); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 30; }
+
+.modal.open { display: flex; }
+
+.dialog { background: white; width: min(520px, 100%); max-height: 90vh; overflow: auto; border-radius: 20px; padding: 25px; box-shadow: rgba(0, 0, 0, 0.333) 0px 30px 80px; }
+
+.dialog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+
+.dialog h2 { font: 800 24px Manrope; margin: 0px; }
+
+.x { border: 0px; background: rgb(241, 245, 248); border-radius: 9px; padding: 8px 11px; cursor: pointer; }
+
+.formgrid { display: grid; gap: 13px; }
+
+.formgrid .btn { width: 100%; margin-top: 5px; }
+
+.hint { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.notice { padding: 11px 13px; border-radius: 10px; background: rgb(239, 248, 246); color: rgb(23, 107, 101); font-size: 13px; display: none; }
+
+.notice.show { display: block; }
+
+.admin-panel { background: rgb(255, 255, 255); border: 1px solid var(--line); border-radius: 18px; padding: 24px; margin: 40px auto; }
+
+.admin-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0px; }
+
+.admin-tabs button { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: rgb(241, 245, 248); color: var(--navy); font-weight: 800; cursor: pointer; }
+
+.admin-tabs button.active { background: var(--navy); color: rgb(255, 255, 255); }
+
+.admin-item { padding: 16px 0px; border-bottom: 1px solid var(--line); }
+
+.admin-item:last-child { border-bottom: 0px; }
+
+.admin-status { display: inline-block; border-radius: 30px; padding: 4px 9px; background: rgb(241, 245, 248); font-size: 12px; font-weight: 800; text-transform: capitalize; }
+
+.admin-status.pending { background: rgb(255, 244, 214); color: rgb(128, 91, 0); }
+
+.admin-status.approved { background: rgb(229, 245, 236); color: rgb(23, 99, 63); }
+
+.admin-status.rejected { background: rgb(253, 233, 231); color: rgb(161, 38, 28); }
+
+.admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.admin-actions button { border: 0px; border-radius: 9px; padding: 10px 13px; font-weight: 800; cursor: pointer; }
+
+.admin-actions .approve { background: rgb(22, 121, 75); color: white; }
+
+.admin-actions .reject { background: rgb(180, 35, 24); color: white; }
+
+.admin-error { color: rgb(161, 38, 28); background: rgb(255, 240, 239); padding: 12px; border-radius: 10px; }
+
+.userbar { font-size: 12px; color: var(--muted); }
+
+.mobile-menu { display: none; }
+
+@media (max-width: 850px) {
+  .links { display: none; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero { padding: 58px 0px 70px; }
+  .hero-art { min-height: 300px; max-width: 570px; width: 100%; margin: auto; }
+  .searchgrid { grid-template-columns: 1fr 1fr; }
+  .searchgrid .btn { grid-column: 1 / -1; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .footgrid { grid-template-columns: 1fr 1fr; }
+  .footgrid > div:first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 560px) {
+  .wrap { width: min(100% - 28px, 1160px); }
+  .topbar .wrap { justify-content: center; }
+  .topbar .wrap span:last-child { display: none; }
+  .nav { height: 66px; }
+  .brand { font-size: 19px; }
+  .navactions .outline { display: none; }
+  .hero { padding: 48px 0px 62px; }
+  h1 { font-size: 43px; }
+  .hero p { font-size: 15px; }
+  .hero-art { min-height: 245px; }
+  .photo-main { inset: 12px 10px 12px 22px; }
+  .float-card { padding: 11px 12px; }
+  .float-card b { font-size: 17px; }
+  .searchbox { padding: 14px; margin-top: -25px; }
+  .searchgrid { grid-template-columns: 1fr; }
+  .searchgrid .btn { grid-column: auto; }
+  .section { padding: 52px 0px; }
+  .section-head { align-items: start; flex-direction: column; }
+  .cards, .how { grid-template-columns: 1fr; }
+  .property-img { height: 205px; }
+  .cta { padding: 25px; align-items: start; flex-direction: column; }
+  .footgrid { grid-template-columns: 1fr; }
+  .footgrid > div:first-child { grid-column: auto; }
+  .footer { padding-top: 38px; }
+}</style>
+
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ae797def-a65c-4a91-8e48-49d1225eacbf
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102a43">
-<title>NyumbaLink Kenya — Choose your profile</title>
-<meta name="description" content="Choose your NyumbaLink profile: renter, house-finding contributor, property owner, estate agent or investor.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#102a43;--ink:#172b4d;--muted:#64748b;--teal:#087e8b;--mint:#e7f5f2;--gold:#f3b544;--paper:#f7f9fc;--line:#e5eaf0;--white:#fff;--shadow:0 16px 45px rgba(16,42,67,.10)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select,textarea{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}.topbar{background:var(--navy);color:#dbe8f4;font-size:12px;padding:9px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px}.nav{height:76px;background:#fff;display:flex;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.navin{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font:800 22px Manrope,sans-serif;letter-spacing:-.8px;color:var(--navy)}.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#0b8790,#075b70);display:grid;place-items:center;color:white;font-weight:800;font-size:19px;box-shadow:0 7px 15px #087e8b33}.brand span em{font-style:normal;color:var(--teal)}.links{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:700;color:#41556d}.links a:hover{color:var(--teal)}.navactions{display:flex;gap:10px;align-items:center}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{transform:translateY(-1px)}.primary{background:var(--teal);color:white;box-shadow:0 7px 16px #087e8b30}.dark{background:var(--navy);color:white}.soft{background:var(--mint);color:var(--teal)}.outline{background:#fff;border:1px solid var(--line);color:var(--navy)}.small{padding:9px 13px;font-size:13px}.hero{background:radial-gradient(circle at 82% 15%,#2d8290 0,transparent 29%),linear-gradient(120deg,#102a43 0%,#123d55 58%,#0c6871 100%);color:white;padding:76px 0 88px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff20;border-radius:50%;right:-130px;bottom:-240px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:48px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#b9e7e2;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}h1,h2,h3,p{margin-top:0}h1{font:800 clamp(38px,5vw,62px)/1.06 Manrope,sans-serif;letter-spacing:-2.5px;margin:18px 0}.hero p{font-size:17px;line-height:1.7;color:#d7e6ed;max-width:550px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero .btn{padding:15px 20px}.hero .outline{background:#ffffff14;color:#fff;border-color:#ffffff50}.trustline{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px;color:#c4d8e2;font-size:12px}.trustline span:before{content:"✓";color:#75d5c8;font-weight:900;margin-right:7px}.hero-art{min-height:360px;position:relative}.photo-main{position:absolute;inset:18px 20px 18px 35px;border-radius:28px;background:linear-gradient(145deg,#e6f2ef 0%,#b8d8d1 100%);box-shadow:0 25px 60px #06182766;overflow:hidden}.photo-main.photo-awaiting{display:flex;align-items:center;justify-content:center}.photo-main.photo-awaiting:before,.photo-main.photo-awaiting:after{content:none}.photo-stamp{position:absolute;top:26px;left:26px;color:#315e61;font-size:11px;font-weight:800;letter-spacing:2px}.photo-label{position:absolute;z-index:2;bottom:22px;left:24px;right:24px;background:#102a43ed;color:#fff;padding:15px 18px;border-radius:14px}.photo-label strong{font:800 20px Manrope}.photo-label small{display:block;color:#dce9ed;margin-top:5px}.float-card{position:absolute;background:white;color:var(--ink);padding:15px 17px;border-radius:16px;box-shadow:var(--shadow)}.float-card.one{left:0;top:0}.float-card.two{right:0;bottom:0}.float-card b{display:block;font-size:20px;font-family:Manrope}.float-card small{color:var(--muted)}.searchbox{background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 45px #06182735;margin-top:-36px;position:relative;z-index:2}.searchgrid{display:grid;grid-template-columns:1fr 1fr 1.55fr 1fr auto;align-items:end;gap:10px}.field label{display:block;font-size:11px;font-weight:800;color:#718096;text-transform:uppercase;letter-spacing:.8px;margin:0 0 7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff;color:var(--ink);outline:none;min-width:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087e8b16}.searchgrid .btn{align-self:end;height:46px}.searchgrid .hint{grid-column:1/-1;margin:0}.section{padding:72px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}.kicker{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.section h2{font:800 clamp(27px,3.2vw,38px)/1.15 Manrope;letter-spacing:-1.1px;margin:9px 0}.sub{color:var(--muted);line-height:1.65;max-width:600px;margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.property{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #102a4308}.property-img{height:190px;background:#eaf1f2 center/cover;position:relative}.property-img.photo-placeholder{display:grid;place-items:center;background:linear-gradient(145deg,#edf4f2,#dce9e7);color:#526b70;text-align:center;padding:22px}.photo-placeholder .photo-note{display:block;font-size:13px;font-weight:700;line-height:1.5;max-width:220px}.tag{position:absolute;top:13px;left:13px;background:#fff;color:var(--teal);padding:7px 10px;border-radius:8px;font-size:11px;font-weight:800}.property-body{padding:18px}.price{font:800 21px Manrope;color:var(--navy)}.price small{font:500 12px "DM Sans";color:var(--muted)}.property h3{font:800 17px Manrope;margin:8px 0}.location{font-size:13px;color:var(--muted)}.meta{display:flex;gap:15px;border-top:1px solid var(--line);padding-top:13px;margin-top:15px;color:#53677d;font-size:12px}.empty{background:#fff;border:1px dashed #b8c8d3;border-radius:18px;padding:32px;text-align:center;color:var(--muted);grid-column:1/-1}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{background:white;border:1px solid var(--line);border-radius:16px;padding:23px}.num{width:38px;height:38px;background:var(--mint);color:var(--teal);border-radius:12px;display:grid;place-items:center;font-weight:900;margin-bottom:18px}.step h3{font:800 17px Manrope;margin-bottom:8px}.step p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}.cta{background:linear-gradient(120deg,#e9f5f3,#edf3fa);border:1px solid #dcebe9;border-radius:24px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:25px}.cta h2{font:800 29px Manrope;margin:8px 0}.cta p{color:var(--muted);margin:0}.footer{background:#0d2237;color:#d5e1e9;padding:48px 0 25px}.footgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}.footer .brand{color:white}.footer p,.footer a{font-size:13px;color:#aebfcb;line-height:1.8}.footer h4{color:#fff;margin:0 0 14px}.footlinks{display:grid;gap:7px}.copyright{border-top:1px solid #ffffff1a;margin-top:32px;padding-top:18px;color:#91a5b5;font-size:12px}.modal{position:fixed;inset:0;background:#071b2dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modal.open{display:flex}.dialog{background:white;width:min(520px,100%);max-height:90vh;overflow:auto;border-radius:20px;padding:25px;box-shadow:0 30px 80px #0005}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialog h2{font:800 24px Manrope;margin:0}.x{border:0;background:#f1f5f8;border-radius:9px;padding:8px 11px;cursor:pointer}.formgrid{display:grid;gap:13px}.formgrid .btn{width:100%;margin-top:5px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.notice{padding:11px 13px;border-radius:10px;background:#eff8f6;color:#176b65;font-size:13px;display:none}.notice.show{display:block}.admin-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin:40px auto}.admin-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.admin-tabs button{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#f1f5f8;color:var(--navy);font-weight:800;cursor:pointer}.admin-tabs button.active{background:var(--navy);color:#fff}.admin-item{padding:16px 0;border-bottom:1px solid var(--line)}.admin-item:last-child{border-bottom:0}.admin-status{display:inline-block;border-radius:30px;padding:4px 9px;background:#f1f5f8;font-size:12px;font-weight:800;text-transform:capitalize}.admin-status.pending{background:#fff4d6;color:#805b00}.admin-status.approved{background:#e5f5ec;color:#17633f}.admin-status.rejected{background:#fde9e7;color:#a1261c}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-actions button{border:0;border-radius:9px;padding:10px 13px;font-weight:800;cursor:pointer}.admin-actions .approve{background:#16794b;color:white}.admin-actions .reject{background:#b42318;color:white}.admin-error{color:#a1261c;background:#fff0ef;padding:12px;border-radius:10px}.userbar{font-size:12px;color:var(--muted)}.mobile-menu{display:none}
+<title>NyumbaLink Kenya — We find. You choose. You move.</title>
+<meta name="description" content="Find rental homes across Kenya, compare monthly rent and search for a home within your budget with NyumbaLink.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
-.profile-gateway{background:radial-gradient(circle at 88% 0%,#d8f0ec 0,transparent 30%),linear-gradient(135deg,#f5f9fb,#eef5f7);padding:58px 0 54px;border-bottom:1px solid var(--line)}
-.gateway-head{max-width:760px;margin:0 auto 28px;text-align:center}.gateway-head h1{font:800 clamp(32px,4.4vw,48px)/1.1 Manrope,sans-serif;letter-spacing:-1.8px;color:var(--navy);margin:12px 0}.gateway-head p{color:var(--muted);font-size:16px;line-height:1.65;margin:0 auto;max-width:650px}
-.profile-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.profile-card{grid-column:span 2;min-height:218px;background:#fff;border:1px solid #dfe8ed;border-radius:19px;padding:21px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 8px 25px rgba(16,42,67,.055);transition:transform .18s,border-color .18s,box-shadow .18s;cursor:pointer;color:var(--ink)}.profile-card:nth-child(4){grid-column:2 / span 2}.profile-card:nth-child(5){grid-column:4 / span 2}.profile-card:hover,.profile-card:focus-visible{transform:translateY(-3px);border-color:#79bcb7;box-shadow:0 14px 30px rgba(16,42,67,.11);outline:none}.profile-icon{width:48px;height:48px;border-radius:14px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:24px;margin-bottom:15px}.profile-card strong{font:800 17px Manrope,sans-serif;line-height:1.3}.profile-card .profile-desc{font-size:13px;color:var(--muted);line-height:1.55;margin-top:7px;flex:1}.profile-card .profile-cta{font-size:12px;color:var(--teal);font-weight:800;margin-top:15px}.gateway-foot{text-align:center;margin-top:24px;color:var(--muted);font-size:13px}.gateway-foot button{border:0;background:none;color:var(--teal);font-weight:800;text-decoration:underline;cursor:pointer}.profile-disclaimer{max-width:780px;margin:16px auto 0;text-align:center;font-size:11px;line-height:1.55;color:#718096}.selected-profile{display:none;background:#eff8f6;border:1px solid #cfe9e3;border-radius:12px;padding:12px 14px;margin:0 0 15px;color:#176b65;font-size:13px;line-height:1.5}.selected-profile.show{display:block}
-@media(max-width:850px){.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-card,.profile-card:nth-child(4),.profile-card:nth-child(5){grid-column:auto}.profile-card:last-child{grid-column:1/-1;min-height:180px}}
-@media(max-width:560px){.profile-gateway{padding:42px 0 38px}.gateway-head{margin-bottom:22px}.gateway-head p{font-size:14px}.profile-grid{gap:10px}.profile-card{min-height:205px;padding:16px;border-radius:16px}.profile-card strong{font-size:15px}.profile-card .profile-desc{font-size:12px}.profile-card:last-child{min-height:165px}}
-
-@media(max-width:850px){.links{display:none}.hero-grid{grid-template-columns:1fr}.hero{padding:58px 0 70px}.hero-art{min-height:300px;max-width:570px;width:100%;margin:auto}.searchgrid{grid-template-columns:1fr 1fr}.searchgrid .btn{grid-column:1/-1}.cards{grid-template-columns:repeat(2,1fr)}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
-@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.topbar .wrap{justify-content:center}.topbar .wrap span:last-child{display:none}.nav{height:66px}.brand{font-size:19px}.navactions .outline{display:none}.hero{padding:48px 0 62px}h1{font-size:43px}.hero p{font-size:15px}.hero-art{min-height:245px}.photo-main{inset:12px 10px 12px 22px}.float-card{padding:11px 12px}.float-card b{font-size:17px}.searchbox{padding:14px;margin-top:-25px}.searchgrid{grid-template-columns:1fr}.searchgrid .btn{grid-column:auto}.section{padding:52px 0}.section-head{align-items:start;flex-direction:column}.cards,.how{grid-template-columns:1fr}.property-img{height:205px}.cta{padding:25px;align-items:start;flex-direction:column}.footgrid{grid-template-columns:1fr}.footgrid>div:first-child{grid-column:auto}.footer{padding-top:38px}}
-</style>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span>KENYA RENTALS, MADE SIMPLE</span><span>Serving all 47 counties across Kenya</span></div></div>
+<div class="topbar"><div class="wrap"><span>KENYA RENTALS, MADE SIMPLE</span><span>Starting in Athi River · Growing across Kenya</span></div></div>
 <header class="nav"><div class="wrap navin">
-<a class="brand" href="#"><span class="mark">N</span><span>Nyumba<em>Link</em></span></a>
-<nav class="links"><a href="#homes">Find a house</a><a href="#how">How it works</a><a href="#request">Request a house</a><a href="#post">List a property</a><a href="#admin" id="adminNav" style="display:none">Admin</a></nav>
+<a class="brand" href="https://bespoke-pastelito-5c2898.netlify.app/#"><span class="mark">N</span><span>Nyumba<em>Link</em></span></a>
+<nav class="links"><a href="https://bespoke-pastelito-5c2898.netlify.app/#homes">Find a house</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#how">How it works</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#request">Request a house</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#post">List a property</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#admin" id="adminNav" style="display:none">Admin</a></nav>
 <div class="navactions"><button class="btn outline small" id="loginBtn">Log in</button><button class="btn primary small" id="signupBtn">Get started</button></div>
 </div></header>
 <main>
-<section class="profile-gateway" id="profiles"><div class="wrap">
-<div class="gateway-head"><div class="eyebrow" style="color:var(--teal);justify-content:center"><span class="dot"></span> NYUMBALINK KENYA</div><h1>Welcome to NyumbaLink</h1><p>Find a place to call home, help someone find theirs, or explore opportunities with us. Choose how you want to use NyumbaLink.</p></div>
-<div class="profile-grid" aria-label="Choose your NyumbaLink profile">
-<button class="profile-card" type="button" data-profile="renter"><span class="profile-icon" aria-hidden="true">⌂</span><strong>I'm looking for a house</strong><span class="profile-desc">Renter / Tenant — tell us your location, budget and the kind of home you need.</span><span class="profile-cta">Continue as a renter →</span></button>
-<button class="profile-card" type="button" data-profile="contributor"><span class="profile-icon" aria-hidden="true">⌕</span><strong>I find houses for people</strong><span class="profile-desc">House-finding contributor — help customers find homes and earn for successful introductions, subject to approval.</span><span class="profile-cta">Continue as a contributor →</span></button>
-<button class="profile-card" type="button" data-profile="landlord"><span class="profile-icon" aria-hidden="true">⌑</span><strong>I own a property</strong><span class="profile-desc">Landlord / Property owner — share rental details for review by NyumbaLink.</span><span class="profile-cta">Continue as a property owner →</span></button>
-<button class="profile-card" type="button" data-profile="estate_agent"><span class="profile-icon" aria-hidden="true">▤</span><strong>I'm an estate agent</strong><span class="profile-desc">Property professional — explore working with NyumbaLink and connecting renters to homes.</span><span class="profile-cta">Continue as an estate agent →</span></button>
-<button class="profile-card" type="button" data-profile="investor"><span class="profile-icon" aria-hidden="true">◇</span><strong>I'm an investor</strong><span class="profile-desc">Explore NyumbaLink's business and express interest in potential investment opportunities.</span><span class="profile-cta">Continue as an investor →</span></button>
-</div>
-<div class="gateway-foot">Already have an account? <button type="button" id="gatewayLogin">Log in</button></div>
-<p class="profile-disclaimer">Your selection helps us understand why you're joining. It does not change your database role, approve an application, or grant access to restricted features. NyumbaLink verifies access separately.</p>
+<section class="hero"><div class="wrap hero-grid">
+<div><div class="eyebrow"><span class="dot"></span> YOUR NEXT HOME STARTS HERE</div><h1>Find a place<br>that feels like <span style="color:#83d7cc">home.</span></h1><p>Less house-hunting stress. Discover rental homes, tell us what you need, and let NyumbaLink help you find the right fit.</p>
+<div class="hero-actions"><a class="btn primary" href="https://bespoke-pastelito-5c2898.netlify.app/#homes">Explore homes <span>→</span></a><a class="btn outline" href="https://bespoke-pastelito-5c2898.netlify.app/#request">Let us find for you</a></div>
+<div class="trustline"><span>Clear rental details</span><span>Local property checks</span><span>Human support</span></div></div>
+<div class="hero-art"><div class="photo-main"><div class="photo-label"><strong>Everyday homes. Clear information.</strong><small>Single rooms, bedsitters and family homes across Kenya.</small></div></div><div class="float-card one"><b>KSh</b><small>Search within your budget</small></div><div class="float-card two"><b>47 counties</b><small>Built for local renting</small></div></div>
 </div></section>
 <div class="wrap"><div class="searchbox"><div class="searchgrid">
-<div class="field"><label>County</label><select id="searchCounty"><option value="">All counties</option></select></div><div class="field"><label>Town or area</label><input id="searchTown" placeholder="e.g. Athi River"></div>
+<div class="field"><label>County</label><select id="searchCounty"><option value="">All counties</option><option value="Baringo">Baringo</option><option value="Bomet">Bomet</option><option value="Bungoma">Bungoma</option><option value="Busia">Busia</option><option value="Elgeyo-Marakwet">Elgeyo-Marakwet</option><option value="Embu">Embu</option><option value="Garissa">Garissa</option><option value="Homa Bay">Homa Bay</option><option value="Isiolo">Isiolo</option><option value="Kajiado">Kajiado</option><option value="Kakamega">Kakamega</option><option value="Kericho">Kericho</option><option value="Kiambu">Kiambu</option><option value="Kilifi">Kilifi</option><option value="Kirinyaga">Kirinyaga</option><option value="Kisii">Kisii</option><option value="Kisumu">Kisumu</option><option value="Kitui">Kitui</option><option value="Kwale">Kwale</option><option value="Laikipia">Laikipia</option><option value="Lamu">Lamu</option><option value="Machakos">Machakos</option><option value="Makueni">Makueni</option><option value="Mandera">Mandera</option><option value="Marsabit">Marsabit</option><option value="Meru">Meru</option><option value="Migori">Migori</option><option value="Mombasa">Mombasa</option><option value="Murang’a">Murang’a</option><option value="Nairobi">Nairobi</option><option value="Nakuru">Nakuru</option><option value="Nandi">Nandi</option><option value="Narok">Narok</option><option value="Nyamira">Nyamira</option><option value="Nyandarua">Nyandarua</option><option value="Nyeri">Nyeri</option><option value="Samburu">Samburu</option><option value="Siaya">Siaya</option><option value="Taita-Taveta">Taita-Taveta</option><option value="Tana River">Tana River</option><option value="Tharaka-Nithi">Tharaka-Nithi</option><option value="Trans Nzoia">Trans Nzoia</option><option value="Turkana">Turkana</option><option value="Uasin Gishu">Uasin Gishu</option><option value="Vihiga">Vihiga</option><option value="Wajir">Wajir</option><option value="West Pokot">West Pokot</option></select></div><div class="field"><label>Town or area</label><input id="searchTown" placeholder="e.g. Athi River"></div>
 <div class="field"><label for="searchBudget">Homes within my budget · max rent (KSh)</label><input id="searchBudget" type="number" min="0" placeholder="e.g. 15000" aria-describedby="searchBudgetHint"></div>
 <div class="field"><label>House type</label><select id="searchType"><option value="">Any type</option><option>Single room</option><option>Bedsitter</option><option>1 bedroom</option><option>2 bedroom</option><option>3 bedroom</option><option>Other</option></select></div>
 <button class="btn dark" id="searchBtn">Search homes →</button>
 </div></div></div>
 <section class="section" id="homes"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Find your space</div><h2>Homes worth coming home to.</h2><p class="sub">Browse available rentals. Listings will appear here once approved by the NyumbaLink team.</p></div><button class="btn soft small" id="refreshBtn">↻ Refresh listings</button></div>
-<div class="cards" id="propertyCards"><div class="empty">Connecting to NyumbaLink listings…</div></div>
+<div class="cards" id="propertyCards"><div class="empty"><strong>No approved homes yet.</strong><br>Check back soon or send us a private house request.</div></div>
 </div></section>
 <section class="section" id="how" style="background:#fff"><div class="wrap"><div class="section-head"><div><div class="kicker">Simple by design</div><h2>Finding a home should feel easy.</h2><p class="sub">A clear process, useful information and support at every step.</p></div></div>
 <div class="how"><div class="step"><div class="num">01</div><h3>Search or tell us</h3><p>Browse available rentals or send your location, budget and preferred house type.</p></div><div class="step"><div class="num">02</div><h3>Compare your options</h3><p>Review property details and photos. Our goal is to check listings before recommending them.</p></div><div class="step"><div class="num">03</div><h3>Choose and move</h3><p>Contact the NyumbaLink team to arrange the next step and confirm details before paying anyone.</p></div></div>
@@ -59,7 +317,7 @@
 <section class="section" id="request"><div class="wrap"><div class="cta"><div><div class="kicker">Can't find what you need?</div><h2>Tell us your ideal home.</h2><p>Share your budget and preferred area. We'll save your request privately.</p></div><button class="btn primary" id="requestBtn">Request a house →</button></div></div></section>
 <section class="section" id="post" style="padding-top:0"><div class="wrap"><div class="section-head"><div><div class="kicker">For property owners</div><h2>Have a house to rent?</h2><p class="sub">Submit the details and photos. New listings start as pending while the team reviews them.</p></div><button class="btn dark" id="postBtn">Submit a property →</button></div></div></section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footgrid"><div><a class="brand" href="#"><span class="mark">N</span><span>Nyumba<em>Link</em></span></a><p style="max-width:330px;margin-top:15px">We find. You choose. You move.<br>Making rental home-finding simpler, clearer and more human.</p></div><div><h4>Explore</h4><div class="footlinks"><a href="#homes">Find a house</a><a href="#request">Request a house</a><a href="#post">List a property</a></div></div><div><h4>Get in touch</h4><div class="footlinks"><a href="mailto:hello@nyumbalink.co.ke">hello@nyumbalink.co.ke</a><span>Serving all 47 counties across Kenya.</span></div></div></div><div class="copyright">© <span id="year"></span> NyumbaLink Kenya. Built to make moving simpler.</div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footgrid"><div><a class="brand" href="https://bespoke-pastelito-5c2898.netlify.app/#"><span class="mark">N</span><span>Nyumba<em>Link</em></span></a><p style="max-width:330px;margin-top:15px">We find. You choose. You move.<br>Making rental home-finding simpler, clearer and more human.</p></div><div><h4>Explore</h4><div class="footlinks"><a href="https://bespoke-pastelito-5c2898.netlify.app/#homes">Find a house</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#request">Request a house</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#post">List a property</a></div></div><div><h4>Get in touch</h4><div class="footlinks"><a href="mailto:hello@nyumbalink.co.ke">hello@nyumbalink.co.ke</a><span>Serving all 47 counties across Kenya.</span></div></div></div><div class="copyright">© <span id="year">2026</span> NyumbaLink Kenya. Built to make moving simpler.</div></div></footer>
 
 
 <section id="admin" class="wrap admin-panel" style="display:none">
@@ -73,9 +331,9 @@
   </div>
   <div id="adminContent"><p class="hint">Loading secure admin records…</p></div>
 </section>
-\n<div class="modal" id="authModal"><div class="dialog"><div class="dialog-head"><h2 id="authTitle">Welcome to NyumbaLink</h2><button class="x" data-close>✕</button></div><div class="notice" id="authNotice"></div><div class="selected-profile" id="selectedProfileNote" aria-live="polite"></div><form class="formgrid" id="authForm"><div class="field" id="nameWrap"><label>Full name</label><input id="fullName" autocomplete="name" placeholder="Your full name"></div><div class="field" id="phoneWrap"><label>Phone number</label><input id="phone" autocomplete="tel" placeholder="07…"></div><div class="field"><label>Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters"></div><button class="btn primary" id="authSubmit">Create account</button><p class="hint" id="authSwitch">Already registered? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Log in</a></p><p class="hint">By continuing, you agree to use accurate information. Never pay rent or a deposit before independently confirming the property and recipient.</p></form></div></div>
-<div class="modal" id="requestModal"><div class="dialog"><div class="dialog-head"><h2>Request a house</h2><button class="x" data-close>✕</button></div><div class="notice" id="requestNotice"></div><form class="formgrid" id="requestForm"><div class="field"><label>Preferred location</label><input id="reqLocation" required placeholder="e.g. Athi River, Makadara"></div><div class="field"><label>Maximum monthly budget (KSh)</label><input id="reqBudget" type="number" min="1" required placeholder="e.g. 12000"></div><div class="field"><label>House type</label><select id="reqType" required><option value="">Choose one</option><option>Single room</option><option>Bedsitter</option><option>1 bedroom</option><option>2 bedroom</option><option>3 bedroom</option><option>Other</option></select></div><div class="field"><label>When do you want to move?</label><input id="moveDate" type="date"></div><div class="field"><label>Other requirements</label><textarea id="requirements" rows="3" placeholder="Parking, water, security, nearby transport…"></textarea></div><button class="btn primary">Send private request</button><p class="hint">You must be logged in. Your request is saved to your account and is not publicly displayed.</p></form></div></div>
-<div class="modal" id="postModal"><div class="dialog"><div class="dialog-head"><h2>Submit a rental property</h2><button class="x" data-close>✕</button></div><div class="notice" id="postNotice"></div><form class="formgrid" id="postForm"><div class="field"><label>Listing title</label><input id="propTitle" required placeholder="e.g. Bright bedsitter near Athi River town"></div><div class="field"><label>House type</label><select id="propType" required><option value="">Choose one</option><option>Single room</option><option>Bedsitter</option><option>1 bedroom</option><option>2 bedroom</option><option>3 bedroom</option><option>Other</option></select></div><div class="field"><label>County</label><select id="county" required><option value="">Choose county</option></select></div><div class="field"><label>Town</label><input id="town" required placeholder="e.g. Athi River, Kisumu, Nakuru"></div><div class="field"><label>Neighbourhood / estate</label><input id="neighbourhood" placeholder="e.g. Greatwall, Sabaki"></div><div class="field"><label>Monthly rent (KSh)</label><input id="rent" type="number" min="1" required placeholder="e.g. 8500"></div><div class="field"><label>Bedrooms</label><input id="bedrooms" type="number" min="0" value="0"></div><div class="field"><label>Bathrooms</label><input id="bathrooms" type="number" min="0" value="0"></div><div class="field"><label>Property photos (up to 5)</label><input id="propertyPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="hint">JPG, PNG or WebP only. Maximum 5 photos, 5 MB each.</p></div><div class="field"><label>Description</label><textarea id="description" rows="3" placeholder="Describe the house, water, power, access and nearby facilities"></textarea></div><button class="btn primary">Submit for review</button><p class="hint">You must be logged in. Listings are submitted as pending and will not appear publicly until reviewed by NyumbaLink.</p></form></div></div>
+\n<div class="modal" id="authModal"><div class="dialog"><div class="dialog-head"><h2 id="authTitle">Welcome to NyumbaLink</h2><button class="x" data-close="">✕</button></div><div class="notice" id="authNotice"></div><form class="formgrid" id="authForm"><div class="field" id="nameWrap"><label>Full name</label><input id="fullName" autocomplete="name" placeholder="Your full name"></div><div class="field" id="phoneWrap"><label>Phone number</label><input id="phone" autocomplete="tel" placeholder="07…"></div><div class="field"><label>Email address</label><input id="email" type="email" autocomplete="email" required="" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" minlength="6" autocomplete="current-password" required="" placeholder="At least 6 characters"></div><button class="btn primary" id="authSubmit">Create account</button><p class="hint" id="authSwitch">Already registered? <a href="https://bespoke-pastelito-5c2898.netlify.app/#" id="switchMode" style="color:var(--teal);font-weight:800">Log in</a></p><p class="hint">By continuing, you agree to use accurate information. Never pay rent or a deposit before independently confirming the property and recipient.</p></form></div></div>
+<div class="modal" id="requestModal"><div class="dialog"><div class="dialog-head"><h2>Request a house</h2><button class="x" data-close="">✕</button></div><div class="notice" id="requestNotice"></div><form class="formgrid" id="requestForm"><div class="field"><label>Preferred location</label><input id="reqLocation" required="" placeholder="e.g. Athi River, Makadara"></div><div class="field"><label>Maximum monthly budget (KSh)</label><input id="reqBudget" type="number" min="1" required="" placeholder="e.g. 12000"></div><div class="field"><label>House type</label><select id="reqType" required=""><option value="">Choose one</option><option>Single room</option><option>Bedsitter</option><option>1 bedroom</option><option>2 bedroom</option><option>3 bedroom</option><option>Other</option></select></div><div class="field"><label>When do you want to move?</label><input id="moveDate" type="date"></div><div class="field"><label>Other requirements</label><textarea id="requirements" rows="3" placeholder="Parking, water, security, nearby transport…"></textarea></div><button class="btn primary">Send private request</button><p class="hint">You must be logged in. Your request is saved to your account and is not publicly displayed.</p></form></div></div>
+<div class="modal" id="postModal"><div class="dialog"><div class="dialog-head"><h2>Submit a rental property</h2><button class="x" data-close="">✕</button></div><div class="notice" id="postNotice"></div><form class="formgrid" id="postForm"><div class="field"><label>Listing title</label><input id="propTitle" required="" placeholder="e.g. Bright bedsitter near Athi River town"></div><div class="field"><label>House type</label><select id="propType" required=""><option value="">Choose one</option><option>Single room</option><option>Bedsitter</option><option>1 bedroom</option><option>2 bedroom</option><option>3 bedroom</option><option>Other</option></select></div><div class="field"><label>County</label><select id="county" required=""><option value="">Choose county</option><option value="Baringo">Baringo</option><option value="Bomet">Bomet</option><option value="Bungoma">Bungoma</option><option value="Busia">Busia</option><option value="Elgeyo-Marakwet">Elgeyo-Marakwet</option><option value="Embu">Embu</option><option value="Garissa">Garissa</option><option value="Homa Bay">Homa Bay</option><option value="Isiolo">Isiolo</option><option value="Kajiado">Kajiado</option><option value="Kakamega">Kakamega</option><option value="Kericho">Kericho</option><option value="Kiambu">Kiambu</option><option value="Kilifi">Kilifi</option><option value="Kirinyaga">Kirinyaga</option><option value="Kisii">Kisii</option><option value="Kisumu">Kisumu</option><option value="Kitui">Kitui</option><option value="Kwale">Kwale</option><option value="Laikipia">Laikipia</option><option value="Lamu">Lamu</option><option value="Machakos">Machakos</option><option value="Makueni">Makueni</option><option value="Mandera">Mandera</option><option value="Marsabit">Marsabit</option><option value="Meru">Meru</option><option value="Migori">Migori</option><option value="Mombasa">Mombasa</option><option value="Murang’a">Murang’a</option><option value="Nairobi">Nairobi</option><option value="Nakuru">Nakuru</option><option value="Nandi">Nandi</option><option value="Narok">Narok</option><option value="Nyamira">Nyamira</option><option value="Nyandarua">Nyandarua</option><option value="Nyeri">Nyeri</option><option value="Samburu">Samburu</option><option value="Siaya">Siaya</option><option value="Taita-Taveta">Taita-Taveta</option><option value="Tana River">Tana River</option><option value="Tharaka-Nithi">Tharaka-Nithi</option><option value="Trans Nzoia">Trans Nzoia</option><option value="Turkana">Turkana</option><option value="Uasin Gishu">Uasin Gishu</option><option value="Vihiga">Vihiga</option><option value="Wajir">Wajir</option><option value="West Pokot">West Pokot</option></select></div><div class="field"><label>Town</label><input id="town" required="" placeholder="e.g. Athi River, Kisumu, Nakuru"></div><div class="field"><label>Neighbourhood / estate</label><input id="neighbourhood" placeholder="e.g. Greatwall, Sabaki"></div><div class="field"><label>Monthly rent (KSh)</label><input id="rent" type="number" min="1" required="" placeholder="e.g. 8500"></div><div class="field"><label>Bedrooms</label><input id="bedrooms" type="number" min="0" value="0"></div><div class="field"><label>Bathrooms</label><input id="bathrooms" type="number" min="0" value="0"></div><div class="field"><label>Property photos (up to 5)</label><input id="propertyPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple=""><p class="hint">JPG, PNG or WebP only. Maximum 5 photos, 5 MB each.</p></div><div class="field"><label>Description</label><textarea id="description" rows="3" placeholder="Describe the house, water, power, access and nearby facilities"></textarea></div><button class="btn primary">Submit for review</button><p class="hint">You must be logged in. Listings are submitted as pending and will not appear publicly until reviewed by NyumbaLink.</p></form></div></div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://qumahqrtqdnupfqjxqyn.supabase.co';
@@ -101,14 +359,7 @@ function populateCountySelects(){
 }
 populateCountySelects();
 
-let currentUser=null, authMode='signup', selectedProfile=null;
-const PROFILE_OPTIONS={
-  renter:{key:'renter',title:'Renter / Tenant',note:'You can create an account and submit a house request. Your account keeps the existing customer permissions.'},
-  contributor:{key:'contributor',title:'House-finding Contributor',note:'Contributor access requires a separate application review and approval. Selecting this profile does not activate contributor permissions.'},
-  landlord:{key:'landlord',title:'Landlord / Property Owner',note:'Property submissions remain subject to existing account permissions and property review. This selection does not grant landlord permissions.'},
-  estate_agent:{key:'estate_agent',title:'Estate Agent',note:'Estate-agent partnership access is not yet configured as a separate database role. This selection records your interest only.'},
-  investor:{key:'investor',title:'Investor',note:'Investor access and investment arrangements are not yet configured. This selection records your interest only and is not an investment offer.'}
-};
+let currentUser=null, authMode='signup';
 const $=id=>document.getElementById(id);
 $('year').textContent=new Date().getFullYear();
 function showModal(id){$(id).classList.add('open')}
@@ -117,34 +368,11 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
 function notice(id,msg,isError=false){const el=$(id);el.textContent=msg;el.style.background=isError?'#fff0ef':'#eff8f6';el.style.color=isError?'#a33':'#176b65';el.classList.add('show')}
 function money(n){return 'KSh '+Number(n).toLocaleString('en-KE')}
-function openAuth(mode='signup',profileKey=null){
-  authMode=mode;
-  if(profileKey)selectedProfile=PROFILE_OPTIONS[profileKey]||null;
-  $('authTitle').textContent=mode==='signup'?'Create your account':'Welcome back';
-  $('authSubmit').textContent=mode==='signup'?'Create account':'Log in';
-  $('nameWrap').style.display=mode==='signup'?'block':'none';
-  $('phoneWrap').style.display=mode==='signup'?'block':'none';
-  const profileNote=$('selectedProfileNote');
-  if(selectedProfile){profileNote.textContent=`Selected profile: ${selectedProfile.title}. ${selectedProfile.note}`;profileNote.classList.add('show')}
-  else{profileNote.textContent='';profileNote.classList.remove('show')}
-  $('authSwitch').innerHTML=mode==='signup'?'Already registered? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Log in</a>':'New to NyumbaLink? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Create account</a>';
-  $('authNotice').classList.remove('show');showModal('authModal');
-  $('switchMode').onclick=e=>{e.preventDefault();openAuth(authMode==='signup'?'login':'signup')};
-}
-$('loginBtn').onclick=()=>{selectedProfile=null;openAuth('login')};
-$('gatewayLogin').onclick=()=>{selectedProfile=null;openAuth('login')};
-document.querySelectorAll('[data-profile]').forEach(card=>card.addEventListener('click',()=>openAuth('signup',card.dataset.profile)));
-$('signupBtn').onclick=async()=>{if(currentUser){await supabase.auth.signOut();currentUser=null;selectedProfile=null;await updateAuthUI()}else $('profiles').scrollIntoView({behavior:'smooth'})};
-$('authForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value.trim(),password=$('password').value;const btn=$('authSubmit');btn.disabled=true;btn.textContent='Please wait…';try{let result;if(authMode==='signup'){
-  const userMetadata={full_name:$('fullName').value.trim(),phone:$('phone').value.trim()};
-  if(selectedProfile){userMetadata.intended_profile=selectedProfile.key;userMetadata.intended_profile_label=selectedProfile.title;}
-  result=await supabase.auth.signUp({email,password,options:{data:userMetadata}});if(result.error)throw result.error;
-  const extra=selectedProfile?` Selected profile: ${selectedProfile.title}. This does not grant additional permissions.`:'';
-  notice('authNotice',(result.data.session?'Account created. You are signed in.':'Account created. Check your email to confirm, then log in.')+extra);
-  if(result.data.session){currentUser=result.data.user;setTimeout(closeModals,1800)}
-}else{result=await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;currentUser=result.data.user;notice('authNotice','You are now logged in. Your existing account permissions remain unchanged.');setTimeout(closeModals,1000)}await updateAuthUI()}catch(err){notice('authNotice',err.message||'Something went wrong. Please try again.',true)}finally{btn.disabled=false;btn.textContent=authMode==='signup'?'Create account':'Log in'}};
-async function updateAuthUI(){const {data}=await supabase.auth.getUser();currentUser=data.user||null;$('loginBtn').textContent=currentUser?'Account':'Log in';$('signupBtn').textContent=currentUser?'Log out':'Get started';$('signupBtn').onclick=async()=>{if(currentUser){await supabase.auth.signOut();currentUser=null;selectedProfile=null;await updateAuthUI()}else $('profiles').scrollIntoView({behavior:'smooth'})}}
-supabase.auth.onAuthStateChange((_event, session)=>{currentUser=session?.user??null;queueMicrotask(()=>{updateAuthUI()})});updateAuthUI();
+function openAuth(mode='signup'){authMode=mode;$('authTitle').textContent=mode==='signup'?'Create your account':'Welcome back';$('authSubmit').textContent=mode==='signup'?'Create account':'Log in';$('nameWrap').style.display=mode==='signup'?'block':'none';$('phoneWrap').style.display=mode==='signup'?'block':'none';$('authSwitch').innerHTML=mode==='signup'?'Already registered? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Log in</a>':'New to NyumbaLink? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Create account</a>'; $('authNotice').classList.remove('show');showModal('authModal');$('switchMode').onclick=e=>{e.preventDefault();openAuth(authMode==='signup'?'login':'signup')}}
+$('loginBtn').onclick=()=>openAuth('login');$('signupBtn').onclick=()=>openAuth('signup');
+$('authForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value.trim(),password=$('password').value;const btn=$('authSubmit');btn.disabled=true;btn.textContent='Please wait…';try{let result;if(authMode==='signup'){result=await supabase.auth.signUp({email,password,options:{data:{full_name:$('fullName').value.trim(),phone:$('phone').value.trim()}}});if(result.error)throw result.error;notice('authNotice',result.data.session?'Account created. You are signed in.':'Account created. Check your email to confirm, then log in.');if(result.data.session){currentUser=result.data.user;setTimeout(closeModals,1200)}}else{result=await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;currentUser=result.data.user;notice('authNotice','You are now logged in.');setTimeout(closeModals,800)}await updateAuthUI()}catch(err){notice('authNotice',err.message||'Something went wrong. Please try again.',true)}finally{btn.disabled=false;btn.textContent=authMode==='signup'?'Create account':'Log in'}};
+async function updateAuthUI(){const {data}=await supabase.auth.getUser();currentUser=data.user||null;$('loginBtn').textContent=currentUser?'Account':'Log in';$('signupBtn').textContent=currentUser?'Log out':'Get started';$('signupBtn').onclick=async()=>{if(currentUser){await supabase.auth.signOut();currentUser=null;updateAuthUI()}else openAuth('signup')}}
+supabase.auth.onAuthStateChange(()=>updateAuthUI());updateAuthUI();
 function renderProperties(rows,hasFilters){const root=$('propertyCards');if(!rows.length){root.innerHTML=hasFilters?'<div class="empty"><strong>No homes match those filters yet.</strong><br>Try a higher budget, another area or a different house type. You can also send us a private house request.</div>':'<div class="empty"><strong>No approved homes yet.</strong><br>Check back soon or send us a private house request.</div>';return}root.innerHTML=rows.map(p=>{const photo=Array.isArray(p.photo_urls)&&p.photo_urls.length?p.photo_urls[0]:'';return `<article class="property"><div class="property-img ${photo?'':'photo-placeholder'}" ${photo?`style="background-image:linear-gradient(0deg,#102a4320,transparent),url('${escapeHtml(photo)}')"`:''}>${photo?'':`<span class="photo-note">Genuine property photo not yet supplied</span>`}<span class="tag">NyumbaLink listing</span></div><div class="property-body"><div class="price">${money(p.monthly_rent)} <small>/ month</small></div><h3>${escapeHtml(p.title)}</h3><div class="location">⌖ ${escapeHtml([p.neighbourhood,p.town,p.county].filter(Boolean).join(', '))}</div><div class="meta"><span>⌂ ${escapeHtml(p.property_type)}</span><span>${Number(p.bedrooms)||0} bed</span><span>${Number(p.bathrooms)||0} bath</span></div></div></article>`}).join('')}
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const hiddenPublicPropertyId='6da3eb06-6fef-4a5f-8d81-8f870b5f21c6';
@@ -153,7 +381,7 @@ $('searchBtn').onclick=()=>loadProperties();$('refreshBtn').onclick=()=>loadProp
 $('requestBtn').onclick=()=>{if(!currentUser){openAuth('login');return}showModal('requestModal')};
 $('requestForm').onsubmit=async e=>{e.preventDefault();if(!currentUser){notice('requestNotice','Please log in first.',true);return}const {error}=await supabase.from('house_requests').insert({customer_id:currentUser.id,preferred_location:$('reqLocation').value.trim(),budget:Number($('reqBudget').value),property_type:$('reqType').value,move_in_date:$('moveDate').value||null,requirements:$('requirements').value.trim()});if(error){notice('requestNotice',error.message,true);return}notice('requestNotice','Your request has been saved privately. NyumbaLink will follow up when the team workflow is active.');$('requestForm').reset()};
 $('postBtn').onclick=()=>{if(!currentUser){openAuth('login');return}showModal('postModal')};
-$('postForm').onsubmit=async e=>{e.preventDefault();if(!currentUser){notice('postNotice','Please log in first.',true);return}const files=Array.from($('propertyPhotos').files||[]);if(files.length>5){notice('postNotice','Please choose no more than 5 photos.',true);return}for(const f of files){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){notice('postNotice','Each photo must be JPG, PNG or WebP and no larger than 5 MB.',true);return}}const submit=$('postForm').querySelector('button[type="submit"],button:not([type])');if(submit){submit.disabled=true;submit.textContent='Submitting…'}const uploadedStoragePaths=[];try{const photoUrls=[];for(const file of files){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;const {error:uploadError}=await supabase.storage.from('property-media').upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;uploadedStoragePaths.push(path);const {data:urlData}=supabase.storage.from('property-media').getPublicUrl(path);photoUrls.push(urlData.publicUrl)}const payload={submitted_by:currentUser.id,title:$('propTitle').value.trim(),description:$('description').value.trim(),property_type:$('propType').value,county:$('county').value,town:$('town').value.trim(),neighbourhood:$('neighbourhood').value.trim(),monthly_rent:Number($('rent').value),bedrooms:Number($('bedrooms').value)||0,bathrooms:Number($('bathrooms').value)||0,status:'pending',photo_urls:photoUrls};const {error}=await supabase.from('properties').insert(payload);if(error)throw error;notice('postNotice','Property submitted successfully for review. Photos uploaded. It will appear publicly only after approval.');$('postForm').reset();}catch(err){if(uploadedStoragePaths.length){const {error:cleanupError}=await supabase.storage.from('property-media').remove(uploadedStoragePaths);if(cleanupError)console.error('Uploaded photo cleanup failed; admin review may be needed:',cleanupError.message)}notice('postNotice',err.message||'Submission failed. Please try again.',true)}finally{if(submit){submit.disabled=false;submit.textContent='Submit for review'}}};
+$('postForm').onsubmit=async e=>{e.preventDefault();if(!currentUser){notice('postNotice','Please log in first.',true);return}const files=Array.from($('propertyPhotos').files||[]);if(files.length>5){notice('postNotice','Please choose no more than 5 photos.',true);return}for(const f of files){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){notice('postNotice','Each photo must be JPG, PNG or WebP and no larger than 5 MB.',true);return}}const submit=$('postForm').querySelector('button[type="submit"],button:not([type])');if(submit){submit.disabled=true;submit.textContent='Submitting…'}try{const photoUrls=[];for(const file of files){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;const {error:uploadError}=await supabase.storage.from('property-media').upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;const {data:urlData}=supabase.storage.from('property-media').getPublicUrl(path);photoUrls.push(urlData.publicUrl)}const payload={submitted_by:currentUser.id,title:$('propTitle').value.trim(),description:$('description').value.trim(),property_type:$('propType').value,county:$('county').value,town:$('town').value.trim(),neighbourhood:$('neighbourhood').value.trim(),monthly_rent:Number($('rent').value),bedrooms:Number($('bedrooms').value)||0,bathrooms:Number($('bathrooms').value)||0,status:'pending',photo_urls:photoUrls};const {error}=await supabase.from('properties').insert(payload);if(error)throw error;notice('postNotice','Property submitted successfully for review. Photos uploaded. It will appear publicly only after approval.');$('postForm').reset();}catch(err){notice('postNotice',err.message||'Submission failed. Please try again.',true)}finally{if(submit){submit.disabled=false;submit.textContent='Submit for review'}}};
 
 // Private admin dashboard: access is checked with the Supabase admin RPC and enforced again by RLS.
 let adminEnabled=false, adminView='properties';
@@ -224,5 +452,7 @@ const originalUpdateAuthUI=updateAuthUI;
 updateAuthUI=async function(){await originalUpdateAuthUI();await checkAdminAccess();};
 await updateAuthUI();
 </script>
+
 <p class="hint" id="searchBudgetHint">Shows homes at or below your monthly limit.</p>
+<script async="" src="https://bespoke-pastelito-5c2898.netlify.app/.netlify/scripts/ar" data-netlify-deploy-id="6b08be7ba2aecf78dec41e44" data-netlify-site-id="ae797def-a65c-4a91-8e48-49d1225eacbf" data-agent-runner-id="6b08b25bd098463634cfb70c"></script>
 </body></html>
