@@ -438,7 +438,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS move_payment_records_pkey ON public.move_payme
 CREATE UNIQUE INDEX IF NOT EXISTS move_payment_records_provider_reference_key ON public.move_payment_records USING btree (provider_reference);
 CREATE INDEX IF NOT EXISTS move_payment_records_verified_by_idx ON public.move_payment_records USING btree (verified_by);
 CREATE UNIQUE INDEX IF NOT EXISTS move_payout_accounts_pkey ON public.move_payout_accounts USING btree (id);
-CREATE INDEX IF NOT EXISTS move_payout_accounts_provider_id_idx ON public.move_payout_accounts USING btree (provider_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_payout_accounts_provider_method_key ON public.move_payout_accounts USING btree (provider_id, payout_method);
 CREATE UNIQUE INDEX IF NOT EXISTS move_payout_records_booking_id_key ON public.move_payout_records USING btree (booking_id);
 CREATE UNIQUE INDEX IF NOT EXISTS move_payout_records_pkey ON public.move_payout_records USING btree (id);
 CREATE INDEX IF NOT EXISTS move_payout_records_provider_id_idx ON public.move_payout_records USING btree (provider_id);
