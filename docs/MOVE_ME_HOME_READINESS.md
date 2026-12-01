@@ -11,9 +11,9 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - Company owner dashboard for adding vehicles and team members; verified staff can be assigned to active bookings. Team members do not yet have separate sign-in accounts.
 - Verified provider quotation submission, customer comparison and quote acceptance.
 - Server-validated 20% KAA NAMI / 80% provider split.
-- Booking chat, realtime message/tracking/quote/booking updates, status timeline, private evidence upload, tenant completion confirmation and 24-hour admin follow-up queue.
+- Booking chat, realtime message/tracking/quote/booking updates, status timeline, private before/after evidence visible to the customer, optional tenant damage-photo evidence, tenant completion confirmation and 24-hour admin follow-up queue.
 - Two-way review forms, provider rating summaries, review reports and an admin moderation queue.
-- Admin queues for provider, vehicle and staff verification, payment-reference review, payout records and reported reviews.
+- Admin queues for provider, vehicle and staff verification, payment-reference review, payout records, reported reviews and dispute resolution decisions. Disputes can be resolved for the customer, resolved for the provider, or marked refund-required; refunds and payout reversals still require external processing and reconciliation.
 - Provider earnings summary, payout history and M-Pesa/bank payout-method preferences. Only a masked reference (last four digits) is stored in the preview; full account details are not collected.
 - No price estimator: customers receive provider quotations.
 
@@ -35,7 +35,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 1. **Payments:** Official KAA NAMI collection channel and a payment provider are not connected. The preview must not accept real payments. Webhook/signature verification, reconciliation, refunds and idempotency are still required.
 2. **Payouts:** M-Pesa and bank payout integrations, secure payout-account tokenisation, verification and reconciliation are not configured. The app now creates a ready payout record automatically after eligible completion, but actual money transfer remains manual and is not performed by the app.
 3. **Cancellations/refunds:** The approved policy is documented, but customer/provider cancellation screens and a complete refund workflow still need implementation and tests.
-4. **Disputes:** Dispute submission exists, but the full admin investigation, resolution, refund/hold and communication workflow is incomplete.
+4. **Disputes/refunds:** Dispute submission and admin resolution decisions are implemented, and disputed payouts are held. Actual full/partial refunds, provider payout reversals after an already-paid payout, customer/provider notification and a complete audited communication workflow remain incomplete.
 5. **24-hour process:** The admin queue highlights overdue confirmations. There is no automated reminder or automatic completion; silence must never release payment.
 6. **Legal/privacy:** Obtain Kenyan legal review for Data Protection Act obligations, National ID collection/retention, company and worker verification, consumer protection, insurance disclosure/liability, tax and payments. Publish terms, privacy notice and provider agreement.
 7. **Operational insurance:** Verify actual insurance documents and expiry before showing an insured badge. The app must not promise cover on behalf of uninsured providers.
