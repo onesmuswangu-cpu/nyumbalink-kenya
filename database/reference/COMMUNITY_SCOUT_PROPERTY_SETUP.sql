@@ -70,13 +70,16 @@ from public.properties where status='approved' and (expires_at is null or expire
 grant select on public.available_properties to anon,authenticated;
 
 drop policy if exists properties_reconfirm_own on public.properties;
-create policy properties_reconfirm_own on public.properties
+drop policy if exists properties_admin_or_owner_update on public.properties;
+create policy properties_admin_or_owner_update on public.properties
 for update to authenticated using (
- submitted_by=(select auth.uid()) and source_type='community_scout' and status='approved'
+ (select public.is_admin())
+ or (submitted_by=(select auth.uid()) and source_type='community_scout' and status='approved')
 ) with check (
- submitted_by=(select auth.uid()) and source_type='community_scout' and status='approved'
+ (select public.is_admin())
+ or (submitted_by=(select auth.uid()) and source_type='community_scout' and status='approved')
 );
-grant update(permission_confirmed,expires_at,reconfirmed_at) on public.properties to authenticated;
+grant update(status,permission_confirmed,expires_at,reconfirmed_at) on public.properties to authenticated;
 
 create or replace function public.guard_community_property_submission()
 returns trigger language plpgsql set search_path = '' as $function$
@@ -195,7 +198,7 @@ revoke all on function public.reconfirm_community_property(uuid,boolean,boolean)
 grant execute on function public.reconfirm_community_property(uuid,boolean,boolean) to authenticated;
 
 create or replace function public.admin_set_property_status(p_property_id uuid,p_status text)
-returns boolean language plpgsql security definer set search_path = '' as $function$
+returns boolean language plpgsql security invoker set search_path = '' as $function$
 declare p public.properties%rowtype;
 begin
  if not coalesce(public.is_admin(),false) then raise exception 'Admin access required'; end if;
