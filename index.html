@@ -757,9 +757,9 @@ async function checkAdminAccess(){
 
 const ADMIN_NOTICE_TABS={
  properties:{id:'adminPropertiesTab',label:'Property reviews',table:'properties',filters:[['status','pending']]},
- requests:{id:'adminRequestsTab',label:'Customer requests',table:'house_requests',filters:[]},
+ requests:{id:'adminRequestsTab',label:'Customer requests',table:'house_requests',filters:[['status','open']]},
  contributors:{id:'adminContributorsTab',label:'Contributor applications',table:'contributor_applications',filters:[['status','pending']]},
- leads:{id:'adminLeadsTab',label:'House leads',table:'house_leads',filters:[['status','pending']]},
+ leads:{id:'adminLeadsTab',label:'House leads',table:'house_leads',filters:[['status',['submitted','under_review']]]},
  landlords:{id:'adminLandlordsTab',label:'Landlord applications',table:'landlord_applications',filters:[['status','pending']]},
  payments:{id:'adminPaymentsTab',label:'Service payments',table:'tenant_service_payments',filters:[['payment_status','processing']]}
 };
@@ -776,7 +776,7 @@ async function refreshAdminNotificationBadges(){
  if(!adminEnabled||!currentUser)return;
  await Promise.all(Object.entries(ADMIN_NOTICE_TABS).map(async([key,cfg])=>{
   let query=supabase.from(cfg.table).select('id',{count:'exact',head:true});
-  for(const [column,value] of cfg.filters)query=query.eq(column,value);
+  for(const [column,value] of cfg.filters)query=Array.isArray(value)?query.in(column,value):query.eq(column,value);
   const {count,error}=await query;
   paintAdminNotice(key,count||0,!!error);
  }));
