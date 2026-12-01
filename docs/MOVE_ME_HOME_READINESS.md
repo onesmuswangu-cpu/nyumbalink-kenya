@@ -22,6 +22,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - No anonymous SELECT privilege on those tables.
 - Three private storage buckets: move-provider-private, move-request-photos, move-job-evidence.
 - Realtime publication includes move_messages, move_tracking_events, move_bookings, move_quotes.
+- A schema snapshot containing the current development tables, constraints, indexes, functions, triggers, policies, grants, private buckets and Realtime publication is committed at database/reference/MOVE_ME_HOME_DEV_SCHEMA_SNAPSHOT.sql. It still needs to be replayed and checked on a clean disposable development environment before any production migration.
 - Quote-acceptance simulation using two customer accounts and an admin passed in a rolled-back transaction. The test confirmed provider eligibility, booking creation, request assignment and the 20%/80% arithmetic.
 - The full payment-to-completion-to-payout workflow has not yet passed an end-to-end test. A broader simulated payment test was blocked by the tool safety gate and was not retried.
 - No real provider documents, real customer moving requests, payments or payouts have been created.
@@ -40,7 +41,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 11. **Storage testing:** Private buckets and RLS policies are configured, but real browser uploads, signed URLs, file-size limits and cross-account denial need end-to-end testing.
 12. **Browser testing:** JavaScript syntax has been checked. Full mobile browser testing with separate renter, individual provider, company owner, admin and second-customer accounts is still required.
 13. **Hosting preview:** A Vercel status check reported a successful deployment for an earlier checked commit, but the latest page has not been verified through the user's Cloudflare Pages dashboard. Do not assume a particular preview URL.
-14. **Migration source control:** The development migrations were applied through the Supabase project tool. The complete reproducible SQL migration set must be committed and reconciled with Supabase migration history before production release.
+14. **Migration validation:** The development schema snapshot is now committed, but it is an exported reference script rather than a reconciled Supabase CLI migration series. Replay it on a clean disposable development project, verify it matches the current schema and test rollback before any production migration.
 15. **Existing rental service:** Re-test all five profile flows, contributor tutorial, request/claim limits, house lead review, tenant fee gate, landlord approval and support links after the new page is deployed to preview.
 
 ## Release controls
