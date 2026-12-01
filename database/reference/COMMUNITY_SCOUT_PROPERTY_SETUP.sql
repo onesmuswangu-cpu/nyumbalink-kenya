@@ -209,6 +209,7 @@ grant execute on function public.admin_set_property_status(uuid,text) to authent
 
 create index if not exists properties_scout_expiry_idx on public.properties(source_type,expires_at,status);
 create index if not exists properties_duplicate_review_idx on public.properties(county,town,neighbourhood,property_type,monthly_rent) where status in ('pending','approved');
+create index if not exists property_private_contacts_submitted_by_idx on public.property_private_contacts(submitted_by);
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('property-video','property-video',false,52428800,array['video/mp4','video/quicktime','video/webm'])
