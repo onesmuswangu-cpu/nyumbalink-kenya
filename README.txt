@@ -57,3 +57,6 @@ Backend-dependent additions are documented in:
 The online payment UI is deliberately gated by `PAYMENT_CHANNEL_CONFIGURED=false`. Do not enable it until the official KAA NAMI M-Pesa Paybill/Till or Daraja STK Push is configured and tested.
 
 The SQL file is a proposal only. It has not been applied to any Supabase project. The live Supabase project, Netlify site, and GitHub main branch remain unchanged.
+
+
+Updated payment sequence: admin verifies the house lead first; renter sees non-private property details; renter accepts; a KSh 2,000 payment is created; admin verifies the exact M-Pesa reference; then the landlord contact is released. The proposed migration removes the legacy automatic payment-on-completion trigger. The frontend payment switch remains disabled.
