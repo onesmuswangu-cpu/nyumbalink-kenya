@@ -37,7 +37,7 @@ Status: design only; not applied to Supabase.
 - `customer_get_paid_introduction_contact(payment_id)`: returns landlord name/phone only when the current customer owns the request and the payment is paid with a non-null verified timestamp.
 - Admin verification stays server-side and checks the exact submitted provider/reference. It then marks the lead/request completed; the existing commission trigger should create KSh 600 commission once.
 - The old `create_payment_after_lead_completion` trigger must be removed so payment cannot be created merely by an admin marking a lead complete.
-- Rejected/unconfirmed leads must never create a payable introduction or release landlord contact.
+- Rejected/unconfirmed leads must never create a payable introduction or release landlord contact. If availability changes after the tenant has submitted a reference but before verification, the proposed admin rejection flow cancels the pending/processing payment. Any money already received by the business must be refunded manually until a refund integration is designed.
 
 All customer-facing SECURITY DEFINER functions must use an empty/fixed search_path, schema-qualify every object, check `auth.uid()`, verify request ownership, revoke EXECUTE from PUBLIC/anon and grant only to authenticated. No service-role key may be placed in the website.
 
