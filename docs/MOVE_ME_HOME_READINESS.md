@@ -1,0 +1,50 @@
+# KAA NAMI — Move Me Home readiness record
+
+Updated: 2026-12-01
+Environment: development only
+Release status: NOT READY FOR PUBLIC LAUNCH
+
+## Implemented in the integration branch
+- Standalone responsive Move Me Home page linked from the KAA NAMI homepage.
+- Customer moving-request form with standard/urgent timing, service selection, pickup/destination details, floors/lifts, belongings description and optional private photos.
+- Provider applications for individuals and companies, including private ID, business, insurance and vehicle document uploads.
+- Company owner dashboard for adding vehicles and team members; verified staff can be assigned to active bookings. Team members do not yet have separate sign-in accounts.
+- Verified provider quotation submission, customer comparison and quote acceptance.
+- Server-validated 20% KAA NAMI / 80% provider split.
+- Booking chat, realtime message/tracking/quote/booking updates, status timeline, private evidence upload, tenant completion confirmation and 24-hour admin follow-up queue.
+- Two-way review forms, provider rating summaries, review reports and an admin moderation queue.
+- Admin queues for provider, vehicle and staff verification, payment-reference review, payout records and reported reviews.
+- Provider earnings summary and payout-history display.
+- No price estimator: customers receive provider quotations.
+
+## Development database
+- 20 Move Me Home tables currently have RLS enabled.
+- No anonymous SELECT privilege on those tables.
+- Three private storage buckets: move-provider-private, move-request-photos, move-job-evidence.
+- Realtime publication includes move_messages, move_tracking_events, move_bookings, move_quotes.
+- Quote-acceptance simulation using two customer accounts and an admin passed in a rolled-back transaction. The test confirmed provider eligibility, booking creation, request assignment and the 20%/80% arithmetic.
+- The full payment-to-completion-to-payout workflow has not yet passed an end-to-end test. A broader simulated payment test was blocked by the tool safety gate and was not retried.
+- No real provider documents, real customer moving requests, payments or payouts have been created.
+
+## Known launch blockers
+1. **Payments:** Official KAA NAMI collection channel and a payment provider are not connected. The preview must not accept real payments. Webhook/signature verification, reconciliation, refunds and idempotency are still required.
+2. **Payouts:** M-Pesa and bank payout integrations, secure payout-account tokenisation, verification and reconciliation are not configured. Current payout records are admin bookkeeping only; no money is transferred by the app.
+3. **Cancellations/refunds:** The approved policy is documented, but customer/provider cancellation screens and a complete refund workflow still need implementation and tests.
+4. **Disputes:** Dispute submission exists, but the full admin investigation, resolution, refund/hold and communication workflow is incomplete.
+5. **24-hour process:** The admin queue highlights overdue confirmations. There is no automated reminder or automatic completion; silence must never release payment.
+6. **Legal/privacy:** Obtain Kenyan legal review for Data Protection Act obligations, National ID collection/retention, company and worker verification, consumer protection, insurance disclosure/liability, tax and payments. Publish terms, privacy notice and provider agreement.
+7. **Operational insurance:** Verify actual insurance documents and expiry before showing an insured badge. The app must not promise cover on behalf of uninsured providers.
+8. **Team accounts:** Companies can manage staff rosters and assign verified workers through the owner account. Separate staff login/invitation flows are not built.
+9. **Phone contact:** Booking chat is implemented; controlled in-app release of counterpart phone contacts and click-to-call are not yet implemented.
+10. **GPS:** Only booking status tracking is implemented. Live GPS is not enabled.
+11. **Storage testing:** Private buckets and RLS policies are configured, but real browser uploads, signed URLs, file-size limits and cross-account denial need end-to-end testing.
+12. **Browser testing:** JavaScript syntax has been checked. Full mobile browser testing with separate renter, individual provider, company owner, admin and second-customer accounts is still required.
+13. **Hosting preview:** A Vercel status check reported a successful deployment for an earlier checked commit, but the latest page has not been verified through the user's Cloudflare Pages dashboard. Do not assume a particular preview URL.
+14. **Migration source control:** The development migrations were applied through the Supabase project tool. The complete reproducible SQL migration set must be committed and reconciled with Supabase migration history before production release.
+15. **Existing rental service:** Re-test all five profile flows, contributor tutorial, request/claim limits, house lead review, tenant fee gate, landlord approval and support links after the new page is deployed to preview.
+
+## Release controls
+- Keep GitHub PR #1 as draft and unmerged.
+- Keep main, the production baseline branch, production Supabase and the live site untouched.
+- Do not set up production payment credentials or process live money during preview testing.
+- Public launch requires a final user approval after all blockers are closed.
