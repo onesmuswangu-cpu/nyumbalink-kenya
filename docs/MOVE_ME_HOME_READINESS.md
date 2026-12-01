@@ -31,6 +31,9 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - No real provider documents, real customer moving requests, payments or payouts have been created.
 - The Supabase Security Advisor still reports 15 authenticated-executable SECURITY DEFINER RPCs in the existing rental workflow, one RLS-enabled `tenant_service_payments` table with no direct policies, and disabled leaked-password protection. These are existing platform findings rather than new Move Me Home table-policy findings; verify the RPC authorization model and decide whether direct table access is intentionally blocked before launch.
 
+## Quality assurance plan
+- Comprehensive role-by-role, rental, Move Me Home, storage/privacy, payment/payout, mobile browser and pilot acceptance tests are listed in docs/PRE_LAUNCH_QA_AND_PILOT_TEST_PLAN.md. These are planned tests, not claimed passes; the checklist must be completed with evidence before release.
+
 ## Legal and regulatory gate
 - Preliminary Kenya compliance research is committed at docs/KENYA_LAUNCH_COMPLIANCE_RESEARCH.md. It flags potential EARB estate-agent registration requirements for the rental introduction/scout model, ODPC registration and cross-border data-transfer issues, consumer internet-agreement disclosures, and National Payment System Act issues with collecting moving funds and remitting provider shares. Obtain written legal/regulatory sign-off before launch.
 
