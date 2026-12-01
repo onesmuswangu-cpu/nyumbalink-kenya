@@ -6,9 +6,9 @@ Status: design only; not applied to Supabase.
 ## Agreed customer journey
 1. Tenant submits a house request free of charge.
 2. An approved contributor claims the request and submits a house lead.
-3. KAA NAMI verifies the house, rent, availability and landlord willingness.
+3. KAA NAMI verifies the house, rent, availability and landlord willingness; the lead is marked verified.
 4. Tenant receives non-private property details and chooses whether to proceed.
-5. Only after tenant acceptance does the tenant pay the one-time KSh 2,000 service fee.
+5. If the tenant accepts, a pending KSh 2,000 payment record is created and the tenant submits the M-Pesa transaction reference.
 6. Payment is verified by an authorised administrator (or a properly configured payment provider).
 7. Only after verification can the tenant obtain the landlord contact details and coordinate a viewing.
 8. If the landlord cannot confirm the property, no fee is due.
@@ -16,8 +16,8 @@ Status: design only; not applied to Supabase.
 
 ## What already exists
 - `tenant_service_payments` has KSh 2,000 / KES constraints, payment status, provider/reference, paid/verified timestamps and verifier.
-- A trigger creates a pending payment row when a house lead becomes `completed`.
-- An admin-only RPC can mark a payment paid and verified.
+- The current production trigger creates a pending payment row when a house lead becomes `completed`; the proposed migration removes that legacy trigger and creates the payment row only after tenant acceptance.
+- The proposed admin-only verification RPC checks the exact customer-submitted provider/reference, then completes the lead and request.
 - A trigger creates the 30% contributor commission only after the payment is paid and verified.
 - Customer payment-row visibility is scoped by a function that checks ownership of the underlying house request.
 
@@ -35,7 +35,8 @@ Status: design only; not applied to Supabase.
 - `customer_accept_service_introduction(payment_id)`: verifies ownership and completed/verified lead state, then records acceptance.
 - `customer_submit_service_payment_reference(payment_id, provider, reference)`: checks ownership and acceptance, validates a reference, and changes only pending -> processing. It must never mark a payment paid.
 - `customer_get_paid_introduction_contact(payment_id)`: returns landlord name/phone only when the current customer owns the request and the payment is paid with a non-null verified timestamp.
-- Admin verification stays server-side and checks the exact submitted provider/reference. The existing commission trigger should then create KSh 600 commission once.
+- Admin verification stays server-side and checks the exact submitted provider/reference. It then marks the lead/request completed; the existing commission trigger should create KSh 600 commission once.
+- The old `create_payment_after_lead_completion` trigger must be removed so payment cannot be created merely by an admin marking a lead complete.
 - Rejected/unconfirmed leads must never create a payable introduction or release landlord contact.
 
 All customer-facing SECURITY DEFINER functions must use an empty/fixed search_path, schema-qualify every object, check `auth.uid()`, verify request ownership, revoke EXECUTE from PUBLIC/anon and grant only to authenticated. No service-role key may be placed in the website.
