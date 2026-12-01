@@ -146,3 +146,15 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - Duplicate review flags similar county/town/property-type/rent records and shows timestamps; admin compares evidence and does not auto-reject.
 - Direct estate-agent source submissions remain blocked until EARB registration workflow is verified.
 - Storage uploads, signed URL behaviour and daily-cap concurrency require browser/API tests before launch.
+
+
+## Move Me Home provider-document tests
+- Individual provider and company owner National ID files must exist in the private provider bucket and belong to the account owner.
+- Company applications without a valid company registration document are rejected.
+- Every company team member requires an ID document; a team member with role driver must also provide a valid driving licence.
+- Every vehicle must have a valid logbook or owner-authority document owned by the provider account.
+- Provider cannot be marked insured without an uploaded insurance document and an unexpired insurance expiry date; uninsured providers remain accepted and must be clearly labelled.
+- A provider offering transport or full-service work cannot be activated or quote until at least one vehicle is verified.
+- Quotes for transport/full-service requests are rejected if no verified vehicle exists; booking creation rechecks eligibility.
+- Admin verification must fail if required document paths are missing, owned by another account or absent from private storage.
+- Provider hardening script: database/reference/MOVE_PROVIDER_VERIFICATION_HARDENING.sql. Browser tests with real test uploads remain outstanding.
