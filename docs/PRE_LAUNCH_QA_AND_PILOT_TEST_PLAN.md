@@ -118,11 +118,12 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 
 ## Current verified facts
 - Development Supabase project is separate from production.
-- 20 Move Me Home tables have RLS enabled.
+- 23 Move Me Home tables have RLS enabled.
 - No anonymous SELECT privilege was found on Move Me Home tables.
 - Three Move Me Home storage buckets are private.
 - Quote-acceptance and company-owner RLS simulations were previously reported as passing in rolled-back tests.
+- Cancellation/refund tables and admin RPCs are implemented, but their end-to-end role and refund/compensation tests remain outstanding.
 - Full mobile browser testing and full payment-to-payout end-to-end testing remain outstanding.
-- Current Supabase security checks still report 15 authenticated-executable SECURITY DEFINER rental RPCs and leaked-password protection disabled.
+- Current Supabase security checks still report 15 authenticated-executable SECURITY DEFINER rental RPCs and leaked-password protection disabled; the earlier RLS-enabled/no-policy finding on tenant_service_payments has been addressed with an admin-only read policy.
 - No live payment or payout integration is configured.
 - GitHub PR #1 remains draft/unmerged; production must remain untouched.
