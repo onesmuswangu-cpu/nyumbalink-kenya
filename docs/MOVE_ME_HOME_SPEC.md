@@ -21,7 +21,7 @@ A nationwide Kenyan moving-services marketplace. It is open to anyone moving hou
 - Provider states whether valid goods-in-transit insurance is held. Insured status must be evidenced; uninsured status must be clearly disclosed.
 - Provider states service areas, service categories, team capacity and availability.
 - Provider statuses: pending, verified, rejected, suspended. Only verified providers can quote or accept work.
-- A company account may manage multiple vehicles and workers; independent providers may manage their own jobs.
+- A company account may manage multiple verified vehicles and workers through its owner account; each driver must have a driving-licence document. Companies may assign verified staff to active jobs. Independent providers manage their own jobs.
 
 ## Customer booking flow
 1. Customer chooses service category/categories.
@@ -63,12 +63,12 @@ A nationwide Kenyan moving-services marketplace. It is open to anyone moving hou
 - Both parties may report abusive or inaccurate reviews; moderation requires evidence and an audit trail. Providers cannot pay to remove negative reviews.
 
 ## Privacy, security and evidence
-- Booking chat is restricted to the customer and provider on that booking, plus authorised support/admin staff for dispute handling.
+- Booking chat is restricted to the customer and provider on that booking, plus authorised support/admin staff for dispute handling. Live updates use Supabase Realtime where enabled.
 - Before/after photos and other evidence are private to booking participants and authorised reviewers.
 - ID, business, vehicle and insurance documents use private storage, not public URLs.
 - Collect only necessary identity data. Prefer storing private document paths and verification outcomes rather than raw ID numbers. Establish retention/deletion rules and audit access.
 - GPS tracking is optional future scope; do not silently collect or expose live location in the first release.
-- Enforce RLS for every exposed table and private storage bucket. Do not trust frontend role selections or user-editable metadata for permissions.
+- Enforce RLS for every exposed table and private storage bucket. Company staff records, assignments, verification documents and payout details are restricted to the company owner and authorised KAA NAMI reviewers. Do not trust frontend role selections or user-editable metadata for permissions.
 
 ## Launch gates
 - Production remains untouched until separate final launch approval.
