@@ -9,14 +9,15 @@ Built from: `netlify-production-baseline-2026-12-01`
 - Contributor onboarding form inserts a pending application under the signed-in user's ID.
 - Approved contributors can load available requests, claim requests, see their own claims, release an unsubmitted claim and submit a house lead through the existing RPCs.
 - The server remains authoritative for contributor approval, ownership, the three-active-request cap and permission confirmation.
-- Landlord dashboard is displayed only when the database profile role is already `landlord`; it lists the user's own submissions and links to the existing property form.
+- Landlord application form is available for customer accounts; approval through the proposed backend workflow assigns the database role. The landlord dashboard is displayed only when the verified database profile role is `landlord` and lists the user's own submissions.
 - Estate-agent and investor selections show distinct coming-soon/interest-only screens. They do not grant roles or access.
-- Renter screen explains the KSh 2,000 fee policy and warns against unverified payment instructions; it does not pretend online payment/contact release is ready.
+- Renter screen shows safe details from verified introductions and calls the proposed contact-release RPC only after paid/verified status. Acceptance and M-Pesa reference submission are wired but gated off until the official payment destination is configured.
+- Admin queues now include property reviews, customer requests, contributor applications, house-lead verification/rejection, landlord applications and tenant service-payment verification.
 - Existing nationwide homepage, property search, listings, photo uploads, house request form and admin area are retained.
 
 ## Not yet complete
-- New landlord verification/application workflow. The current backend blocks granting the landlord role through its role-change function.
-- Actual online payment initiation is not active. The proposed SQL adds tenant acceptance/reference submission and secure landlord-contact release; the frontend payment gate remains false until the SQL is tested and the official payment destination is configured.
+- The landlord verification/application workflow is coded in the branch but depends on the proposed SQL objects; it is not live until tested and applied to a development database.
+- Actual online payment initiation is not active. The proposed SQL adds verified-introduction display, tenant acceptance/reference submission and secure landlord-contact release; the frontend payment gate remains false until the SQL is tested and the official payment destination is configured.
 - Separate estate-agent and investor systems; these are intentionally not enabled.
 - Password recovery remains deferred until the redirect destination is publicly reachable and tested.
 
