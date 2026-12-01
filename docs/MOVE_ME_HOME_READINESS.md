@@ -74,3 +74,13 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - Unverified estate-agent source submissions are blocked. The contributor/scout workflow remains disabled for public launch pending written EARB/legal approval.
 - Setup is documented in database/reference/COMMUNITY_SCOUT_PROPERTY_SETUP.sql and database/reference/PROPERTY_MEDIA_DEV_SETUP.sql.
 - No community property listings or media have been submitted in the development project. End-to-end Storage upload, signed URL and daily-cap tests remain outstanding.
+
+
+## Provider document and eligibility safeguards
+- Individual provider and company owner National ID documents are mandatory and checked against the private Storage object owner.
+- Company accounts must provide a company registration document.
+- Every company team member must provide a National ID; anyone assigned as a driver must also provide a driving licence.
+- Every registered vehicle must have a logbook or owner-authority document uploaded and verified.
+- Providers can be marked insured only by KAA NAMI after a valid insurance document and future expiry date are checked; uninsured providers remain eligible with clear disclosure.
+- Providers offering transport or full-service work cannot be activated or submit quotes until at least one vehicle is verified.
+- These database checks are in database/reference/MOVE_PROVIDER_VERIFICATION_HARDENING.sql. The script was replayed in a transaction and rolled back on dev; actual Storage uploads and document verification still require browser testing.
