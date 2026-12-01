@@ -549,38 +549,39 @@ async function checkAdminAccess(){
   if(data===true){showAdmin(true);await loadAdminRecords();}
 }
 async function loadAdminRecords(){
-  if(!adminEnabled)return;
-  const box=$('adminContent');
-  box.innerHTML='<p class="hint">Loading secure admin records…</p>';
-  if(adminView==='properties'){
-    const {data,error}=await supabase.from('properties')
-      .select('id,title,description,property_type,county,town,neighbourhood,monthly_rent,status,created_at,photo_urls')
-      .order('created_at',{ascending:false}).limit(100);
-    if(error){box.innerHTML='<p class="admin-error">Could not load property submissions: '+adminEscape(error.message)+'</p>';return;}
-    if(!data?.length){box.innerHTML='<p class="hint">No property submissions yet.</p>';return;}
-    box.innerHTML=data.map(p=>`<article class="admin-item">
-      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>${adminEscape(p.title)}</strong><span class="admin-status ${adminEscape(p.status)}">${adminEscape(p.status)}</span></div>
-      <p class="hint">${adminEscape(p.property_type||'Rental')} · ${adminEscape(p.county||'')} · ${adminEscape(p.town||'')}${p.neighbourhood?' · '+adminEscape(p.neighbourhood):''}</p>
-      <p><strong>KSh ${adminMoney(p.monthly_rent)} / month</strong></p><p>${adminEscape(p.description||'No description supplied')}</p>
-      ${Array.isArray(p.photo_urls)&&p.photo_urls.length?`<p class="hint">${p.photo_urls.length} photo(s) uploaded</p><div style="display:flex;gap:8px;flex-wrap:wrap">${p.photo_urls.map(u=>`<a href="${adminEscape(u)}" target="_blank" rel="noopener">View photo</a>`).join('')}</div>`:''}
-      ${p.status==='pending'?`<div class="admin-actions"><button class="approve" data-admin-approve="${adminEscape(p.id)}">Approve</button><button class="reject" data-admin-reject="${adminEscape(p.id)}">Reject</button></div>`:''}
-    </article>`).join('');
-    box.querySelectorAll('[data-admin-approve]').forEach(b=>b.addEventListener('click',()=>updateAdminProperty(b.dataset.adminApprove,'approved')));
-    box.querySelectorAll('[data-admin-reject]').forEach(b=>b.addEventListener('click',()=>updateAdminProperty(b.dataset.adminReject,'rejected')));
-  }else{
-    const {data,error}=await supabase.from('house_requests')
-      .select('id,preferred_location,budget,property_type,move_in_date,requirements,status,created_at')
-      .order('created_at',{ascending:false}).limit(100);
-    if(error){box.innerHTML='<p class="admin-error">Could not load customer requests: '+adminEscape(error.message)+'</p>';return;}
-    if(!data?.length){box.innerHTML='<p class="hint">No customer house requests yet.</p>';return;}
-    box.innerHTML=data.map(r=>`<article class="admin-item">
-      <strong>${adminEscape(r.property_type||'House')} request · ${adminEscape(r.preferred_location||'')}</strong>
-      <p>Budget: <strong>KSh ${adminMoney(r.budget)} / month</strong></p>
-      <p>Move-in: ${adminEscape(r.move_in_date||'Not specified')} · Status: ${adminEscape(r.status||'open')}</p>
-      <p>${adminEscape(r.requirements||'No extra requirements')}</p>
-      <p class="hint">Request reference: ${adminEscape(r.id)}</p>
-    </article>`).join('');
-  }
+ if(!adminEnabled)return;
+ const box=$('adminContent');box.innerHTML='<p class="hint">Loading secure admin records…</p>';
+ if(adminView==='properties'){
+  const {data,error}=await supabase.from('properties').select('id,title,description,property_type,county,town,neighbourhood,monthly_rent,status,created_at,photo_urls').order('created_at',{ascending:false}).limit(100);
+  if(error){box.innerHTML='<p class="admin-error">Could not load property submissions: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No property submissions yet.</p>';return;}
+  box.innerHTML=data.map(p=>'<article class="admin-item"><strong>'+adminEscape(p.title)+'</strong><span class="admin-status">'+adminEscape(p.status)+'</span><p class="hint">'+adminEscape(p.property_type||'Rental')+' · '+adminEscape(p.county||'')+' · '+adminEscape(p.town||'')+'</p><p><strong>KSh '+adminMoney(p.monthly_rent)+' / month</strong></p><p>'+adminEscape(p.description||'No description supplied')+'</p>'+(Array.isArray(p.photo_urls)&&p.photo_urls.length?'<p class="hint">'+p.photo_urls.length+' photo(s) uploaded</p>'+p.photo_urls.map(u=>'<a href="'+adminEscape(u)+'" target="_blank" rel="noopener">View photo</a>').join(' '):'')+(p.status==='pending'?'<div class="admin-actions"><button class="approve" data-admin-approve="'+adminEscape(p.id)+'">Approve</button><button class="reject" data-admin-reject="'+adminEscape(p.id)+'">Reject</button></div>':'')+'</article>').join('');
+  box.querySelectorAll('[data-admin-approve]').forEach(b=>b.addEventListener('click',()=>updateAdminProperty(b.dataset.adminApprove,'approved')));
+  box.querySelectorAll('[data-admin-reject]').forEach(b=>b.addEventListener('click',()=>updateAdminProperty(b.dataset.adminReject,'rejected')));
+ }else if(adminView==='requests'){
+  const {data,error}=await supabase.from('house_requests').select('id,preferred_location,budget,property_type,move_in_date,requirements,status,created_at').order('created_at',{ascending:false}).limit(100);
+  if(error){box.innerHTML='<p class="admin-error">Could not load customer requests: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No customer house requests yet.</p>';return;}
+  box.innerHTML=data.map(r=>'<article class="admin-item"><strong>'+adminEscape(r.property_type||'House')+' request · '+adminEscape(r.preferred_location||'')+'</strong><p>Budget: <strong>KSh '+adminMoney(r.budget)+' / month</strong></p><p>Move-in: '+adminEscape(r.move_in_date||'Not specified')+' · Status: '+adminEscape(r.status||'open')+'</p><p>'+adminEscape(r.requirements||'No extra requirements')+'</p><p class="hint">Request reference: '+adminEscape(r.id)+'</p></article>').join('');
+ }else if(adminView==='contributors'){
+  const {data,error}=await supabase.from('contributor_applications').select('id,full_name,phone,counties,areas,experience,status,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
+  if(error){box.innerHTML='<p class="admin-error">Could not load contributor applications: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No pending contributor applications.</p>';return;}
+  box.innerHTML=data.map(a=>'<article class="admin-item"><strong>'+adminEscape(a.full_name)+'</strong><p>'+adminEscape(a.phone)+' · '+adminEscape((a.counties||[]).join(', '))+'</p><p>'+adminEscape(a.areas)+'</p><p>'+adminEscape(a.experience||'No experience notes')+'</p><button class="approve" data-review-contributor="'+adminEscape(a.id)+'" data-review-status="approved">Approve</button> <button class="reject" data-review-contributor="'+adminEscape(a.id)+'" data-review-status="rejected">Reject</button></article>').join('');
+  box.querySelectorAll('[data-review-contributor]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;const {error}=await supabase.rpc('admin_review_contributor_application',{p_application_id:b.dataset.reviewContributor,p_status:b.dataset.reviewStatus,p_admin_notes:null});if(error){alert(error.message);b.disabled=false;return;}await loadAdminRecords();}));
+ }else if(adminView==='landlords'){
+  const {data,error}=await supabase.from('landlord_applications').select('id,full_name,phone,county,areas,relationship,proof_notes,status,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
+  if(error){box.innerHTML='<p class="admin-error">Landlord applications require the proposed backend update first: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No pending landlord applications.</p>';return;}
+  box.innerHTML=data.map(a=>'<article class="admin-item"><strong>'+adminEscape(a.full_name)+'</strong><p>'+adminEscape(a.phone)+' · '+adminEscape(a.county)+'</p><p>'+adminEscape(a.relationship)+' · '+adminEscape(a.areas)+'</p><p>'+adminEscape(a.proof_notes||'No supporting notes')+'</p><button class="approve" data-review-landlord="'+adminEscape(a.id)+'" data-review-status="approved">Approve landlord</button> <button class="reject" data-review-landlord="'+adminEscape(a.id)+'" data-review-status="rejected">Reject</button></article>').join('');
+  box.querySelectorAll('[data-review-landlord]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;const {error}=await supabase.rpc('admin_review_landlord_application',{p_application_id:b.dataset.reviewLandlord,p_status:b.dataset.reviewStatus,p_admin_notes:null});if(error){alert(error.message);b.disabled=false;return;}await loadAdminRecords();}));
+ }else if(adminView==='payments'){
+  const {data,error}=await supabase.from('tenant_service_payments').select('id,house_lead_id,fee_amount,currency,payment_status,payment_provider,provider_reference,accepted_at,created_at,verified_at').order('created_at',{ascending:false}).limit(100);
+  if(error){box.innerHTML='<p class="admin-error">Service-payment workflow requires the proposed backend update first: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No service payments yet.</p>';return;}
+  box.innerHTML=data.map(p=>'<article class="admin-item"><strong>KSh '+adminMoney(p.fee_amount)+' '+adminEscape(p.currency)+'</strong><p>Status: '+adminEscape(p.payment_status)+' · Accepted: '+(p.accepted_at?'Yes':'No')+'</p><p>Provider: '+adminEscape(p.payment_provider||'Not submitted')+' · Reference: '+adminEscape(p.provider_reference||'Not submitted')+'</p><p class="hint">Payment ID: '+adminEscape(p.id)+' · Lead ID: '+adminEscape(p.house_lead_id)+'</p>'+(p.payment_status==='processing'&&p.accepted_at?'<form data-verify-payment="'+adminEscape(p.id)+'" class="formgrid"><input name="provider" required value="'+adminEscape(p.payment_provider||'')+'" placeholder="Payment provider"><input name="reference" required value="'+adminEscape(p.provider_reference||'')+'" placeholder="Confirm transaction reference"><button class="btn primary small" type="submit">Verify payment</button></form>':p.verified_at?'<p class="admin-status">Verified</p>':'')+'</article>').join('');
+  box.querySelectorAll('[data-verify-payment]').forEach(form=>form.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(form),btn=form.querySelector('button');btn.disabled=true;const {error}=await supabase.rpc('admin_verify_tenant_service_payment',{p_payment_id:form.dataset.verifyPayment,p_provider:String(fd.get('provider')).trim(),p_reference:String(fd.get('reference')).trim()});if(error){alert(error.message);btn.disabled=false;return;}await loadAdminRecords();}));
+ }
 }
 async function updateAdminProperty(id,status){
   if(!adminEnabled||!currentUser)return;
@@ -592,8 +593,17 @@ async function updateAdminProperty(id,status){
   await loadAdminRecords();
   await loadProperties();
 }
-$('adminPropertiesTab').addEventListener('click',()=>{adminView='properties';$('adminPropertiesTab').classList.add('active');$('adminRequestsTab').classList.remove('active');loadAdminRecords();});
-$('adminRequestsTab').addEventListener('click',()=>{adminView='requests';$('adminRequestsTab').classList.add('active');$('adminPropertiesTab').classList.remove('active');loadAdminRecords();});
+function setAdminView(view){
+ adminView=view;
+ const map={properties:'adminPropertiesTab',requests:'adminRequestsTab',contributors:'adminContributorsTab',landlords:'adminLandlordsTab',payments:'adminPaymentsTab'};
+ Object.entries(map).forEach(([key,id])=>$(id).classList.toggle('active',key===view));
+ loadAdminRecords();
+}
+$('adminPropertiesTab').addEventListener('click',()=>setAdminView('properties'));
+$('adminRequestsTab').addEventListener('click',()=>setAdminView('requests'));
+$('adminContributorsTab').addEventListener('click',()=>setAdminView('contributors'));
+$('adminLandlordsTab').addEventListener('click',()=>setAdminView('landlords'));
+$('adminPaymentsTab').addEventListener('click',()=>setAdminView('payments'));
 $('adminRefresh').addEventListener('click',loadAdminRecords);
 
 // Re-check permissions after login, logout, and page refresh.
