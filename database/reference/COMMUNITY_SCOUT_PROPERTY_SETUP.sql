@@ -44,8 +44,13 @@ for insert to authenticated with check (
  )
 );
 create policy property_private_contacts_owner_update on public.property_private_contacts
-for update to authenticated using (submitted_by=(select auth.uid()) or (select public.is_admin()))
-with check (submitted_by=(select auth.uid()) or (select public.is_admin()));
+for update to authenticated using (
+ (submitted_by=(select auth.uid()) and exists(select 1 from public.properties p where p.id=property_id and p.status='pending'))
+ or (select public.is_admin())
+) with check (
+ (submitted_by=(select auth.uid()) and exists(select 1 from public.properties p where p.id=property_id and p.status='pending'))
+ or (select public.is_admin())
+);
 
 drop policy if exists properties_public_read_approved on public.properties;
 drop policy if exists properties_authenticated_read on public.properties;
