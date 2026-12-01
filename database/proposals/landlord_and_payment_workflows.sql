@@ -309,6 +309,82 @@ grant execute on function public.customer_submit_service_payment_reference(uuid,
 grant execute on function public.customer_get_paid_introduction_contact(uuid) to authenticated;
 grant execute on function public.admin_verify_tenant_service_payment(uuid,text,text) to authenticated;
 
+
+-- 3) Do not create a payable introduction until the lead was explicitly verified.
+create or replace function public.admin_review_house_lead(
+  p_lead_id uuid,
+  p_status text,
+  p_admin_notes text default null
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_admin uuid := auth.uid();
+  v_claim_id uuid;
+  v_request_id uuid;
+  v_lead_status text;
+  v_rows integer;
+begin
+  if v_admin is null or not public.is_admin() then
+    raise exception 'Admin access required.';
+  end if;
+
+  if p_status is null or p_status not in ('verified','rejected','completed') then
+    raise exception 'Invalid lead status.';
+  end if;
+
+  select l.claim_id, c.house_request_id, l.status
+  into v_claim_id, v_request_id, v_lead_status
+  from public.house_leads l
+  join public.contributor_request_claims c on c.id = l.claim_id
+  where l.id = p_lead_id
+  for update of l, c;
+
+  if not found then
+    raise exception 'House lead not found.';
+  end if;
+
+  if p_status = 'completed' and v_lead_status <> 'verified' then
+    raise exception 'A lead must be verified before it can become a payable introduction.';
+  end if;
+
+  update public.house_leads
+  set status = p_status,
+      admin_notes = nullif(pg_catalog.btrim(coalesce(p_admin_notes,'')), ''),
+      reviewed_at = pg_catalog.now(),
+      reviewed_by = v_admin
+  where id = p_lead_id
+    and status in ('submitted','under_review','verified');
+
+  get diagnostics v_rows = row_count;
+  if v_rows = 0 then
+    raise exception 'Lead has already been rejected or completed.';
+  end if;
+
+  if p_status = 'rejected' then
+    update public.contributor_request_claims
+    set status = 'released', updated_at = pg_catalog.now()
+    where id = v_claim_id;
+  elsif p_status = 'completed' then
+    update public.contributor_request_claims
+    set status = 'completed', updated_at = pg_catalog.now()
+    where id = v_claim_id;
+
+    update public.house_requests
+    set status = 'matched'
+    where id = v_request_id and status = 'open';
+  end if;
+
+  return true;
+end;
+$function$;
+
+revoke all on function public.admin_review_house_lead(uuid,text,text) from public, anon;
+grant execute on function public.admin_review_house_lead(uuid,text,text) to authenticated;
+
 commit;
 
 -- Important review note:
