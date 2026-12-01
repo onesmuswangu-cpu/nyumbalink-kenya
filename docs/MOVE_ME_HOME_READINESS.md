@@ -31,8 +31,11 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - No real provider documents, real customer moving requests, payments or payouts have been created.
 - The Supabase Security Advisor still reports 15 authenticated-executable SECURITY DEFINER RPCs in the existing rental workflow, one RLS-enabled `tenant_service_payments` table with no direct policies, and disabled leaked-password protection. These are existing platform findings rather than new Move Me Home table-policy findings; verify the RPC authorization model and decide whether direct table access is intentionally blocked before launch.
 
+## Legal and regulatory gate
+- Preliminary Kenya compliance research is committed at docs/KENYA_LAUNCH_COMPLIANCE_RESEARCH.md. It flags potential EARB estate-agent registration requirements for the rental introduction/scout model, ODPC registration and cross-border data-transfer issues, consumer internet-agreement disclosures, and National Payment System Act issues with collecting moving funds and remitting provider shares. Obtain written legal/regulatory sign-off before launch.
+
 ## Known launch blockers
-1. **Payments:** Official KAA NAMI collection channel and a payment provider are not connected. The preview must not accept real payments. Webhook/signature verification, reconciliation, refunds and idempotency are still required.
+1. **Payments:** Official KAA NAMI collection channel and a CBK-authorised payment provider are not connected. Obtain written advice that the marketplace collection and provider remittance structure is lawful before connecting it. The preview must not accept real payments. Webhook/signature verification, reconciliation, refunds and idempotency are still required.
 2. **Payouts:** M-Pesa and bank payout integrations, secure payout-account tokenisation, verification and reconciliation are not configured. The app now creates a ready payout record automatically after eligible completion, but actual money transfer remains manual and is not performed by the app.
 3. **Cancellations/refunds:** The approved policy is documented, but customer/provider cancellation screens and a complete refund workflow still need implementation and tests.
 4. **Disputes/refunds:** Dispute submission and admin resolution decisions are implemented, and disputed payouts are held. Actual full/partial refunds, provider payout reversals after an already-paid payout, customer/provider notification and a complete audited communication workflow remain incomplete.
