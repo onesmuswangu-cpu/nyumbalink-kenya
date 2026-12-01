@@ -29,7 +29,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - Latest Move Me Home JavaScript syntax check passed; this is not a substitute for real mobile browser testing.
 - The full payment-to-completion-to-payout workflow has not yet passed an end-to-end test. A broader simulated payment test was blocked by the tool safety gate and was not retried.
 - No real provider documents, real customer moving requests, payments or payouts have been created.
-- The Supabase Security Advisor still reports existing SECURITY DEFINER rental-workflow RPCs and disabled leaked-password protection. These are not new Move Me Home RPC findings, but they remain pre-launch security work.
+- The Supabase Security Advisor still reports 15 authenticated-executable SECURITY DEFINER RPCs in the existing rental workflow, one RLS-enabled `tenant_service_payments` table with no direct policies, and disabled leaked-password protection. These are existing platform findings rather than new Move Me Home table-policy findings; verify the RPC authorization model and decide whether direct table access is intentionally blocked before launch.
 
 ## Known launch blockers
 1. **Payments:** Official KAA NAMI collection channel and a payment provider are not connected. The preview must not accept real payments. Webhook/signature verification, reconciliation, refunds and idempotency are still required.
@@ -44,7 +44,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 10. **GPS:** Only booking status tracking is implemented. Live GPS is not enabled.
 11. **Storage testing:** Private buckets and RLS policies are configured, but real browser uploads, signed URLs, file-size limits and cross-account denial need end-to-end testing.
 12. **Browser testing:** JavaScript syntax has been checked. Full mobile browser testing with separate renter, individual provider, company owner, admin and second-customer accounts is still required.
-13. **Hosting preview:** A Vercel status check reported a successful deployment for an earlier checked commit, but the latest page has not been verified through the user's Cloudflare Pages dashboard. Do not assume a particular preview URL.
+13. **Hosting preview:** The latest integration commit has a successful Vercel status check, but that does not verify the user's Cloudflare Pages preview. The latest page still needs to be confirmed through the Cloudflare Pages dashboard. Do not assume a particular preview URL.
 14. **Migration validation:** The development schema snapshot is now committed, but it is an exported reference script rather than a reconciled Supabase CLI migration series. Replay it on a clean disposable development project, verify it matches the current schema and test rollback before any production migration.
 15. **Existing rental service:** Re-test all five profile flows, contributor tutorial, request/claim limits, house lead review, tenant fee gate, landlord approval and support links after the new page is deployed to preview.
 
