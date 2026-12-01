@@ -21,7 +21,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - 23 Move Me Home tables currently have RLS enabled.
 - No anonymous SELECT privilege on those tables; the latest check found no unindexed foreign keys or duplicate permissive policies on the Move Me Home tables. Unused-index notices are expected before real traffic.
 - Three private Move Me Home storage buckets: move-provider-private, move-request-photos and move-job-evidence.
-- The development property-media bucket is also private. Property photo_urls store object paths; approved listings are served with short-lived signed URLs, while pending photos remain limited to the owner/admin. Setup is documented at database/reference/PROPERTY_MEDIA_DEV_SETUP.sql.
+- The development property-media bucket is also private. Property photo_urls store object paths; approved listings are served with short-lived signed URLs to anonymous and authenticated renters, while pending photos remain limited to the owner/admin. Setup is documented at database/reference/PROPERTY_MEDIA_DEV_SETUP.sql.
 - Realtime publication includes move_messages, move_tracking_events, move_bookings, move_quotes, move_cancellation_requests, move_refund_records and move_cancellation_compensation_records.
 - A schema snapshot containing the current development tables, constraints, indexes, functions, triggers, policies, grants, private buckets and Realtime publication is committed at database/reference/MOVE_ME_HOME_DEV_SCHEMA_SNAPSHOT.sql. It was replayed inside a transaction on the current development database and rolled back successfully; a clean disposable-project replay and comparison are still required before any production migration.
 - A database trigger now creates the provider's `ready` payout record automatically when a paid booking is confirmed complete by the tenant, provided there is no unresolved dispute. Duplicate payout records are prevented by the unique booking constraint. This is payout bookkeeping only; it does not transfer money.
@@ -29,7 +29,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - A separate rolled-back RLS test confirmed a company owner can add pending staff and a masked payout preference, but cannot self-verify a staff member.
 - Latest Move Me Home and main-page JavaScript syntax checks passed (the main page uses module top-level await); this is not a substitute for real mobile browser testing.
 - The full payment-to-completion-to-payout workflow has not yet passed an end-to-end test. A broader simulated payment test was blocked by the tool safety gate and was not retried.
-- No real provider documents, real customer moving requests, payments or payouts have been created.
+- No real provider documents, real customer moving requests, payments, refunds, payouts or property photos have been created.
 - The Supabase Security Advisor still reports 15 authenticated-executable SECURITY DEFINER RPCs in the existing rental workflow and disabled leaked-password protection. The RPCs have explicit role checks and locked search paths but need manual security review; the leaked-password protection setting should be enabled before launch. The earlier no-policy finding on tenant_service_payments has been addressed with an admin-only read policy.
 
 ## Quality assurance plan
