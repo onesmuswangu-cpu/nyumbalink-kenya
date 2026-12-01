@@ -16,7 +16,7 @@ Built from: `netlify-production-baseline-2026-12-01`
 
 ## Not yet complete
 - New landlord verification/application workflow. The current backend blocks granting the landlord role through its role-change function.
-- Actual online payment initiation, tenant acceptance/reference submission and secure landlord-contact release. These need reviewed database RPCs and a configured payment channel.
+- Actual online payment initiation is not active. The proposed SQL adds tenant acceptance/reference submission and secure landlord-contact release; the frontend payment gate remains false until the SQL is tested and the official payment destination is configured.
 - Separate estate-agent and investor systems; these are intentionally not enabled.
 - Password recovery remains deferred until the redirect destination is publicly reachable and tested.
 
@@ -30,3 +30,9 @@ Built from: `netlify-production-baseline-2026-12-01`
 
 ## Browser test limitations
 The integration branch is not connected to a preview host. Therefore no real browser, Auth email, Storage upload, live RPC or mobile/desktop end-to-end test has yet been completed. The static checks do not replace those tests.
+
+
+## Latest static verification
+The current integration HTML was re-fetched from GitHub and its inline module JavaScript passed V8 syntax compilation after removing the module import for syntax-only checking. Required profile, dashboard, contributor, landlord, payment-gate and admin-review markers were all present. The one repeated `switchMode` ID is generated dynamically when the authentication modal switches between login/signup; it is not duplicated in the static DOM at the same time.
+
+No live browser or end-to-end test has been performed.
