@@ -587,6 +587,7 @@ function showAdminDashboard(){
    <div class="dashboard-card"><h3>House leads</h3><p class="dashboard-muted">Check submitted leads and verification details.</p><a class="btn primary small" href="#admin" data-admin-jump="adminLeadsTab">Review house leads</a></div>
    <div class="dashboard-card"><h3>Landlord applications</h3><p class="dashboard-muted">Review property-owner access requests.</p><a class="btn primary small" href="#admin" data-admin-jump="adminLandlordsTab">Review landlords</a></div>
    <div class="dashboard-card"><h3>Service payments</h3><p class="dashboard-muted">Monitor payment records and verification status.</p><a class="btn primary small" href="#admin" data-admin-jump="adminPaymentsTab">View payments</a></div>
+   <div class="dashboard-card"><h3>Contributor commissions</h3><p class="dashboard-muted">Approve earned commissions and record payouts to contributors.</p><a class="btn primary small" href="#admin" data-admin-jump="adminCommissionsTab">Manage commissions</a></div>
   </div>`);
  document.querySelectorAll('[data-admin-jump]').forEach(a=>a.addEventListener('click',()=>{const target=$(a.dataset.adminJump);if(target)target.click();}));
 }
@@ -765,7 +766,8 @@ const ADMIN_NOTICE_TABS={
  contributors:{id:'adminContributorsTab',label:'Contributor applications',table:'contributor_applications',filters:[['status','pending']]},
  leads:{id:'adminLeadsTab',label:'House leads',table:'house_leads',filters:[['status',['submitted','under_review']]]},
  landlords:{id:'adminLandlordsTab',label:'Landlord applications',table:'landlord_applications',filters:[['status','pending']]},
- payments:{id:'adminPaymentsTab',label:'Service payments',table:'tenant_service_payments',filters:[['payment_status','processing']]}
+ payments:{id:'adminPaymentsTab',label:'Service payments',table:'tenant_service_payments',filters:[['payment_status','processing']]},
+ commissions:{id:'adminCommissionsTab',label:'Contributor commissions',table:'commissions',filters:[['payment_status',['pending','approved']]]}
 };
 function paintAdminNotice(tab,count,failed=false){
  const cfg=ADMIN_NOTICE_TABS[tab];
