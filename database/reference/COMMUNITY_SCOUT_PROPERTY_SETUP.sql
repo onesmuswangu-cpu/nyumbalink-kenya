@@ -49,14 +49,18 @@ with check (submitted_by=(select auth.uid()) or (select public.is_admin()));
 
 drop policy if exists properties_public_read_approved on public.properties;
 drop policy if exists properties_authenticated_read on public.properties;
-create policy properties_public_read_approved on public.properties
-for select to anon using (status='approved' and (expires_at is null or expires_at>now()));
 create policy properties_authenticated_read on public.properties
 for select to authenticated using (
  (status='approved' and (expires_at is null or expires_at>now()))
  or submitted_by=(select auth.uid())
  or (select public.is_admin())
 );
+
+create or replace view public.available_properties with (security_barrier=true) as
+select id,title,description,property_type,county,town,neighbourhood,monthly_rent,bedrooms,bathrooms,status,created_at,photo_urls,source_type,available_from,expires_at,amenities,video_path
+from public.properties where status='approved' and (expires_at is null or expires_at>now());
+revoke select on public.properties from anon,public;
+grant select on public.available_properties to anon,authenticated;
 
 drop policy if exists properties_reconfirm_own on public.properties;
 create policy properties_reconfirm_own on public.properties
@@ -223,8 +227,7 @@ drop policy if exists property_video_delete_own_admin on storage.objects;
 create policy property_video_select_approved on storage.objects
 for select to anon using (
  bucket_id='property-video' and exists (
-  select 1 from public.properties p
-  where p.status='approved' and (p.expires_at is null or p.expires_at>now()) and p.video_path=storage.objects.name
+  select 1 from public.available_properties p where p.video_path=storage.objects.name
  )
 );
 create policy property_video_select_authenticated on storage.objects
@@ -232,7 +235,7 @@ for select to authenticated using (
  bucket_id='property-video' and (
   owner_id=(select auth.uid())::text
   or (select public.is_admin())
-  or exists(select 1 from public.properties p where p.status='approved' and (p.expires_at is null or p.expires_at>now()) and p.video_path=storage.objects.name)
+  or exists(select 1 from public.available_properties p where p.video_path=storage.objects.name)
  )
 );
 create policy property_video_insert_own on storage.objects
@@ -245,8 +248,7 @@ drop policy if exists property_media_select_authenticated on storage.objects;
 create policy property_media_select_approved on storage.objects
 for select to anon using (
  bucket_id='property-media' and exists (
-  select 1 from public.properties p
-  where p.status='approved' and (p.expires_at is null or p.expires_at>now()) and p.photo_urls @> array[storage.objects.name]
+  select 1 from public.available_properties p where p.photo_urls @> array[storage.objects.name]
  )
 );
 create policy property_media_select_authenticated on storage.objects
@@ -254,6 +256,6 @@ for select to authenticated using (
  bucket_id='property-media' and (
   owner_id=(select auth.uid())::text
   or (select public.is_admin())
-  or exists(select 1 from public.properties p where p.status='approved' and (p.expires_at is null or p.expires_at>now()) and p.photo_urls @> array[storage.objects.name])
+  or exists(select 1 from public.available_properties p where p.photo_urls @> array[storage.objects.name])
  )
 );
