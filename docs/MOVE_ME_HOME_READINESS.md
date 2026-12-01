@@ -23,6 +23,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - Three private storage buckets: move-provider-private, move-request-photos, move-job-evidence.
 - Realtime publication includes move_messages, move_tracking_events, move_bookings, move_quotes.
 - A schema snapshot containing the current development tables, constraints, indexes, functions, triggers, policies, grants, private buckets and Realtime publication is committed at database/reference/MOVE_ME_HOME_DEV_SCHEMA_SNAPSHOT.sql. It still needs to be replayed and checked on a clean disposable development environment before any production migration.
+- A database trigger now creates the provider's `ready` payout record automatically when a paid booking is confirmed complete by the tenant, provided there is no unresolved dispute. Duplicate payout records are prevented by the unique booking constraint. This is payout bookkeeping only; it does not transfer money.
 - Quote-acceptance simulation using two customer accounts and an admin passed in a rolled-back transaction. The test confirmed provider eligibility, booking creation, request assignment and the 20%/80% arithmetic.
 - The full payment-to-completion-to-payout workflow has not yet passed an end-to-end test. A broader simulated payment test was blocked by the tool safety gate and was not retried.
 - No real provider documents, real customer moving requests, payments or payouts have been created.
@@ -30,7 +31,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 
 ## Known launch blockers
 1. **Payments:** Official KAA NAMI collection channel and a payment provider are not connected. The preview must not accept real payments. Webhook/signature verification, reconciliation, refunds and idempotency are still required.
-2. **Payouts:** M-Pesa and bank payout integrations, secure payout-account tokenisation, verification and reconciliation are not configured. Current payout records are admin bookkeeping only; no money is transferred by the app.
+2. **Payouts:** M-Pesa and bank payout integrations, secure payout-account tokenisation, verification and reconciliation are not configured. The app now creates a ready payout record automatically after eligible completion, but actual money transfer remains manual and is not performed by the app.
 3. **Cancellations/refunds:** The approved policy is documented, but customer/provider cancellation screens and a complete refund workflow still need implementation and tests.
 4. **Disputes:** Dispute submission exists, but the full admin investigation, resolution, refund/hold and communication workflow is incomplete.
 5. **24-hour process:** The admin queue highlights overdue confirmations. There is no automated reminder or automatic completion; silence must never release payment.
