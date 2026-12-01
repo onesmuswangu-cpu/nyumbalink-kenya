@@ -2,6 +2,10 @@
 -- Apply after the baseline public.properties, profiles, contributor_applications and public.is_admin() exist.
 -- This script is a development reference; legal/EARB approval is still required before public use.
 
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('property-media','property-media',false,5242880,array['image/jpeg','image/png','image/webp'])
+on conflict(id) do update set public=false,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
+
 alter table public.properties
  add column if not exists source_type text not null default 'owner',
  add column if not exists permission_confirmed boolean not null default false,
