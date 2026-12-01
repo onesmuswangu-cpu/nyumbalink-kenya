@@ -1,5 +1,5 @@
 -- KAA NAMI property-media storage setup for the development environment.
--- Requires public.properties, public.is_admin(), Supabase Storage and its standard storage.objects table.
+-- Requires public.available_properties (created by COMMUNITY_SCOUT_PROPERTY_SETUP.sql), public.is_admin(), Supabase Storage and its standard storage.objects table.
 -- Private bucket: approved listing photos are delivered using short-lived signed URLs only.
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
@@ -15,8 +15,7 @@ drop policy if exists property_media_delete_own_admin on storage.objects;
 create policy property_media_select_approved on storage.objects
 for select to anon using (
  bucket_id='property-media' and exists (
-  select 1 from public.properties p
-  where p.status='approved' and (p.expires_at is null or p.expires_at>now()) and p.photo_urls @> array[storage.objects.name]
+  select 1 from public.available_properties p where p.photo_urls @> array[storage.objects.name]
  )
 );
 
@@ -26,8 +25,7 @@ for select to authenticated using (
   owner_id=(select auth.uid())::text
   or (select public.is_admin())
   or exists (
-   select 1 from public.properties p
-   where p.status='approved' and (p.expires_at is null or p.expires_at>now()) and p.photo_urls @> array[storage.objects.name]
+   select 1 from public.available_properties p where p.photo_urls @> array[storage.objects.name]
   )
  )
 );
