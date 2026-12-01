@@ -127,3 +127,22 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - Current Supabase security checks still report 15 authenticated-executable SECURITY DEFINER rental RPCs and leaked-password protection disabled; the earlier RLS-enabled/no-policy finding on tenant_service_payments has been addressed with an admin-only read policy.
 - No live payment or payout integration is configured.
 - GitHub PR #1 remains draft/unmerged; production must remain untouched.
+
+
+## Community house-scout listing tests
+- Only a signed-in contributor with an approved contributor application can submit a community listing.
+- A contributor can submit in any Kenyan county/town, regardless of their profile coverage areas.
+- Daily cap: first 5 submissions in the Africa/Nairobi calendar day accepted; sixth rejected. Verify concurrent submissions cannot exceed 5.
+- No cap on the contributor's number of approved active listings.
+- Each submitted listing requires 5–10 genuine image uploads; 4 or 11 must be rejected.
+- Optional walkthrough video accepts only MP4/MOV/WebM up to 50 MB; invalid MIME/oversize files rejected.
+- Verify storage object ownership; fake paths, another user's object paths or missing uploads are rejected.
+- Owner/authorised representative name, phone and permission method are stored only in property_private_contacts. Anonymous users must never read this table.
+- Owner/landlord listing form requires explicit owner/authorised representative permission confirmation.
+- Public anonymous role cannot SELECT public.properties or retrieve submitted_by/permission_confirmed/private contact details; it can SELECT only public.available_properties.
+- Pending property photos/videos are not accessible to anonymous users. Approved, unexpired listing media can be obtained only through signed URLs. Expired listing media cannot be signed for public use.
+- Admin approval of a community listing must fail if permission confirmation, private contact, availability date or 5–10 photos are missing.
+- On approval, expiry is set to 7 days; public search hides expired records; reconfirmation requires active contributor approval and renewed availability/permission confirmation.
+- Duplicate review flags similar county/town/property-type/rent records and shows timestamps; admin compares evidence and does not auto-reject.
+- Direct estate-agent source submissions remain blocked until EARB registration workflow is verified.
+- Storage uploads, signed URL behaviour and daily-cap concurrency require browser/API tests before launch.
