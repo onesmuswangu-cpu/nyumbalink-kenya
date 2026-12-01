@@ -107,6 +107,10 @@ revoke all on function public.admin_review_landlord_application(uuid,text,text) 
 grant execute on function public.admin_review_landlord_application(uuid,text,text) to authenticated;
 
 -- 2) Tenant accepts only after the contributor's lead is verified.
+-- The old trigger created a payment merely when a lead became completed.
+-- Completion now happens only after the accepted payment is verified.
+drop trigger if exists create_payment_after_lead_completion on public.house_leads;
+
 alter table public.tenant_service_payments
   add column accepted_at timestamptz;
 
