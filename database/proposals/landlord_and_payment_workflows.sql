@@ -179,6 +179,11 @@ begin
   for update;
 
   if v_payment_id is not null then
+    update public.tenant_service_payments
+    set accepted_at = coalesce(accepted_at, pg_catalog.now()),
+        updated_at = pg_catalog.now()
+    where id = v_payment_id
+      and payment_status = 'pending';
     return v_payment_id;
   end if;
 
