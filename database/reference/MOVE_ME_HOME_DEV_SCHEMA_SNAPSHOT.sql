@@ -414,65 +414,65 @@ do $$ begin if not exists (select 1 from pg_constraint where conname='move_track
 do $$ begin if not exists (select 1 from pg_constraint where conname='move_tracking_events_event_type_check' and conrelid='public.move_tracking_events'::regclass) then alter table public.move_tracking_events add constraint move_tracking_events_event_type_check CHECK ((event_type = ANY (ARRAY['booking_received'::text, 'provider_selected'::text, 'payment_confirmed'::text, 'provider_on_the_way'::text, 'moving_in_progress'::text, 'move_completed'::text, 'provider_payout_released'::text, 'problem_reported'::text]))); end if; end $$;
 do $$ begin if not exists (select 1 from pg_constraint where conname='move_tracking_events_pkey' and conrelid='public.move_tracking_events'::regclass) then alter table public.move_tracking_events add constraint move_tracking_events_pkey PRIMARY KEY (id); end if; end $$;
 
-CREATE UNIQUE INDEX IF NOT EXISTS move_booking_staff_assignments_booking_id_staff_id_key ON public.move_booking_staff_assignments USING btree (booking_id, staff_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_booking_staff_assignments_pkey ON public.move_booking_staff_assignments USING btree (id)
-CREATE INDEX IF NOT EXISTS move_booking_staff_booking_idx ON public.move_booking_staff_assignments USING btree (booking_id)
-CREATE INDEX IF NOT EXISTS move_booking_staff_staff_idx ON public.move_booking_staff_assignments USING btree (staff_id)
-CREATE INDEX IF NOT EXISTS move_bookings_customer_id_idx ON public.move_bookings USING btree (customer_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_bookings_pkey ON public.move_bookings USING btree (id)
-CREATE INDEX IF NOT EXISTS move_bookings_provider_id_idx ON public.move_bookings USING btree (provider_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_bookings_quote_id_key ON public.move_bookings USING btree (quote_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_bookings_request_id_key ON public.move_bookings USING btree (request_id)
-CREATE INDEX IF NOT EXISTS move_disputes_booking_id_idx ON public.move_disputes USING btree (booking_id)
-CREATE INDEX IF NOT EXISTS move_disputes_opened_by_idx ON public.move_disputes USING btree (opened_by)
-CREATE UNIQUE INDEX IF NOT EXISTS move_disputes_pkey ON public.move_disputes USING btree (id)
-CREATE INDEX IF NOT EXISTS move_disputes_resolved_by_idx ON public.move_disputes USING btree (resolved_by)
-CREATE INDEX IF NOT EXISTS move_evidence_booking_id_idx ON public.move_evidence USING btree (booking_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_evidence_pkey ON public.move_evidence USING btree (id)
-CREATE INDEX IF NOT EXISTS move_evidence_uploaded_by_idx ON public.move_evidence USING btree (uploaded_by)
-CREATE INDEX IF NOT EXISTS move_messages_booking_id_idx ON public.move_messages USING btree (booking_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_messages_pkey ON public.move_messages USING btree (id)
-CREATE INDEX IF NOT EXISTS move_messages_sender_id_idx ON public.move_messages USING btree (sender_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_payment_records_booking_id_key ON public.move_payment_records USING btree (booking_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_payment_records_pkey ON public.move_payment_records USING btree (id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_payment_records_provider_reference_key ON public.move_payment_records USING btree (provider_reference)
-CREATE INDEX IF NOT EXISTS move_payment_records_verified_by_idx ON public.move_payment_records USING btree (verified_by)
-CREATE UNIQUE INDEX IF NOT EXISTS move_payout_accounts_pkey ON public.move_payout_accounts USING btree (id)
-CREATE INDEX IF NOT EXISTS move_payout_accounts_provider_id_idx ON public.move_payout_accounts USING btree (provider_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_payout_records_booking_id_key ON public.move_payout_records USING btree (booking_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_payout_records_pkey ON public.move_payout_records USING btree (id)
-CREATE INDEX IF NOT EXISTS move_payout_records_provider_id_idx ON public.move_payout_records USING btree (provider_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_provider_members_pkey ON public.move_provider_members USING btree (id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_provider_members_provider_id_user_id_key ON public.move_provider_members USING btree (provider_id, user_id)
-CREATE INDEX IF NOT EXISTS move_provider_members_user_id_idx ON public.move_provider_members USING btree (user_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_provider_rating_summary_pkey ON public.move_provider_rating_summary USING btree (provider_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_provider_staff_pkey ON public.move_provider_staff USING btree (id)
-CREATE INDEX IF NOT EXISTS move_provider_staff_provider_idx ON public.move_provider_staff USING btree (provider_id, status)
-CREATE UNIQUE INDEX IF NOT EXISTS move_provider_vehicles_pkey ON public.move_provider_vehicles USING btree (id)
-CREATE INDEX IF NOT EXISTS move_provider_vehicles_provider_id_idx ON public.move_provider_vehicles USING btree (provider_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_provider_verification_pkey ON public.move_provider_verification USING btree (provider_id)
-CREATE INDEX IF NOT EXISTS move_provider_verification_reviewed_by_idx ON public.move_provider_verification USING btree (reviewed_by)
-CREATE INDEX IF NOT EXISTS move_provider_verification_submitted_by_idx ON public.move_provider_verification USING btree (submitted_by)
-CREATE UNIQUE INDEX IF NOT EXISTS move_providers_owner_user_id_key ON public.move_providers USING btree (owner_user_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_providers_pkey ON public.move_providers USING btree (id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_quotes_pkey ON public.move_quotes USING btree (id)
-CREATE INDEX IF NOT EXISTS move_quotes_provider_id_idx ON public.move_quotes USING btree (provider_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_quotes_request_id_provider_id_key ON public.move_quotes USING btree (request_id, provider_id)
-CREATE INDEX IF NOT EXISTS move_request_private_locations_customer_id_idx ON public.move_request_private_locations USING btree (customer_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_request_private_locations_pkey ON public.move_request_private_locations USING btree (request_id)
-CREATE INDEX IF NOT EXISTS move_requests_customer_id_idx ON public.move_requests USING btree (customer_id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_requests_pkey ON public.move_requests USING btree (id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_review_reports_pkey ON public.move_review_reports USING btree (id)
-CREATE UNIQUE INDEX IF NOT EXISTS move_review_reports_review_id_reporter_id_key ON public.move_review_reports USING btree (review_id, reporter_id)
-CREATE INDEX IF NOT EXISTS move_review_reports_review_idx ON public.move_review_reports USING btree (review_id, status)
-CREATE UNIQUE INDEX IF NOT EXISTS move_reviews_booking_id_reviewer_id_reviewee_type_key ON public.move_reviews USING btree (booking_id, reviewer_id, reviewee_type)
-CREATE UNIQUE INDEX IF NOT EXISTS move_reviews_pkey ON public.move_reviews USING btree (id)
-CREATE INDEX IF NOT EXISTS move_reviews_provider_id_idx ON public.move_reviews USING btree (provider_id)
-CREATE INDEX IF NOT EXISTS move_reviews_reviewee_user_id_idx ON public.move_reviews USING btree (reviewee_user_id)
-CREATE INDEX IF NOT EXISTS move_reviews_reviewer_id_idx ON public.move_reviews USING btree (reviewer_id)
-CREATE INDEX IF NOT EXISTS move_tracking_events_booking_id_idx ON public.move_tracking_events USING btree (booking_id)
-CREATE INDEX IF NOT EXISTS move_tracking_events_created_by_idx ON public.move_tracking_events USING btree (created_by)
-CREATE UNIQUE INDEX IF NOT EXISTS move_tracking_events_pkey ON public.move_tracking_events USING btree (id)
+CREATE UNIQUE INDEX IF NOT EXISTS move_booking_staff_assignments_booking_id_staff_id_key ON public.move_booking_staff_assignments USING btree (booking_id, staff_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_booking_staff_assignments_pkey ON public.move_booking_staff_assignments USING btree (id);
+CREATE INDEX IF NOT EXISTS move_booking_staff_booking_idx ON public.move_booking_staff_assignments USING btree (booking_id);
+CREATE INDEX IF NOT EXISTS move_booking_staff_staff_idx ON public.move_booking_staff_assignments USING btree (staff_id);
+CREATE INDEX IF NOT EXISTS move_bookings_customer_id_idx ON public.move_bookings USING btree (customer_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_bookings_pkey ON public.move_bookings USING btree (id);
+CREATE INDEX IF NOT EXISTS move_bookings_provider_id_idx ON public.move_bookings USING btree (provider_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_bookings_quote_id_key ON public.move_bookings USING btree (quote_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_bookings_request_id_key ON public.move_bookings USING btree (request_id);
+CREATE INDEX IF NOT EXISTS move_disputes_booking_id_idx ON public.move_disputes USING btree (booking_id);
+CREATE INDEX IF NOT EXISTS move_disputes_opened_by_idx ON public.move_disputes USING btree (opened_by);
+CREATE UNIQUE INDEX IF NOT EXISTS move_disputes_pkey ON public.move_disputes USING btree (id);
+CREATE INDEX IF NOT EXISTS move_disputes_resolved_by_idx ON public.move_disputes USING btree (resolved_by);
+CREATE INDEX IF NOT EXISTS move_evidence_booking_id_idx ON public.move_evidence USING btree (booking_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_evidence_pkey ON public.move_evidence USING btree (id);
+CREATE INDEX IF NOT EXISTS move_evidence_uploaded_by_idx ON public.move_evidence USING btree (uploaded_by);
+CREATE INDEX IF NOT EXISTS move_messages_booking_id_idx ON public.move_messages USING btree (booking_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_messages_pkey ON public.move_messages USING btree (id);
+CREATE INDEX IF NOT EXISTS move_messages_sender_id_idx ON public.move_messages USING btree (sender_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_payment_records_booking_id_key ON public.move_payment_records USING btree (booking_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_payment_records_pkey ON public.move_payment_records USING btree (id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_payment_records_provider_reference_key ON public.move_payment_records USING btree (provider_reference);
+CREATE INDEX IF NOT EXISTS move_payment_records_verified_by_idx ON public.move_payment_records USING btree (verified_by);
+CREATE UNIQUE INDEX IF NOT EXISTS move_payout_accounts_pkey ON public.move_payout_accounts USING btree (id);
+CREATE INDEX IF NOT EXISTS move_payout_accounts_provider_id_idx ON public.move_payout_accounts USING btree (provider_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_payout_records_booking_id_key ON public.move_payout_records USING btree (booking_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_payout_records_pkey ON public.move_payout_records USING btree (id);
+CREATE INDEX IF NOT EXISTS move_payout_records_provider_id_idx ON public.move_payout_records USING btree (provider_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_provider_members_pkey ON public.move_provider_members USING btree (id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_provider_members_provider_id_user_id_key ON public.move_provider_members USING btree (provider_id, user_id);
+CREATE INDEX IF NOT EXISTS move_provider_members_user_id_idx ON public.move_provider_members USING btree (user_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_provider_rating_summary_pkey ON public.move_provider_rating_summary USING btree (provider_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_provider_staff_pkey ON public.move_provider_staff USING btree (id);
+CREATE INDEX IF NOT EXISTS move_provider_staff_provider_idx ON public.move_provider_staff USING btree (provider_id, status);
+CREATE UNIQUE INDEX IF NOT EXISTS move_provider_vehicles_pkey ON public.move_provider_vehicles USING btree (id);
+CREATE INDEX IF NOT EXISTS move_provider_vehicles_provider_id_idx ON public.move_provider_vehicles USING btree (provider_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_provider_verification_pkey ON public.move_provider_verification USING btree (provider_id);
+CREATE INDEX IF NOT EXISTS move_provider_verification_reviewed_by_idx ON public.move_provider_verification USING btree (reviewed_by);
+CREATE INDEX IF NOT EXISTS move_provider_verification_submitted_by_idx ON public.move_provider_verification USING btree (submitted_by);
+CREATE UNIQUE INDEX IF NOT EXISTS move_providers_owner_user_id_key ON public.move_providers USING btree (owner_user_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_providers_pkey ON public.move_providers USING btree (id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_quotes_pkey ON public.move_quotes USING btree (id);
+CREATE INDEX IF NOT EXISTS move_quotes_provider_id_idx ON public.move_quotes USING btree (provider_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_quotes_request_id_provider_id_key ON public.move_quotes USING btree (request_id, provider_id);
+CREATE INDEX IF NOT EXISTS move_request_private_locations_customer_id_idx ON public.move_request_private_locations USING btree (customer_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_request_private_locations_pkey ON public.move_request_private_locations USING btree (request_id);
+CREATE INDEX IF NOT EXISTS move_requests_customer_id_idx ON public.move_requests USING btree (customer_id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_requests_pkey ON public.move_requests USING btree (id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_review_reports_pkey ON public.move_review_reports USING btree (id);
+CREATE UNIQUE INDEX IF NOT EXISTS move_review_reports_review_id_reporter_id_key ON public.move_review_reports USING btree (review_id, reporter_id);
+CREATE INDEX IF NOT EXISTS move_review_reports_review_idx ON public.move_review_reports USING btree (review_id, status);
+CREATE UNIQUE INDEX IF NOT EXISTS move_reviews_booking_id_reviewer_id_reviewee_type_key ON public.move_reviews USING btree (booking_id, reviewer_id, reviewee_type);
+CREATE UNIQUE INDEX IF NOT EXISTS move_reviews_pkey ON public.move_reviews USING btree (id);
+CREATE INDEX IF NOT EXISTS move_reviews_provider_id_idx ON public.move_reviews USING btree (provider_id);
+CREATE INDEX IF NOT EXISTS move_reviews_reviewee_user_id_idx ON public.move_reviews USING btree (reviewee_user_id);
+CREATE INDEX IF NOT EXISTS move_reviews_reviewer_id_idx ON public.move_reviews USING btree (reviewer_id);
+CREATE INDEX IF NOT EXISTS move_tracking_events_booking_id_idx ON public.move_tracking_events USING btree (booking_id);
+CREATE INDEX IF NOT EXISTS move_tracking_events_created_by_idx ON public.move_tracking_events USING btree (created_by);
+CREATE UNIQUE INDEX IF NOT EXISTS move_tracking_events_pkey ON public.move_tracking_events USING btree (id);
 
 CREATE OR REPLACE FUNCTION public.guard_move_booking_update()
  RETURNS trigger
