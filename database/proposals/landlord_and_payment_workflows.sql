@@ -1,6 +1,6 @@
 -- PROPOSAL ONLY — DO NOT RUN AGAINST PRODUCTION WITHOUT REVIEW/APPROVAL.
 -- Intended for a separate Supabase development branch first.
--- Covers landlord applications plus tenant acceptance/payment-reference/contact release.
+-- Landlord onboarding plus tenant acceptance/payment/contact release.
 
 begin;
 
@@ -56,7 +56,6 @@ begin
   if v_admin is null or not public.is_admin() then
     raise exception 'Administrator access required.';
   end if;
-
   if p_status not in ('approved','rejected') then
     raise exception 'Invalid application status.';
   end if;
@@ -65,17 +64,13 @@ begin
   from public.landlord_applications a
   where a.id = p_application_id and a.status = 'pending'
   for update;
-
   if not found then
     raise exception 'Application not found or already reviewed.';
   end if;
 
   if p_status = 'approved' then
     select p.role into v_old_role
-    from public.profiles p
-    where p.id = v_user
-    for update;
-
+    from public.profiles p where p.id = v_user for update;
     if not found or v_old_role <> 'customer' then
       raise exception 'Only a customer account can be approved as a landlord.';
     end if;
@@ -83,7 +78,6 @@ begin
     -- Satisfy the existing prevent_profile_role_change trigger.
     perform pg_catalog.set_config('app.role_change_target', v_user::text, true);
     perform pg_catalog.set_config('app.role_change_actor', v_admin::text, true);
-
     update public.profiles set role = 'landlord' where id = v_user;
 
     insert into public.role_change_audit
@@ -104,10 +98,7 @@ begin
   where id = p_application_id and status = 'pending';
 
   get diagnostics v_rows = row_count;
-  if v_rows = 0 then
-    raise exception 'Application review did not update a row.';
-  end if;
-
+  if v_rows = 0 then raise exception 'Application review did not update a row.'; end if;
   return true;
 end;
 $function$;
@@ -115,14 +106,16 @@ $function$;
 revoke all on function public.admin_review_landlord_application(uuid,text,text) from public, anon;
 grant execute on function public.admin_review_landlord_application(uuid,text,text) to authenticated;
 
--- 2) Tenant introduction acceptance and safe details.
+-- 2) Tenant accepts only after the contributor's lead is verified.
 alter table public.tenant_service_payments
   add column accepted_at timestamptz;
 
-create or replace function public.customer_get_ready_introductions()
+-- Return property details without landlord name/phone. A payment row may not
+-- exist until the customer explicitly accepts the verified introduction.
+create or replace function public.customer_get_verified_introductions()
 returns table (
-  payment_id uuid,
   lead_id uuid,
+  payment_id uuid,
   property_title text,
   county text,
   town text,
@@ -140,51 +133,62 @@ stable
 security definer
 set search_path = ''
 as $function$
-  select p.id, l.id, l.property_title, l.county, l.town,
+  select l.id, p.id, l.property_title, l.county, l.town,
          l.neighbourhood, l.property_type, l.monthly_rent,
-         p.fee_amount, p.currency, p.payment_status,
+         coalesce(p.fee_amount, 2000.00),
+         coalesce(p.currency, 'KES'),
+         coalesce(p.payment_status, 'not_accepted'),
          p.accepted_at, p.verified_at
-  from public.tenant_service_payments p
-  join public.house_leads l on l.id = p.house_lead_id
+  from public.house_leads l
   join public.contributor_request_claims c on c.id = l.claim_id
   join public.house_requests r on r.id = c.house_request_id
+  left join public.tenant_service_payments p on p.house_lead_id = l.id
   where r.customer_id = (select auth.uid())
-    and l.status = 'completed';
+    and l.status in ('verified','completed')
+  order by l.reviewed_at desc nulls last;
 $function$;
 
-create or replace function public.customer_accept_service_introduction(p_payment_id uuid)
-returns boolean
+create or replace function public.customer_accept_service_introduction(p_lead_id uuid)
+returns uuid
 language plpgsql
 security definer
 set search_path = ''
 as $function$
 declare
   v_user uuid := auth.uid();
-  v_rows integer;
+  v_payment_id uuid;
 begin
-  if v_user is null then
-    raise exception 'Please log in first.';
-  end if;
+  if v_user is null then raise exception 'Please log in first.'; end if;
 
-  update public.tenant_service_payments p
-  set accepted_at = pg_catalog.now(),
-      updated_at = pg_catalog.now()
+  perform 1
   from public.house_leads l
   join public.contributor_request_claims c on c.id = l.claim_id
   join public.house_requests r on r.id = c.house_request_id
-  where p.id = p_payment_id
-    and p.house_lead_id = l.id
+  where l.id = p_lead_id
     and r.customer_id = v_user
-    and l.status = 'completed'
-    and p.payment_status = 'pending'
-    and p.accepted_at is null;
+    and l.status = 'verified'
+  for update of l;
 
-  get diagnostics v_rows = row_count;
-  if v_rows = 0 then
-    raise exception 'Introduction not found, not ready, or already accepted.';
+  if not found then
+    raise exception 'Verified introduction not found or does not belong to you.';
   end if;
 
-  return true;
+  select p.id into v_payment_id
+  from public.tenant_service_payments p
+  where p.house_lead_id = p_lead_id
+  for update;
+
+  if v_payment_id is not null then
+    return v_payment_id;
+  end if;
+
+  insert into public.tenant_service_payments
+    (house_lead_id, fee_amount, currency, payment_status, accepted_at)
+  values
+    (p_lead_id, 2000.00, 'KES', 'pending', pg_catalog.now())
+  returning id into v_payment_id;
+
+  return v_payment_id;
 end;
 $function$;
 
@@ -202,10 +206,7 @@ declare
   v_user uuid := auth.uid();
   v_rows integer;
 begin
-  if v_user is null then
-    raise exception 'Please log in first.';
-  end if;
-
+  if v_user is null then raise exception 'Please log in first.'; end if;
   if char_length(pg_catalog.btrim(coalesce(p_provider,''))) not between 2 and 40
      or char_length(pg_catalog.btrim(coalesce(p_reference,''))) not between 5 and 100 then
     raise exception 'Enter a valid payment provider and transaction reference.';
@@ -222,7 +223,7 @@ begin
   where p.id = p_payment_id
     and p.house_lead_id = l.id
     and r.customer_id = v_user
-    and l.status = 'completed'
+    and l.status = 'verified'
     and p.accepted_at is not null
     and p.payment_status = 'pending'
     and p.verified_at is null;
@@ -231,7 +232,6 @@ begin
   if v_rows = 0 then
     raise exception 'Payment is not awaiting a reference or does not belong to you.';
   end if;
-
   return true;
 end;
 $function$;
@@ -256,7 +256,9 @@ as $function$
     and p.verified_at is not null;
 $function$;
 
--- Admin verification must match the reference submitted by the tenant.
+-- 3) Only the admin can verify the exact reference submitted by the tenant.
+-- This also completes the lead/request after payment, which triggers the
+-- existing commission function (30% = KSh 600 on the KSh 2,000 fee).
 create or replace function public.admin_verify_tenant_service_payment(
   p_payment_id uuid,
   p_provider text,
@@ -269,10 +271,31 @@ set search_path = ''
 as $function$
 declare
   v_admin uuid := auth.uid();
+  v_lead_id uuid;
+  v_claim_id uuid;
+  v_request_id uuid;
   v_rows integer;
 begin
   if v_admin is null or not public.is_admin() then
     raise exception 'Administrator access required.';
+  end if;
+
+  select p.house_lead_id, l.claim_id, c.house_request_id
+  into v_lead_id, v_claim_id, v_request_id
+  from public.tenant_service_payments p
+  join public.house_leads l on l.id = p.house_lead_id
+  join public.contributor_request_claims c on c.id = l.claim_id
+  where p.id = p_payment_id
+    and p.accepted_at is not null
+    and p.payment_status = 'processing'
+    and p.verified_at is null
+    and p.payment_provider = pg_catalog.btrim(coalesce(p_provider,''))
+    and p.provider_reference = pg_catalog.btrim(coalesce(p_reference,''))
+    and l.status = 'verified'
+  for update of p, l, c;
+
+  if not found then
+    raise exception 'Accepted payment reference not found, lead not verified, or already processed.';
   end if;
 
   update public.tenant_service_payments
@@ -281,36 +304,24 @@ begin
       verified_at = pg_catalog.now(),
       verified_by = v_admin,
       updated_at = pg_catalog.now()
-  where id = p_payment_id
-    and accepted_at is not null
-    and payment_status = 'processing'
-    and verified_at is null
-    and payment_provider = pg_catalog.btrim(coalesce(p_provider,''))
-    and provider_reference = pg_catalog.btrim(coalesce(p_reference,''));
+  where id = p_payment_id and payment_status = 'processing' and verified_at is null;
 
   get diagnostics v_rows = row_count;
-  if v_rows = 0 then
-    raise exception 'Accepted payment reference not found or already processed.';
-  end if;
+  if v_rows = 0 then raise exception 'Payment could not be verified.'; end if;
+
+  update public.house_leads set status = 'completed'
+  where id = v_lead_id and status = 'verified';
+  update public.contributor_request_claims set status = 'completed', updated_at = pg_catalog.now()
+  where id = v_claim_id and status in ('claimed','submitted');
+  update public.house_requests set status = 'matched'
+  where id = v_request_id and status = 'open';
 
   return true;
 end;
 $function$;
 
-revoke all on function public.customer_get_ready_introductions() from public, anon;
-revoke all on function public.customer_accept_service_introduction(uuid) from public, anon;
-revoke all on function public.customer_submit_service_payment_reference(uuid,text,text) from public, anon;
-revoke all on function public.customer_get_paid_introduction_contact(uuid) from public, anon;
-revoke all on function public.admin_verify_tenant_service_payment(uuid,text,text) from public, anon;
-
-grant execute on function public.customer_get_ready_introductions() to authenticated;
-grant execute on function public.customer_accept_service_introduction(uuid) to authenticated;
-grant execute on function public.customer_submit_service_payment_reference(uuid,text,text) to authenticated;
-grant execute on function public.customer_get_paid_introduction_contact(uuid) to authenticated;
-grant execute on function public.admin_verify_tenant_service_payment(uuid,text,text) to authenticated;
-
-
--- 3) Do not create a payable introduction until the lead was explicitly verified.
+-- 4) Leads can only be verified/rejected by admin. Completion happens after
+-- the accepted payment is verified, not before the tenant chooses to proceed.
 create or replace function public.admin_review_house_lead(
   p_lead_id uuid,
   p_status text,
@@ -324,32 +335,22 @@ as $function$
 declare
   v_admin uuid := auth.uid();
   v_claim_id uuid;
-  v_request_id uuid;
   v_lead_status text;
   v_rows integer;
 begin
   if v_admin is null or not public.is_admin() then
     raise exception 'Admin access required.';
   end if;
-
-  if p_status is null or p_status not in ('verified','rejected','completed') then
+  if p_status is null or p_status not in ('verified','rejected') then
     raise exception 'Invalid lead status.';
   end if;
 
-  select l.claim_id, c.house_request_id, l.status
-  into v_claim_id, v_request_id, v_lead_status
+  select l.claim_id, l.status into v_claim_id, v_lead_status
   from public.house_leads l
-  join public.contributor_request_claims c on c.id = l.claim_id
   where l.id = p_lead_id
-  for update of l, c;
+  for update;
 
-  if not found then
-    raise exception 'House lead not found.';
-  end if;
-
-  if p_status = 'completed' and v_lead_status <> 'verified' then
-    raise exception 'A lead must be verified before it can become a payable introduction.';
-  end if;
+  if not found then raise exception 'House lead not found.'; end if;
 
   update public.house_leads
   set status = p_status,
@@ -360,35 +361,37 @@ begin
     and status in ('submitted','under_review','verified');
 
   get diagnostics v_rows = row_count;
-  if v_rows = 0 then
-    raise exception 'Lead has already been rejected or completed.';
-  end if;
+  if v_rows = 0 then raise exception 'Lead has already been rejected or completed.'; end if;
 
   if p_status = 'rejected' then
     update public.contributor_request_claims
     set status = 'released', updated_at = pg_catalog.now()
-    where id = v_claim_id;
-  elsif p_status = 'completed' then
-    update public.contributor_request_claims
-    set status = 'completed', updated_at = pg_catalog.now()
-    where id = v_claim_id;
-
-    update public.house_requests
-    set status = 'matched'
-    where id = v_request_id and status = 'open';
+    where id = v_claim_id and status in ('claimed','submitted');
   end if;
 
   return true;
 end;
 $function$;
 
+-- All customer RPCs require authenticated sessions; no anonymous access.
+revoke all on function public.admin_review_landlord_application(uuid,text,text) from public, anon;
+revoke all on function public.customer_get_verified_introductions() from public, anon;
+revoke all on function public.customer_accept_service_introduction(uuid) from public, anon;
+revoke all on function public.customer_submit_service_payment_reference(uuid,text,text) from public, anon;
+revoke all on function public.customer_get_paid_introduction_contact(uuid) from public, anon;
+revoke all on function public.admin_verify_tenant_service_payment(uuid,text,text) from public, anon;
 revoke all on function public.admin_review_house_lead(uuid,text,text) from public, anon;
+
+grant execute on function public.admin_review_landlord_application(uuid,text,text) to authenticated;
+grant execute on function public.customer_get_verified_introductions() to authenticated;
+grant execute on function public.customer_accept_service_introduction(uuid) to authenticated;
+grant execute on function public.customer_submit_service_payment_reference(uuid,text,text) to authenticated;
+grant execute on function public.customer_get_paid_introduction_contact(uuid) to authenticated;
+grant execute on function public.admin_verify_tenant_service_payment(uuid,text,text) to authenticated;
 grant execute on function public.admin_review_house_lead(uuid,text,text) to authenticated;
 
 commit;
 
--- Important review note:
--- The existing create_payment_after_lead_completion trigger creates a pending
--- KSh 2,000 payment row after a lead is marked completed. Ensure the admin lead
--- review flow only permits "completed" after a prior "verified" status.
--- Test all functions on a Supabase development branch before production.
+-- Review and test on a Supabase development branch before production.
+-- Configure the official KAA NAMI Paybill/Till or Daraja STK Push before
+-- enabling the frontend PAYMENT_CHANNEL_CONFIGURED flag.
