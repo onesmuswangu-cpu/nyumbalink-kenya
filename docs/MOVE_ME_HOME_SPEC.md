@@ -84,3 +84,14 @@ A nationwide Kenyan moving-services marketplace. It is open to anyone moving hou
 - Data protection registration, ID-document minimisation/retention, privacy notices and cross-border hosting safeguards must be reviewed before collecting real identity documents or customer addresses.
 - The Consumer Protection Act online/remote agreement disclosure, cancellation and copy-of-agreement requirements must be built into the final booking flow.
 - No production payments, public launch or real ID uploads until written legal and operational sign-off.
+
+
+## Cancellation, refund and travel-cost compensation
+- Customer and assigned provider can request cancellation while a booking is awaiting payment, confirmed, provider-en-route or in progress, subject to payment-verification state.
+- KAA NAMI admin reviews every cancellation request; the platform does not auto-cancel or auto-refund.
+- Provider cancellation and customer cancellation before provider departure result in a full refund record when payment was collected.
+- If a customer cancels after the provider has departed, an admin may deduct only an agreed, evidenced travel cost. A provider travel-cost receipt is mandatory before a deduction greater than zero is accepted.
+- The deducted amount is recorded as separate provider travel-cost compensation; the normal 20% completed-job commission does not apply to a cancelled job.
+- Refunds and travel-cost compensation are recorded with status and external transaction reference. The preview does not send money; an authorised payment provider and manual/sandbox reconciliation are still required.
+- A cancellation request is not complete until the admin decision and any refund/compensation records are reconciled.
+- A booking that is disputed or cancelled remains payout-held; silence or a pending cancellation does not release provider earnings.
