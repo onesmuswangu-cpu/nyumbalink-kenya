@@ -765,13 +765,15 @@ const ADMIN_NOTICE_TABS={
  payments:{id:'adminPaymentsTab',label:'Service payments',table:'tenant_service_payments',filters:[['payment_status','processing']]}
 };
 function paintAdminNotice(tab,count,failed=false){
- const cfg=ADMIN_NOTICE_TABS[tab],button=$(cfg.id);if(!button)return;
- button.dataset.baseLabel=cfg.label;
- let badge=button.querySelector('.notification-badge');
- if(!badge){badge=document.createElement('span');badge.className='notification-badge';badge.setAttribute('aria-label','Items needing attention');button.appendChild(badge);}
- if(failed){badge.textContent='!';badge.title='Could not refresh this count';badge.hidden=false;}
- else if(count>0){badge.textContent=count>99?'99+':String(count);badge.title=count+' item(s) need attention';badge.hidden=false;}
- else{badge.textContent='';badge.hidden=true;badge.title='';}
+ const cfg=ADMIN_NOTICE_TABS[tab];
+ const targets=[$(cfg.id),...document.querySelectorAll('[data-admin-jump="'+cfg.id+'"]')].filter(Boolean);
+ targets.forEach(target=>{
+  let badge=target.querySelector('.notification-badge');
+  if(!badge){badge=document.createElement('span');badge.className='notification-badge';badge.setAttribute('aria-label','Items needing attention');target.appendChild(badge);}
+  if(failed){badge.textContent='!';badge.title='Could not refresh this count';badge.hidden=false;}
+  else if(count>0){badge.textContent=count>99?'99+':String(count);badge.title=count+' item(s) need attention';badge.hidden=false;}
+  else{badge.textContent='';badge.hidden=true;badge.title='';}
+ });
 }
 async function refreshAdminNotificationBadges(){
  if(!adminEnabled||!currentUser)return;
