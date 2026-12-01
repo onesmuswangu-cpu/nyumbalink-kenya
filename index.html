@@ -564,7 +564,8 @@ async function loadAccountDashboard(){
  const role=pr.data?.role||'customer', app=ar.data, intended=currentUser.user_metadata?.intended_profile||'renter';
  if(role==='admin'){showAdminDashboard();return;}
  if(role==='landlord'){await loadLandlordDashboard();return;}
- if(app?.status==='approved'){await loadContributorDashboard();return;}
+ if(role==='contributor'&&app?.status==='approved'){await loadContributorDashboard();return;}
+ if(app?.status==='approved'&&role!=='contributor'){showDashboard('Contributor access check','Your application record is approved, but your account role does not match.','<div class="dashboard-alert dashboard-warning">Contributor tools remain locked until KAA NAMI verifies your account role. Please contact support; do not create another account.</div>');return;}
  if(app?.status==='pending'){showDashboard('Contributor application','Your application is awaiting review.','<div class="dashboard-alert">Your application is pending. You cannot claim customer requests until approved.</div>');return;}
  if(app?.status==='rejected'){showDashboard('Contributor application not approved','Your application has been reviewed.','<div class="dashboard-alert dashboard-warning">Your contributor application was not approved. Please contact the KAA NAMI team for clarification; do not submit a duplicate application.</div>');return;}
  if(lr.data?.status==='pending'){showDashboard('Landlord application','Your property-owner verification is awaiting review.','<div class="dashboard-alert">Your landlord application is pending. Property submission access will be enabled only after administrator approval.</div>');return;}
