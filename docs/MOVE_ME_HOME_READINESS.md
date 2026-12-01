@@ -18,7 +18,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - No price estimator: customers receive provider quotations.
 
 ## Development database
-- 20 Move Me Home tables currently have RLS enabled.
+- 23 Move Me Home tables currently have RLS enabled.
 - No anonymous SELECT privilege on those tables; the latest check found no unindexed foreign keys or duplicate permissive policies on the Move Me Home tables. Unused-index notices are expected before real traffic.
 - Three private storage buckets: move-provider-private, move-request-photos, move-job-evidence.
 - Realtime publication includes move_messages, move_tracking_events, move_bookings, move_quotes.
