@@ -139,7 +139,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - Verify storage object ownership; fake paths, another user's object paths or missing uploads are rejected.
 - Owner/authorised representative name, phone and permission method are stored only in property_private_contacts. Anonymous users must never read this table.
 - Owner/landlord listing form requires explicit owner/authorised representative permission confirmation.
-- Public anonymous role cannot SELECT public.properties or retrieve submitted_by/permission_confirmed/private contact details; it can SELECT only public.available_properties.
+- Public anonymous role cannot SELECT the public.properties base table or retrieve submitted_by/permission_confirmed/private contact details; column-level grants expose only safe fields, and the security-invoker public.available_properties view returns approved/unexpired listings only.
 - Pending property photos/videos are not accessible to anonymous users. Approved, unexpired listing media can be obtained only through signed URLs. Expired listing media cannot be signed for public use.
 - Admin approval of a community listing must fail if permission confirmation, private contact, availability date or 5–10 photos are missing.
 - On approval, expiry is set to 7 days; public search hides expired records; reconfirmation requires active contributor approval and renewed availability/permission confirmation.
