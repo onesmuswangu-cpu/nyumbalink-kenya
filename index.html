@@ -367,6 +367,27 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
 .gateway-profile-title{font:800 clamp(25px,3.2vw,34px)/1.15 Manrope,sans-serif;color:#fff;margin:4px 0 7px;letter-spacing:-.8px}
 .gateway-instruction{font-size:13px!important;color:#aebdce!important;margin:0 auto!important}
 @media(max-width:680px){.gateway-head{margin-bottom:20px}.gateway-swahili{font-size:19px!important}.gateway-english{font-size:12px!important}.gateway-slogan{margin-bottom:19px}.gateway-profile-title{font-size:25px}}
+
+/* Distinct, role-led account workspaces. Colour is visual identity only; permissions remain database-controlled. */
+.account-dashboard{--role:#0f766e;--role-dark:#134e4a;--role-soft:#ecfdf5;--role-line:#a7f3d0}
+.account-dashboard[data-dashboard-theme="renter"]{--role:#0369a1;--role-dark:#0c4a6e;--role-soft:#eff6ff;--role-line:#bfdbfe}
+.account-dashboard[data-dashboard-theme="contributor"]{--role:#15803d;--role-dark:#14532d;--role-soft:#f0fdf4;--role-line:#bbf7d0}
+.account-dashboard[data-dashboard-theme="landlord"]{--role:#b45309;--role-dark:#78350f;--role-soft:#fffbeb;--role-line:#fde68a}
+.account-dashboard[data-dashboard-theme="agent"]{--role:#7e22ce;--role-dark:#581c87;--role-soft:#faf5ff;--role-line:#e9d5ff}
+.account-dashboard[data-dashboard-theme="investor"]{--role:#4338ca;--role-dark:#312e81;--role-soft:#eef2ff;--role-line:#c7d2fe}
+.account-dashboard .section-head{border-bottom:3px solid var(--role-line);padding-bottom:16px}
+.account-dashboard #dashboardTitle{color:var(--role-dark)}
+.account-dashboard #dashboardContent .dashboard-panel{border-top:3px solid var(--role-line)}
+.account-dashboard #dashboardContent .dashboard-card{border-color:var(--role-line)}
+.account-dashboard #dashboardContent .dashboard-card h3{color:var(--role-dark)}
+.account-dashboard #dashboardContent .btn.primary{background:var(--role);border-color:var(--role)}
+.account-dashboard #dashboardContent .dashboard-status{background:var(--role-soft);color:var(--role-dark);border:1px solid var(--role-line)}
+.role-hero{display:flex;gap:18px;align-items:center;padding:22px;margin:0 0 18px;border-radius:18px;background:linear-gradient(120deg,var(--role-dark),var(--role));color:#fff;box-shadow:0 14px 30px rgba(15,23,42,.12)}
+.role-hero-icon{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.14);font-size:38px}
+.role-kicker{font-size:10px;font-weight:900;letter-spacing:1.5px;color:rgba(255,255,255,.78)}
+.role-hero h3{margin:5px 0 6px;color:#fff;font:800 clamp(20px,3vw,27px)/1.2 Manrope,sans-serif}
+.role-hero p{margin:0;color:rgba(255,255,255,.86);font-size:13px;line-height:1.6;max-width:700px}
+@media(max-width:560px){.role-hero{align-items:flex-start;padding:16px;gap:12px}.role-hero-icon{width:54px;height:54px;flex-basis:54px;font-size:28px;border-radius:14px}.role-hero p{font-size:12px}}
 </style>
 
 <!-- KAA NAMI development preview. This branch is isolated from production. -->
@@ -515,7 +536,19 @@ if(result.data.session){currentUser=result.data.user;setTimeout(closeModals,1600
 const PAYMENT_CHANNEL_CONFIGURED=false; // Enable only after official KAA NAMI payment destination is configured and tested.
 function dashEscape(v=''){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function dashMoney(v){return Number(v||0).toLocaleString('en-KE');}
-function showDashboard(title,intro,html){$('profiles').style.display='none';$('accountDashboard').style.display='block';$('dashboardTitle').textContent=title;$('dashboardIntro').textContent=intro;$('dashboardContent').innerHTML=html;}
+function dashboardThemeFor(title){
+ const t=String(title||'').toLowerCase();
+ if(t.includes('contributor')||t.includes('house scout'))return 'contributor';
+ if(t.includes('landlord')||t.includes('property owner'))return 'landlord';
+ if(t.includes('estate agent'))return 'agent';
+ if(t.includes('investor'))return 'investor';
+ return 'renter';
+}
+function showDashboard(title,intro,html){
+ $('profiles').style.display='none';$('accountDashboard').style.display='block';
+ $('accountDashboard').setAttribute('data-dashboard-theme',dashboardThemeFor(title));
+ $('dashboardTitle').textContent=title;$('dashboardIntro').textContent=intro;$('dashboardContent').innerHTML=html;
+}
 async function loadAccountDashboard(){
  if(!currentUser)return;
  $('dashboardContent').innerHTML='<div class="dashboard-panel">Checking your account permissions…</div>';
@@ -530,10 +563,32 @@ async function loadAccountDashboard(){
  if(lr.data?.status==='rejected'){showDashboard('Landlord application not approved','Your property-owner application has been reviewed.','<div class="dashboard-alert dashboard-warning">Your landlord application was not approved. Please contact the KAA NAMI team for clarification.</div>');return;}
  if(intended==='contributor'){showContributorApplication();return;}
  if(intended==='landlord'){showLandlordApplication();return;}
- if(intended==='estate_agent'||intended==='investor'){const t=intended==='estate_agent'?'Estate agent':'Investor';showDashboard(t+' — coming soon','This programme is not enabled for live access.','<div class="dashboard-alert dashboard-warning">'+t+' selection records interest only. It does not grant special access or represent an investment offer.</div>');return;}
+ if(intended==='estate_agent'){showEstateAgentDashboard();return;}if(intended==='investor'){showInvestorDashboard();return;}
  await loadRenterDashboard();
 }
 
+function showEstateAgentDashboard(){
+ showDashboard('Estate agent workspace','A professional space for property agents interested in working with KAA NAMI.',`
+ <div class="role-hero"><div class="role-hero-icon">🏢</div><div><span class="role-kicker">PROPERTY PROFESSIONAL</span><h3>Grow your property connections.</h3><p>Explore how verified estate professionals may collaborate with KAA NAMI. This programme is not yet open for live agent access.</p></div></div>
+ <div class="dashboard-grid">
+  <div class="dashboard-card"><h3>Professional verification</h3><p class="dashboard-muted">Future onboarding will confirm your identity, agency details and applicable EARB registration before any agent tools are enabled.</p><span class="dashboard-status">Not yet enabled</span></div>
+  <div class="dashboard-card"><h3>Property portfolio</h3><p class="dashboard-muted">A future workspace for properties you are authorised to market, with review and availability checks.</p><span class="dashboard-status">Not yet enabled</span></div>
+  <div class="dashboard-card"><h3>Referral activity</h3><p class="dashboard-muted">Eligible referrals and their progress may appear here after the collaboration programme is approved and configured.</p><span class="dashboard-status">Not yet enabled</span></div>
+ </div>
+ <div class="dashboard-alert dashboard-warning">Your profile selection does not verify you as an estate agent or grant access to landlord contacts, customer requests or restricted property data.</div>
+ <div class="dashboard-panel"><h3>Interested in collaborating?</h3><p class="dashboard-muted">Contact the KAA NAMI team to register your interest. Do not send identity documents or sensitive information by ordinary email.</p><a class="btn primary small" href="mailto:hello@nyumbalink.co.ke?subject=KAA%20NAMI%20estate%20agent%20collaboration">Contact KAA NAMI</a></div>`);
+}
+function showInvestorDashboard(){
+ showDashboard('Investor information','A clear overview of KAA NAMI and the current stage of the project.',`
+ <div class="role-hero"><div class="role-hero-icon">📊</div><div><span class="role-kicker">BUSINESS OVERVIEW</span><h3>Building a simpler way to find home.</h3><p>KAA NAMI is developing a nationwide rental house-finding network, connecting renters with verified property information and local contributors.</p></div></div>
+ <div class="dashboard-grid">
+  <div class="dashboard-card"><h3>Business focus</h3><p class="dashboard-muted">Rental discovery, private house requests, property verification and community-powered house finding across Kenya.</p></div>
+  <div class="dashboard-card"><h3>Development stage</h3><p class="dashboard-muted">The platform is in development and pre-launch review. Public operations and payment services are not yet live.</p><span class="dashboard-status">Pre-launch</span></div>
+  <div class="dashboard-card"><h3>Investment opportunities</h3><p class="dashboard-muted">No public investment offer, fundraising round, valuation or promised return is currently available through this dashboard.</p><span class="dashboard-status">Not open</span></div>
+ </div>
+ <div class="dashboard-alert dashboard-warning">This page is informational only. It is not an investment solicitation, offer of securities or promise of financial returns.</div>
+ <div class="dashboard-panel"><h3>Express general interest</h3><p class="dashboard-muted">For a future business discussion, contact the team. Please do not email bank details, identity numbers or other sensitive financial information.</p><a class="btn primary small" href="mailto:hello@nyumbalink.co.ke?subject=KAA%20NAMI%20business%20interest">Contact KAA NAMI</a></div>`);
+}
 function showLandlordApplication(){
  showDashboard('Landlord verification','Apply to list rental property as an owner or authorised representative.',`
  <div class="dashboard-alert">Selecting Landlord does not grant property access. The team must review your details and approve the application before the landlord dashboard is enabled.</div>
