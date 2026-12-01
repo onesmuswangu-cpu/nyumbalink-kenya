@@ -19,13 +19,14 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 
 ## Development database
 - 20 Move Me Home tables currently have RLS enabled.
-- No anonymous SELECT privilege on those tables.
+- No anonymous SELECT privilege on those tables; the latest check found no unindexed foreign keys or duplicate permissive policies on the Move Me Home tables. Unused-index notices are expected before real traffic.
 - Three private storage buckets: move-provider-private, move-request-photos, move-job-evidence.
 - Realtime publication includes move_messages, move_tracking_events, move_bookings, move_quotes.
 - A schema snapshot containing the current development tables, constraints, indexes, functions, triggers, policies, grants, private buckets and Realtime publication is committed at database/reference/MOVE_ME_HOME_DEV_SCHEMA_SNAPSHOT.sql. It still needs to be replayed and checked on a clean disposable development environment before any production migration.
 - Quote-acceptance simulation using two customer accounts and an admin passed in a rolled-back transaction. The test confirmed provider eligibility, booking creation, request assignment and the 20%/80% arithmetic.
 - The full payment-to-completion-to-payout workflow has not yet passed an end-to-end test. A broader simulated payment test was blocked by the tool safety gate and was not retried.
 - No real provider documents, real customer moving requests, payments or payouts have been created.
+- The Supabase Security Advisor still reports existing SECURITY DEFINER rental-workflow RPCs and disabled leaked-password protection. These are not new Move Me Home RPC findings, but they remain pre-launch security work.
 
 ## Known launch blockers
 1. **Payments:** Official KAA NAMI collection channel and a payment provider are not connected. The preview must not accept real payments. Webhook/signature verification, reconciliation, refunds and idempotency are still required.
