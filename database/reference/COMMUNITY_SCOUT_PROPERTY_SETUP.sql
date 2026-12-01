@@ -86,14 +86,13 @@ begin
    where p.submitted_by=(select auth.uid()) and p.source_type='community_scout'
      and (p.created_at at time zone 'Africa/Nairobi')::date=(now() at time zone 'Africa/Nairobi')::date;
   if v_count>=5 then raise exception 'Daily limit reached: no more than 5 community house submissions per day'; end if;
-  if exists(select 1 from unnest(new.photo_urls) as u(path) where split_part(u.path,'/',1)<>(select auth.uid())::text) then
+  if exists(select 1 from unnest(new.photo_urls) as u(path) where not exists(select 1 from storage.objects o where o.bucket_id='property-media' and o.name=u.path and o.owner_id=(select auth.uid())::text)) then
    raise exception 'All house photos must be uploaded to your own private folder';
   end if;
-  select count(*) into v_photo_count from storage.objects o where o.bucket_id='property-media' and o.name=any(new.photo_urls);
+  select count(*) into v_photo_count from storage.objects o where o.bucket_id='property-media' and o.name=any(new.photo_urls) and o.owner_id=(select auth.uid())::text;
   if v_photo_count<>cardinality(new.photo_urls) then raise exception 'One or more house photos are missing from private storage'; end if;
   if new.video_path is not null then
-   if split_part(new.video_path,'/',1)<>(select auth.uid())::text then raise exception 'The walkthrough video must be uploaded to your own private folder'; end if;
-   if not exists(select 1 from storage.objects o where o.bucket_id='property-video' and o.name=new.video_path) then raise exception 'The walkthrough video is missing from private storage'; end if;
+   if not exists(select 1 from storage.objects o where o.bucket_id='property-video' and o.name=new.video_path and o.owner_id=(select auth.uid())::text) then raise exception 'The walkthrough video must exist in your own private storage'; end if;
   end if;
  end if;
  return new;
@@ -148,12 +147,10 @@ begin
  end if;
  if p_permission_method not in ('in_person','phone','whatsapp','other') then raise exception 'Select how permission was confirmed'; end if;
  if coalesce(cardinality(p_photo_paths),0)<5 or cardinality(p_photo_paths)>10 then raise exception 'Upload 5 to 10 genuine photos of this house'; end if;
- if exists(select 1 from unnest(p_photo_paths) as u(path) where split_part(u.path,'/',1)<>(select auth.uid())::text) then raise exception 'Photo paths must belong to your account'; end if;
- select count(*) into v_photo_count from storage.objects o where o.bucket_id='property-media' and o.name=any(p_photo_paths);
+ select count(*) into v_photo_count from storage.objects o where o.bucket_id='property-media' and o.name=any(p_photo_paths) and o.owner_id=(select auth.uid())::text;
  if v_photo_count<>cardinality(p_photo_paths) then raise exception 'One or more house photos are missing from private storage'; end if;
  if p_video_path is not null then
-  if split_part(p_video_path,'/',1)<>(select auth.uid())::text then raise exception 'Video path must belong to your account'; end if;
-  if not exists(select 1 from storage.objects o where o.bucket_id='property-video' and o.name=p_video_path) then raise exception 'Walkthrough video is missing from private storage'; end if;
+  if not exists(select 1 from storage.objects o where o.bucket_id='property-video' and o.name=p_video_path and o.owner_id=(select auth.uid())::text) then raise exception 'Walkthrough video is missing or does not belong to your account'; end if;
  end if;
  insert into public.properties(submitted_by,title,description,property_type,county,town,neighbourhood,monthly_rent,bedrooms,bathrooms,status,photo_urls,source_type,permission_confirmed,available_from,amenities,video_path)
  values((select auth.uid()),btrim(p_title),p_description,p_property_type,btrim(p_county),btrim(p_town),nullif(btrim(p_neighbourhood),''),p_monthly_rent,greatest(coalesce(p_bedrooms,0),0),greatest(coalesce(p_bathrooms,0),0),'pending',p_photo_paths,'community_scout',true,p_available_from,coalesce(p_amenities,'{}'),p_video_path)
@@ -227,7 +224,7 @@ for select to anon using (
 create policy property_video_select_authenticated on storage.objects
 for select to authenticated using (
  bucket_id='property-video' and (
-  (storage.foldername(name))[1]=(select auth.uid())::text
+  owner_id=(select auth.uid())::text
   or (select public.is_admin())
   or exists(select 1 from public.properties p where p.status='approved' and (p.expires_at is null or p.expires_at>now()) and p.video_path=storage.objects.name)
  )
