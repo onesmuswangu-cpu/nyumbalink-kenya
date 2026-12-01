@@ -376,6 +376,14 @@ begin
     update public.contributor_request_claims
     set status = 'released', updated_at = pg_catalog.now()
     where id = v_claim_id and status in ('claimed','submitted');
+
+    -- If a tenant accepted/submitted a reference but the landlord can no
+    -- longer confirm, stop verification and leave no payable introduction.
+    update public.tenant_service_payments
+    set payment_status = 'cancelled', updated_at = pg_catalog.now()
+    where house_lead_id = p_lead_id
+      and payment_status in ('pending','processing')
+      and verified_at is null;
   end if;
 
   return true;
