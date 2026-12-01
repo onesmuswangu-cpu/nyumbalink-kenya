@@ -286,6 +286,76 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
 
 /* KAA NAMI House Hunter Challenge tutorial */
 .hunter-hero{background:linear-gradient(120deg,#102a43,#087e8b);color:#fff;border-radius:18px;padding:20px;margin:14px 0;position:relative;overflow:hidden}.hunter-hero:after{content:'⌂';position:absolute;right:16px;bottom:-32px;font-size:120px;opacity:.12}.hunter-kicker{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#b9e7e2}.hunter-hero h3{font:800 24px Manrope;margin:8px 0}.hunter-hero p{max-width:650px;color:#e1f1f1;line-height:1.55;font-size:13px}.hunter-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}.hunter-step{background:#fff;color:var(--ink);border:1px solid #dce8e9;border-radius:13px;padding:13px}.hunter-step summary{font-weight:800;cursor:pointer;list-style:none}.hunter-step summary::-webkit-details-marker{display:none}.hunter-step summary:before{content:'＋';color:var(--teal);font-weight:900;margin-right:8px}.hunter-step[open] summary:before{content:'−'}.hunter-step p{font-size:12px;color:var(--muted);line-height:1.6;margin:10px 0 0}.hunter-tag{display:inline-block;background:#e7f5f2;color:#087e8b;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:900;margin-bottom:8px}.hunter-mission{margin-top:13px;padding:14px;border:1px dashed rgba(255,255,255,.55);border-radius:13px;background:rgba(255,255,255,.08)}.hunter-mission strong{display:block;margin-bottom:5px}.hunter-mission p{margin:0;font-size:12px}.hunter-rule{font-size:11px;color:#e1f1f1;margin-top:12px}@media(max-width:560px){.hunter-hero{padding:16px}.hunter-hero h3{font-size:21px}}
+
+/* KAA NAMI dark, cinematic five-profile chooser */
+.profile-gateway{
+  min-height:calc(100svh - 116px);
+  display:flex;
+  align-items:center;
+  padding:clamp(38px,6vh,76px) 0;
+  color:#f8fafc;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(25,91,115,.28),transparent 34%),
+    radial-gradient(ellipse at 88% 88%,rgba(112,45,83,.2),transparent 32%),
+    linear-gradient(145deg,#070b13 0%,#101827 52%,#090e18 100%);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.profile-gateway .wrap{width:min(1320px,100% - 48px)}
+.gateway-head{max-width:900px;margin:0 auto 38px;text-align:center}
+.gateway-head .eyebrow{color:#91ddd3!important;letter-spacing:2.2px;font-size:11px}
+.gateway-head .dot{background:#f3b544;box-shadow:0 0 14px rgba(243,181,68,.7)}
+.gateway-head h1{font:800 clamp(34px,5vw,58px)/1.04 Manrope,sans-serif;letter-spacing:-2.2px;color:#fff;margin:16px 0}
+.gateway-head p{max-width:690px;color:#aebdce;font-size:15px;line-height:1.7}
+.profile-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:stretch}
+.profile-card,.profile-card:nth-child(4),.profile-card:nth-child(5){
+  grid-column:auto;min-width:0;min-height:300px;padding:14px;
+  border:1px solid rgba(255,255,255,.12);border-radius:20px;
+  background:linear-gradient(160deg,rgba(35,48,68,.96),rgba(17,26,41,.98));
+  color:#f8fafc;text-align:left;display:flex;flex-direction:column;align-items:stretch;
+  box-shadow:0 18px 40px rgba(0,0,0,.22);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.profile-card:hover,.profile-card:focus-visible{
+  transform:translateY(-7px) scale(1.015);
+  border-color:rgba(135,220,211,.75);
+  box-shadow:0 24px 55px rgba(0,0,0,.42),0 0 0 1px rgba(135,220,211,.12);
+  outline:none;
+}
+.profile-icon{
+  width:100%;height:142px;flex:0 0 142px;border-radius:14px;
+  display:grid;place-items:center;font-size:58px;margin:0 0 20px;
+  color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#176b78,#243d5b);
+  text-shadow:0 5px 20px rgba(0,0,0,.28);
+}
+.profile-card:nth-child(2) .profile-icon{background:linear-gradient(135deg,#6a3c82,#263d68)}
+.profile-card:nth-child(3) .profile-icon{background:linear-gradient(135deg,#9a6332,#563b39)}
+.profile-card:nth-child(4) .profile-icon{background:linear-gradient(135deg,#235d83,#263b65)}
+.profile-card:nth-child(5) .profile-icon{background:linear-gradient(135deg,#26705c,#263f4d)}
+.profile-icon:after{content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(255,255,255,.17);border-radius:50%;right:-28px;top:-62px;box-shadow:0 0 0 20px rgba(255,255,255,.035),0 0 0 42px rgba(255,255,255,.025)}
+.profile-card strong{font:800 17px/1.3 Manrope,sans-serif;color:#fff}
+.profile-card .profile-desc{font-size:12px;line-height:1.6;color:#b8c5d4;margin-top:8px;flex:1}
+.profile-card .profile-cta{font-size:11px;letter-spacing:.25px;color:#91ddd3;font-weight:900;margin-top:17px}
+.gateway-foot{margin-top:28px;color:#b8c5d4;font-size:13px}
+.gateway-foot button{color:#91ddd3}
+.profile-disclaimer{max-width:850px;color:#8291a3;margin:17px auto 0;font-size:10px}
+@media(max-width:1050px){.profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-card{min-height:280px}}
+@media(max-width:680px){
+ .profile-gateway{min-height:calc(100svh - 106px);padding:36px 0 42px}
+ .profile-gateway .wrap{width:min(100% - 28px,600px)}
+ .gateway-head{margin-bottom:24px}
+ .gateway-head h1{font-size:36px;letter-spacing:-1.4px}
+ .gateway-head p{font-size:13px}
+ .profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .profile-card,.profile-card:nth-child(4),.profile-card:nth-child(5){min-height:250px;padding:10px;border-radius:16px}
+ .profile-icon{height:108px;flex-basis:108px;font-size:45px;margin-bottom:14px}
+ .profile-card strong{font-size:14px}
+ .profile-card .profile-desc{font-size:11px}
+ .profile-card .profile-cta{font-size:10px;margin-top:12px}
+ .profile-card:last-child{grid-column:1/-1;min-height:210px}
+ .profile-card:last-child .profile-icon{height:92px;flex-basis:92px}
+}
+@media(prefers-reduced-motion:reduce){.profile-card{transition:none}.profile-card:hover{transform:none}}
 </style>
 
 <!-- KAA NAMI development preview. This branch is isolated from production. -->
@@ -308,13 +378,13 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
 <section class="section account-dashboard" id="accountDashboard" style="display:none"><div class="wrap"><div class="section-head"><div><div class="eyebrow"><span class="dot"></span> YOUR ACCOUNT</div><h2 id="dashboardTitle">Your dashboard</h2><p id="dashboardIntro">Your account and next steps.</p></div></div><div id="dashboardContent"></div></div></section>
 <main>
 <section class="profile-gateway" id="profiles"><div class="wrap">
-<div class="gateway-head"><div class="eyebrow" style="color:var(--teal);justify-content:center"><span class="dot"></span> KAA NAMI KENYA</div><h1>Welcome to KAA NAMI</h1><p>Find a place to call home, help someone find theirs, or explore opportunities with us. Choose how you want to use KAA NAMI.</p></div>
+<div class="gateway-head"><div class="eyebrow" style="color:var(--teal);justify-content:center"><span class="dot"></span> KAA NAMI KENYA</div><h1>Who is joining KAA NAMI?</h1><p>One community. Five ways to take part. Choose the experience that best describes you and let’s get started.</p></div>
 <div class="profile-grid" aria-label="Choose your KAA NAMI profile">
-<button class="profile-card" type="button" data-profile="renter"><span class="profile-icon" aria-hidden="true">⌂</span><strong>I'm looking for a house</strong><span class="profile-desc">Renter / Tenant — tell us your location, budget and the kind of home you need.</span><span class="profile-cta">Continue as a renter →</span></button>
-<button class="profile-card" type="button" data-profile="contributor"><span class="profile-icon" aria-hidden="true">⌕</span><strong>I find houses for people</strong><span class="profile-desc">House-finding contributor — help customers find homes and earn for successful introductions, subject to approval.</span><span class="profile-cta">Continue as a contributor →</span></button>
-<button class="profile-card" type="button" data-profile="landlord"><span class="profile-icon" aria-hidden="true">⌑</span><strong>I own a property</strong><span class="profile-desc">Landlord / Property owner — share rental details for review by KAA NAMI.</span><span class="profile-cta">Continue as a property owner →</span></button>
-<button class="profile-card" type="button" data-profile="estate_agent"><span class="profile-icon" aria-hidden="true">▤</span><strong>I'm an estate agent</strong><span class="profile-desc">Property professional — explore working with KAA NAMI and connecting renters to homes.</span><span class="profile-cta">Continue as an estate agent →</span></button>
-<button class="profile-card" type="button" data-profile="investor"><span class="profile-icon" aria-hidden="true">◇</span><strong>I'm an investor</strong><span class="profile-desc">Explore KAA NAMI's business and express interest in potential investment opportunities.</span><span class="profile-cta">Continue as an investor →</span></button>
+<button class="profile-card" type="button" data-profile="renter"><span class="profile-icon" aria-hidden="true">🏡</span><strong>I'm looking for a house</strong><span class="profile-desc">Renter / Tenant — tell us your location, budget and the kind of home you need.</span><span class="profile-cta">Continue as a renter →</span></button>
+<button class="profile-card" type="button" data-profile="contributor"><span class="profile-icon" aria-hidden="true">🧭</span><strong>I find houses for people</strong><span class="profile-desc">House-finding contributor — help customers find homes and earn for successful introductions, subject to approval.</span><span class="profile-cta">Continue as a contributor →</span></button>
+<button class="profile-card" type="button" data-profile="landlord"><span class="profile-icon" aria-hidden="true">🔑</span><strong>I own a property</strong><span class="profile-desc">Landlord / Property owner — share rental details for review by KAA NAMI.</span><span class="profile-cta">Continue as a property owner →</span></button>
+<button class="profile-card" type="button" data-profile="estate_agent"><span class="profile-icon" aria-hidden="true">🏢</span><strong>I'm an estate agent</strong><span class="profile-desc">Property professional — explore working with KAA NAMI and connecting renters to homes.</span><span class="profile-cta">Continue as an estate agent →</span></button>
+<button class="profile-card" type="button" data-profile="investor"><span class="profile-icon" aria-hidden="true">📈</span><strong>I'm an investor</strong><span class="profile-desc">Explore KAA NAMI's business and express interest in potential investment opportunities.</span><span class="profile-cta">Continue as an investor →</span></button>
 </div>
 <div class="gateway-foot">Already have an account? <button type="button" id="gatewayLogin">Log in</button></div>
 <p class="profile-disclaimer">Your selection helps us understand why you're joining. It does not change your database role, approve an application, or grant access to restricted features. KAA NAMI verifies access separately.</p>
