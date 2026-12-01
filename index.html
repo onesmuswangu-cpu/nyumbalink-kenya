@@ -282,6 +282,7 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
 @media(max-width:850px){.links{display:none}.hero-grid{grid-template-columns:1fr}.hero{padding:58px 0 70px}.hero-art{min-height:300px;max-width:570px;width:100%;margin:auto}.searchgrid{grid-template-columns:1fr 1fr}.searchgrid .btn{grid-column:1/-1}.cards{grid-template-columns:repeat(2,1fr)}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
 @media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.topbar .wrap{justify-content:center}.topbar .wrap span:last-child{display:none}.nav{height:66px}.brand{font-size:19px}.navactions .outline{display:none}.hero{padding:48px 0 62px}h1{font-size:43px}.hero p{font-size:15px}.hero-art{min-height:245px}.photo-main{inset:12px 10px 12px 22px}.float-card{padding:11px 12px}.float-card b{font-size:17px}.searchbox{padding:14px;margin-top:-25px}.searchgrid{grid-template-columns:1fr}.searchgrid .btn{grid-column:auto}.section{padding:52px 0}.section-head{align-items:start;flex-direction:column}.cards,.how{grid-template-columns:1fr}.property-img{height:205px}.cta{padding:25px;align-items:start;flex-direction:column}.footgrid{grid-template-columns:1fr}.footgrid>div:first-child{grid-column:auto}.footer{padding-top:38px}}
 
+.account-dashboard{background:#f3f8f8;border-block:1px solid var(--line)}.dashboard-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.dashboard-card{border:1px solid var(--line);border-radius:12px;padding:14px}.dashboard-card h3{margin:0 0 8px;font-size:16px}.dashboard-muted{font-size:13px;color:var(--muted);line-height:1.5}.dashboard-alert{padding:12px 14px;border-radius:10px;background:#eff8f6;border:1px solid #cfe9e3;color:#176b65;font-size:13px;line-height:1.55;margin:10px 0}.dashboard-warning{background:#fff8e8;border-color:#f0dfb4;color:#805b12}.dashboard-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dashboard-form .wide{grid-column:1/-1}.dashboard-form input,.dashboard-form select,.dashboard-form textarea{width:100%}.dashboard-form select[multiple]{min-height:115px}.dashboard-status{display:inline-block;padding:4px 8px;border-radius:20px;background:#eef2f6;color:#475569;font-size:11px;font-weight:800;text-transform:capitalize}@media(max-width:600px){.dashboard-form{grid-template-columns:1fr}.dashboard-form .wide{grid-column:auto}}
 </style>
 
 <!-- This site is hosted on Netlify. Anyone can build and deploy a site
@@ -303,6 +304,7 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
 <nav class="links"><a href="https://bespoke-pastelito-5c2898.netlify.app/#homes">Find a house</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#how">How it works</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#request">Request a house</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#post">List a property</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#admin" id="adminNav" style="display:none">Admin</a></nav>
 <div class="navactions"><button class="btn outline small" id="loginBtn">Log in</button><button class="btn primary small" id="signupBtn">Get started</button></div>
 </div></header>
+<section class="section account-dashboard" id="accountDashboard" style="display:none"><div class="wrap"><div class="section-head"><div><div class="eyebrow"><span class="dot"></span> YOUR ACCOUNT</div><h2 id="dashboardTitle">Your dashboard</h2><p id="dashboardIntro">Your account and next steps.</p></div></div><div id="dashboardContent"></div></div></section>
 <main>
 <section class="profile-gateway" id="profiles"><div class="wrap">
 <div class="gateway-head"><div class="eyebrow" style="color:var(--teal);justify-content:center"><span class="dot"></span> NYUMBALINK KENYA</div><h1>Welcome to NyumbaLink</h1><p>Find a place to call home, help someone find theirs, or explore opportunities with us. Choose how you want to use NyumbaLink.</p></div>
@@ -421,7 +423,71 @@ result=await supabase.auth.signUp({email,password,options:{data:userMetadata}});
 const extra=selectedProfile?' Selected profile: '+selectedProfile.title+'. This does not grant additional permissions.':'';
 notice('authNotice',(result.data.session?'Account created. You are signed in.':'Account created. Check your email to confirm, then log in.')+extra);
 if(result.data.session){currentUser=result.data.user;setTimeout(closeModals,1600)}}else{result=await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;currentUser=result.data.user;notice('authNotice','You are now logged in.');setTimeout(closeModals,800)}await updateAuthUI()}catch(err){notice('authNotice',err.message||'Something went wrong. Please try again.',true)}finally{btn.disabled=false;btn.textContent=authMode==='signup'?'Create account':'Log in'}};
-async function updateAuthUI(){const {data}=await supabase.auth.getUser();currentUser=data.user||null;$('loginBtn').textContent=currentUser?'Account':'Log in';$('signupBtn').textContent=currentUser?'Log out':'Get started';$('signupBtn').onclick=async()=>{if(currentUser){await supabase.auth.signOut();currentUser=null;updateAuthUI()}else openAuth('signup')}}
+
+function dashEscape(v=''){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function dashMoney(v){return Number(v||0).toLocaleString('en-KE');}
+function showDashboard(title,intro,html){$('profiles').style.display='none';$('accountDashboard').style.display='block';$('dashboardTitle').textContent=title;$('dashboardIntro').textContent=intro;$('dashboardContent').innerHTML=html;}
+async function loadAccountDashboard(){
+ if(!currentUser)return;
+ $('dashboardContent').innerHTML='<div class="dashboard-panel">Checking your account permissions…</div>';
+ const [pr,ar]=await Promise.all([supabase.from('profiles').select('role').eq('id',currentUser.id).maybeSingle(),supabase.from('contributor_applications').select('status,admin_notes').eq('user_id',currentUser.id).maybeSingle()]);
+ if(pr.error){showDashboard('Account dashboard','Secure account check required.','<div class="dashboard-alert dashboard-warning">We could not verify your account permissions. Please refresh and try again.</div>');return;}
+ const role=pr.data?.role||'customer', app=ar.data, intended=currentUser.user_metadata?.intended_profile||'renter';
+ if(role==='landlord'){await loadLandlordDashboard();return;}
+ if(app?.status==='approved'){await loadContributorDashboard();return;}
+ if(app?.status==='pending'){showDashboard('Contributor application','Your application is awaiting review.','<div class="dashboard-alert">Your application is pending. You cannot claim customer requests until approved.</div>');return;}
+ if(intended==='contributor'){showContributorApplication();return;}
+ if(intended==='landlord'){showDashboard('Property owner onboarding','Verification is required before property-owner access.','<div class="dashboard-alert dashboard-warning">Selecting Landlord during registration does not grant landlord permissions. The current backend has no landlord application/approval workflow yet. Property submissions are restricted to approved database roles.</div>');return;}
+ if(intended==='estate_agent'||intended==='investor'){const t=intended==='estate_agent'?'Estate agent':'Investor';showDashboard(t+' — coming soon','This programme is not enabled for live access.','<div class="dashboard-alert dashboard-warning">'+t+' selection records interest only. It does not grant special access or represent an investment offer.</div>');return;}
+ await loadRenterDashboard();
+}
+function showContributorApplication(){
+ const opts=(KENYA_COUNTIES||[]).map(c=>'<option value="'+dashEscape(c)+'">'+dashEscape(c)+'</option>').join('');
+ showDashboard('Contributor application','Tell us the counties and areas where you can help customers find homes.',`
+ <div class="dashboard-alert">Approval is required before claiming requests. Approved contributors may hold a maximum of 3 active requests.</div>
+ <form id="contributorApplicationForm" class="dashboard-panel dashboard-form">
+ <div class="field"><label>Full name</label><input name="full_name" required minlength="2" maxlength="120" value="${dashEscape(currentUser.user_metadata?.full_name||'')}"></div>
+ <div class="field"><label>Phone</label><input name="phone" required minlength="7" maxlength="30" value="${dashEscape(currentUser.user_metadata?.phone||'')}"></div>
+ <div class="field wide"><label>Counties you know (select one or more)</label><select name="counties" multiple required>${opts}</select></div>
+ <div class="field wide"><label>Towns / neighbourhoods</label><textarea name="areas" required minlength="2" maxlength="500" placeholder="e.g. Athi River, Sabaki, Mlolongo"></textarea></div>
+ <div class="field wide"><label>Experience (optional)</label><textarea name="experience" maxlength="2000"></textarea></div>
+ <div class="field wide"><button class="btn primary" type="submit">Submit application</button></div></form>`);
+}
+async function loadRenterDashboard(){
+ const {data,error}=await supabase.from('house_requests').select('id,preferred_location,budget,property_type,status,created_at').eq('customer_id',currentUser.id).order('created_at',{ascending:false}).limit(20);
+ const list=error?'<p class="dashboard-muted">Could not load requests: '+dashEscape(error.message)+'</p>':(data||[]).length?(data||[]).map(r=>'<div class="dashboard-card"><strong>'+dashEscape(r.preferred_location)+'</strong><p>'+dashEscape(r.property_type)+' · Up to KSh '+dashMoney(r.budget)+'</p><span class="dashboard-status">'+dashEscape(r.status)+'</span></div>').join(''):'<p class="dashboard-muted">No house requests submitted yet.</p>';
+ showDashboard('Renter dashboard','Search homes and manage your house requests.',`<div class="dashboard-grid"><div class="dashboard-card"><h3>Find a home</h3><p class="dashboard-muted">Browse rental listings across Kenya.</p><button class="btn primary small" data-scroll="homes" type="button">Browse homes</button></div><div class="dashboard-card"><h3>Need help finding a home?</h3><p class="dashboard-muted">Submit your location, budget and house type.</p><button class="btn primary small" data-scroll="request" type="button">Request a house</button></div></div><div class="dashboard-panel"><h3>Your recent requests</h3><div class="dashboard-grid">${list}</div></div><div class="dashboard-alert">The one-time KSh 2,000 fee is only payable if you choose to proceed with a verified introduction. Online payment-reference submission and secure landlord-contact release are still being completed. Do not send money using unverified instructions.</div>`);
+}
+async function loadLandlordDashboard(){
+ const {data,error}=await supabase.from('properties').select('id,title,county,town,monthly_rent,status,created_at').eq('submitted_by',currentUser.id).order('created_at',{ascending:false}).limit(30);
+ const list=error?'<p class="dashboard-muted">Could not load properties: '+dashEscape(error.message)+'</p>':(data||[]).length?(data||[]).map(p=>'<div class="dashboard-card"><strong>'+dashEscape(p.title)+'</strong><p class="dashboard-muted">'+dashEscape(p.county)+' · '+dashEscape(p.town)+' · KSh '+dashMoney(p.monthly_rent)+'/month</p><span class="dashboard-status">'+dashEscape(p.status)+'</span></div>').join(''):'<p class="dashboard-muted">No property submissions yet.</p>';
+ showDashboard('Landlord dashboard','Manage your rental property submissions.',`<div class="dashboard-alert">All new property listings are reviewed before appearing publicly. Submit only properties you own or are authorised to represent.</div><button class="btn primary" type="button" data-open-property>Submit a property</button><div class="dashboard-panel"><h3>Your properties</h3><div class="dashboard-grid">${list}</div></div>`);
+}
+async function loadContributorDashboard(){
+ const [av,cl]=await Promise.all([supabase.rpc('get_available_house_requests'),supabase.rpc('get_my_contributor_claims')]);
+ const available=av.error?'<p class="dashboard-muted">Could not load available requests: '+dashEscape(av.error.message)+'</p>':(av.data||[]).length?(av.data||[]).map(r=>'<div class="dashboard-card"><strong>'+dashEscape(r.preferred_location)+'</strong><p class="dashboard-muted">Up to KSh '+dashMoney(r.budget)+' · '+dashEscape(r.property_type)+'</p><button class="btn primary small" type="button" data-claim-request="'+dashEscape(r.id)+'">Claim request</button></div>').join(''):'<p class="dashboard-muted">No unclaimed requests available right now.</p>';
+ const claims=cl.error?'<p class="dashboard-muted">Could not load your claims: '+dashEscape(cl.error.message)+'</p>':(cl.data||[]).length?(cl.data||[]).map(c=>'<div class="dashboard-card"><strong>'+dashEscape(c.preferred_location)+'</strong><p class="dashboard-muted">Up to KSh '+dashMoney(c.budget)+' · '+dashEscape(c.property_type)+'</p><span class="dashboard-status">'+dashEscape(c.claim_status)+'</span> '+(c.lead_status?'<span class="dashboard-status">'+dashEscape(c.lead_status)+'</span>':'')+(c.claim_status==='claimed'&&!c.lead_status?'<button class="btn outline small" type="button" data-release-claim="'+dashEscape(c.claim_id)+'">Release claim</button>':'')+'</div>').join(''):'<p class="dashboard-muted">No claims yet.</p>';
+ showDashboard('Contributor dashboard','Claim customer requests and submit verified house leads. Maximum 3 active requests.',`<div class="dashboard-alert">The platform checks contributor approval and the 3-request limit on the server. Never share landlord contact details directly with renters; KAA NAMI handles verified introductions.</div><div class="dashboard-panel"><h3>Available customer requests</h3><div class="dashboard-grid">${available}</div></div><div class="dashboard-panel"><h3>Your claims</h3><div class="dashboard-grid">${claims}</div></div>`);
+}
+if($('dashboardContent')){
+ $('dashboardContent').addEventListener('click',async e=>{
+  const c=e.target.closest('[data-claim-request]');if(c){c.disabled=true;const {error}=await supabase.rpc('claim_house_request',{p_house_request_id:c.dataset.claimRequest});if(error)alert(error.message);await loadContributorDashboard();return;}
+  const r=e.target.closest('[data-release-claim]');if(r){r.disabled=true;const {error}=await supabase.rpc('release_house_request_claim',{p_claim_id:r.dataset.releaseClaim});if(error)alert(error.message);await loadContributorDashboard();return;}
+  const s=e.target.closest('[data-scroll]');if(s){document.getElementById(s.dataset.scroll)?.scrollIntoView({behavior:'smooth'});return;}
+  const p=e.target.closest('[data-open-property]');if(p){showModal('postModal');return;}
+ });
+ $('dashboardContent').addEventListener('submit',async e=>{
+  if(e.target.id==='contributorApplicationForm'){
+   e.preventDefault();const form=e.target,fd=new FormData(form),counties=Array.from(form.elements.counties.selectedOptions).map(o=>o.value);
+   if(!counties.length){alert('Select at least one county.');return;}
+   const btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Submitting…';
+   const {error}=await supabase.from('contributor_applications').insert({user_id:currentUser.id,full_name:String(fd.get('full_name')).trim(),phone:String(fd.get('phone')).trim(),counties,areas:String(fd.get('areas')).trim(),experience:String(fd.get('experience')||'').trim(),status:'pending'});
+   if(error){alert(error.message);btn.disabled=false;btn.textContent='Submit application';return;}await loadAccountDashboard();
+  }
+ });
+}
+
+async function updateAuthUI(){const {data}=await supabase.auth.getUser();currentUser=data.user||null;$('loginBtn').textContent=currentUser?'Account':'Log in';$('signupBtn').textContent=currentUser?'Log out':'Get started';$('signupBtn').onclick=async()=>{if(currentUser){await supabase.auth.signOut();currentUser=null;await updateAuthUI()}else openAuth('signup')};if(currentUser){await loadAccountDashboard();await checkAdminAccess()}else{$('accountDashboard').style.display='none';$('profiles').style.display='';showAdmin(false)}}
 supabase.auth.onAuthStateChange(()=>updateAuthUI());updateAuthUI();
 function renderProperties(rows,hasFilters){const root=$('propertyCards');if(!rows.length){root.innerHTML=hasFilters?'<div class="empty"><strong>No homes match those filters yet.</strong><br>Try a higher budget, another area or a different house type. You can also send us a private house request.</div>':'<div class="empty"><strong>No approved homes yet.</strong><br>Check back soon or send us a private house request.</div>';return}root.innerHTML=rows.map(p=>{const photo=Array.isArray(p.photo_urls)&&p.photo_urls.length?p.photo_urls[0]:'';return `<article class="property"><div class="property-img ${photo?'':'photo-placeholder'}" ${photo?`style="background-image:linear-gradient(0deg,#102a4320,transparent),url('${escapeHtml(photo)}')"`:''}>${photo?'':`<span class="photo-note">Genuine property photo not yet supplied</span>`}<span class="tag">NyumbaLink listing</span></div><div class="property-body"><div class="price">${money(p.monthly_rent)} <small>/ month</small></div><h3>${escapeHtml(p.title)}</h3><div class="location">⌖ ${escapeHtml([p.neighbourhood,p.town,p.county].filter(Boolean).join(', '))}</div><div class="meta"><span>⌂ ${escapeHtml(p.property_type)}</span><span>${Number(p.bedrooms)||0} bed</span><span>${Number(p.bathrooms)||0} bath</span></div></div></article>`}).join('')}
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
