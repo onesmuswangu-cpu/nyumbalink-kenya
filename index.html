@@ -352,6 +352,7 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
     <button type="button" id="adminPropertiesTab" class="active">Property reviews</button>
     <button type="button" id="adminRequestsTab">Customer requests</button>
     <button type="button" id="adminContributorsTab">Contributor applications</button>
+    <button type="button" id="adminLeadsTab">House leads</button>
     <button type="button" id="adminLandlordsTab">Landlord applications</button>
     <button type="button" id="adminPaymentsTab">Service payments</button>
     <button type="button" id="adminRefresh">Refresh</button>
@@ -590,6 +591,12 @@ async function loadAdminRecords(){
   if(!data?.length){box.innerHTML='<p class="hint">No pending contributor applications.</p>';return;}
   box.innerHTML=data.map(a=>'<article class="admin-item"><strong>'+adminEscape(a.full_name)+'</strong><p>'+adminEscape(a.phone)+' · '+adminEscape((a.counties||[]).join(', '))+'</p><p>'+adminEscape(a.areas)+'</p><p>'+adminEscape(a.experience||'No experience notes')+'</p><button class="approve" data-review-contributor="'+adminEscape(a.id)+'" data-review-status="approved">Approve</button> <button class="reject" data-review-contributor="'+adminEscape(a.id)+'" data-review-status="rejected">Reject</button></article>').join('');
   box.querySelectorAll('[data-review-contributor]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;const {error}=await supabase.rpc('admin_review_contributor_application',{p_application_id:b.dataset.reviewContributor,p_status:b.dataset.reviewStatus,p_admin_notes:null});if(error){alert(error.message);b.disabled=false;return;}await loadAdminRecords();}));
+ }else if(adminView==='leads'){
+  const {data,error}=await supabase.from('house_leads').select('id,property_title,county,town,neighbourhood,property_type,monthly_rent,landlord_name,landlord_phone,permission_confirmed,notes,status,created_at').in('status',['submitted','under_review','verified']).order('created_at',{ascending:true}).limit(100);
+  if(error){box.innerHTML='<p class="admin-error">Could not load house leads: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No house leads awaiting review or tenant decision.</p>';return;}
+  box.innerHTML=data.map(l=>'<article class="admin-item"><strong>'+adminEscape(l.property_title)+'</strong><span class="admin-status">'+adminEscape(l.status)+'</span><p>'+adminEscape(l.county)+' · '+adminEscape(l.town)+' · '+adminEscape(l.neighbourhood||'')+'</p><p>'+adminEscape(l.property_type)+' · KSh '+adminMoney(l.monthly_rent)+'/month</p><p>Landlord/contact: '+adminEscape(l.landlord_name)+' · '+adminEscape(l.landlord_phone)+'</p><p>Permission confirmed: '+(l.permission_confirmed?'Yes':'No')+'</p><p>'+adminEscape(l.notes||'No notes')+'</p>'+(l.status==='submitted'||l.status==='under_review'?'<button class="approve" data-review-lead="'+adminEscape(l.id)+'" data-review-status="verified">Verify property and landlord</button> <button class="reject" data-review-lead="'+adminEscape(l.id)+'" data-review-status="rejected">Reject lead</button>':l.status==='verified'?'<p class="dashboard-alert">Verified. The renter can now view non-private details and decide whether to proceed. No fee is due unless they accept.</p><button class="reject" data-review-lead="'+adminEscape(l.id)+'" data-review-status="rejected">Reject if availability changed</button>':'')+'</article>').join('');
+  box.querySelectorAll('[data-review-lead]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;const {error}=await supabase.rpc('admin_review_house_lead',{p_lead_id:b.dataset.reviewLead,p_status:b.dataset.reviewStatus,p_admin_notes:null});if(error){alert(error.message);b.disabled=false;return;}await loadAdminRecords();}));
  }else if(adminView==='landlords'){
   const {data,error}=await supabase.from('landlord_applications').select('id,full_name,phone,county,areas,relationship,proof_notes,status,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
   if(error){box.innerHTML='<p class="admin-error">Landlord applications require the proposed backend update first: '+adminEscape(error.message)+'</p>';return;}
@@ -616,13 +623,14 @@ async function updateAdminProperty(id,status){
 }
 function setAdminView(view){
  adminView=view;
- const map={properties:'adminPropertiesTab',requests:'adminRequestsTab',contributors:'adminContributorsTab',landlords:'adminLandlordsTab',payments:'adminPaymentsTab'};
+ const map={properties:'adminPropertiesTab',requests:'adminRequestsTab',contributors:'adminContributorsTab',leads:'adminLeadsTab',landlords:'adminLandlordsTab',payments:'adminPaymentsTab'};
  Object.entries(map).forEach(([key,id])=>$(id).classList.toggle('active',key===view));
  loadAdminRecords();
 }
 $('adminPropertiesTab').addEventListener('click',()=>setAdminView('properties'));
 $('adminRequestsTab').addEventListener('click',()=>setAdminView('requests'));
 $('adminContributorsTab').addEventListener('click',()=>setAdminView('contributors'));
+$('adminLeadsTab').addEventListener('click',()=>setAdminView('leads'));
 $('adminLandlordsTab').addEventListener('click',()=>setAdminView('landlords'));
 $('adminPaymentsTab').addEventListener('click',()=>setAdminView('payments'));
 $('adminRefresh').addEventListener('click',loadAdminRecords);
