@@ -209,6 +209,10 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
 .admin-tabs button { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: rgb(241, 245, 248); color: var(--navy); font-weight: 800; cursor: pointer; }
 
 .admin-tabs button.active { background: var(--navy); color: rgb(255, 255, 255); }
+.notification-badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;margin-left:7px;border-radius:999px;background:#c2410c;color:#fff;font-size:11px;font-weight:900;line-height:1;vertical-align:middle}
+.notification-badge[hidden]{display:none}
+.admin-tabs button{position:relative}
+
 
 .admin-item { padding: 16px 0px; border-bottom: 1px solid var(--line); }
 
@@ -731,7 +735,34 @@ async function checkAdminAccess(){
   if(!currentUser)return;
   const {data,error}=await supabase.rpc('is_admin');
   if(error){console.warn('Admin access check did not complete:',error.message);return;}
-  if(data===true){showAdmin(true);await loadAdminRecords();}
+  if(data===true){showAdmin(true);await Promise.all([loadAdminRecords(),refreshAdminNotificationBadges()]);}
+}
+
+const ADMIN_NOTICE_TABS={
+ properties:{id:'adminPropertiesTab',label:'Property reviews',table:'properties',filters:[['status','pending']]},
+ requests:{id:'adminRequestsTab',label:'Customer requests',table:'house_requests',filters:[]},
+ contributors:{id:'adminContributorsTab',label:'Contributor applications',table:'contributor_applications',filters:[['status','pending']]},
+ leads:{id:'adminLeadsTab',label:'House leads',table:'house_leads',filters:[['status','pending']]},
+ landlords:{id:'adminLandlordsTab',label:'Landlord applications',table:'landlord_applications',filters:[['status','pending']]},
+ payments:{id:'adminPaymentsTab',label:'Service payments',table:'tenant_service_payments',filters:[['payment_status','processing']]}
+};
+function paintAdminNotice(tab,count,failed=false){
+ const cfg=ADMIN_NOTICE_TABS[tab],button=$(cfg.id);if(!button)return;
+ button.dataset.baseLabel=cfg.label;
+ let badge=button.querySelector('.notification-badge');
+ if(!badge){badge=document.createElement('span');badge.className='notification-badge';badge.setAttribute('aria-label','Items needing attention');button.appendChild(badge);}
+ if(failed){badge.textContent='!';badge.title='Could not refresh this count';badge.hidden=false;}
+ else if(count>0){badge.textContent=count>99?'99+':String(count);badge.title=count+' item(s) need attention';badge.hidden=false;}
+ else{badge.textContent='';badge.hidden=true;badge.title='';}
+}
+async function refreshAdminNotificationBadges(){
+ if(!adminEnabled||!currentUser)return;
+ await Promise.all(Object.entries(ADMIN_NOTICE_TABS).map(async([key,cfg])=>{
+  let query=supabase.from(cfg.table).select('id',{count:'exact',head:true});
+  for(const [column,value] of cfg.filters)query=query.eq(column,value);
+  const {count,error}=await query;
+  paintAdminNotice(key,count||0,!!error);
+ }));
 }
 async function loadAdminRecords(){
  if(!adminEnabled)return;
@@ -796,7 +827,9 @@ $('adminContributorsTab').addEventListener('click',()=>setAdminView('contributor
 $('adminLeadsTab').addEventListener('click',()=>setAdminView('leads'));
 $('adminLandlordsTab').addEventListener('click',()=>setAdminView('landlords'));
 $('adminPaymentsTab').addEventListener('click',()=>setAdminView('payments'));
-$('adminRefresh').addEventListener('click',loadAdminRecords);
+$('adminRefresh').addEventListener('click',async()=>{await loadAdminRecords();await refreshAdminNotificationBadges();});
+// Keep attention badges visible before a section is opened; refresh every 45 seconds while signed in.
+setInterval(()=>{if(adminEnabled)refreshAdminNotificationBadges();},45000);
 
 // Re-check permissions after login, logout, and page refresh.
 const originalUpdateAuthUI=updateAuthUI;
