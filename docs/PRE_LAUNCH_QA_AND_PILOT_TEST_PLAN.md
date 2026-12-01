@@ -124,7 +124,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - Quote-acceptance and company-owner RLS simulations were previously reported as passing in rolled-back tests.
 - Cancellation/refund tables and admin RPCs are implemented, but their end-to-end role and refund/compensation tests remain outstanding.
 - Full mobile browser testing and full payment-to-payout end-to-end testing remain outstanding.
-- Current Supabase security checks still report 15 authenticated-executable SECURITY DEFINER rental RPCs and leaked-password protection disabled; the earlier RLS-enabled/no-policy finding on tenant_service_payments has been addressed with an admin-only read policy.
+- Current Supabase security checks still report 14 authenticated-executable SECURITY DEFINER rental/property RPCs and leaked-password protection disabled; the admin property-review RPC now uses SECURITY INVOKER with admin/owner RLS; the earlier RLS-enabled/no-policy finding on tenant_service_payments has been addressed with an admin-only read policy.
 - No live payment or payout integration is configured.
 - GitHub PR #1 remains draft/unmerged; production must remain untouched.
 
