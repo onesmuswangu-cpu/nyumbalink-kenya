@@ -57,7 +57,7 @@ A nationwide Kenyan moving-services marketplace. It is open to anyone moving hou
 - Define refund and dispute response timeframes before launch and have Kenyan legal review of consumer, insurance and payment obligations.
 
 ## Reviews
-- Two-way reviews only for genuine completed bookings.
+- Two-way reviews only for genuine completed bookings. Public provider rating summaries are derived from visible reviews; participants can report reviews for moderation.
 - Customer may rate provider on punctuality, care of belongings, professionalism, value and overall experience.
 - Provider may rate customer on communication, accuracy of booking information, cooperation and conduct.
 - Both parties may report abusive or inaccurate reviews; moderation requires evidence and an audit trail. Providers cannot pay to remove negative reviews.
