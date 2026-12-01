@@ -60,3 +60,17 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - Keep main, the production baseline branch, production Supabase and the live site untouched.
 - Do not set up production payment credentials or process live money during preview testing.
 - Public launch requires a final user approval after all blockers are closed.
+
+
+## Community house-scout listing workflow (development only)
+- Approved contributors can submit vacant-house listings anywhere in Kenya; submission is not restricted to the counties/areas in their contributor profile.
+- Maximum 5 community listings per Kenya-local calendar day; no cap on the number of approved active listings.
+- Each community listing requires 5–10 genuine photos, one optional walkthrough video, availability date, and an owner/authorised-representative permission attestation.
+- Owner/representative name, phone and permission method are stored in the private property_private_contacts table; they are not exposed in the public listing view.
+- The public website reads from public.available_properties, a security-barrier view that excludes submitter IDs and private contact details. Anonymous users cannot SELECT the base properties table.
+- Property-media and property-video buckets are private. Approved/unexpired media is accessed through short-lived signed URLs; pending media is limited to its owner and admin.
+- Admin approval checks the permission attestation, private contact record, availability date and photo count. Approved community listings expire after 7 days and disappear from public search unless the scout reconfirms availability and permission.
+- Admin review shows possible duplicate listings and submission timestamps for manual evidence-based resolution; duplicates are not automatically rejected.
+- Unverified estate-agent source submissions are blocked. The contributor/scout workflow remains disabled for public launch pending written EARB/legal approval.
+- Setup is documented in database/reference/COMMUNITY_SCOUT_PROPERTY_SETUP.sql and database/reference/PROPERTY_MEDIA_DEV_SETUP.sql.
+- No community property listings or media have been submitted in the development project. End-to-end Storage upload, signed URL and daily-cap tests remain outstanding.
