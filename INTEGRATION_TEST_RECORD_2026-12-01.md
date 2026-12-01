@@ -8,7 +8,7 @@ Draft PR: https://github.com/onesmuswangu-cpu/nyumbalink-kenya/pull/1
 - Fetched the current `index.html` from the integration branch.
 - Extracted the inline JavaScript module and performed syntax compilation in an async wrapper after removing the top-level import line for syntax-only validation.
 - JavaScript syntax check: PASS.
-- Required source markers: PASS for all five profile cards, renter dashboard, contributor application/claim/lead RPCs, landlord application, tenant verified-introduction/payment/contact RPCs, and admin review/verification RPCs.
+- Required source markers: PASS for all 22 checks covering five profile cards, renter dashboard, contributor application/claim/lead RPCs, landlord application, tenant verified-introduction/payment/contact RPCs, admin lead/application/payment review, and retained production sections.
 - Production sections retained: homes, requests, property posting and admin.
 - Payment channel gate remains `PAYMENT_CHANNEL_CONFIGURED=false`.
 
@@ -18,7 +18,7 @@ Draft PR: https://github.com/onesmuswangu-cpu/nyumbalink-kenya/pull/1
 - Renter introduction display uses a proposed RPC that returns no landlord name/phone.
 - Landlord contact release calls a proposed RPC only after paid status and a non-null verified timestamp.
 - Admin payment verification checks the submitted provider/reference and requires accepted payment state in the proposed SQL.
-- Proposed SQL cancels pending/processing payments if a previously verified lead becomes unavailable before payment verification.
+- Proposed SQL cancels pending/processing payments if a previously verified lead becomes unavailable before payment verification; any funds already received in that edge case require a manual refund until refund automation exists.
 - Commission creation remains tied to the existing paid-and-verified trigger (30% = KSh 600).
 
 ## Not tested yet
