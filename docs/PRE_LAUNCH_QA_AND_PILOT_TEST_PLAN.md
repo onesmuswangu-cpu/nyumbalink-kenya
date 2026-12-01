@@ -1,0 +1,128 @@
+# KAA NAMI pre-launch QA and pilot test plan
+
+Updated: 2026-12-01
+Target: development / integration branch only
+Release status: NOT READY FOR PUBLIC LAUNCH
+
+## Test rules
+- Use synthetic test accounts and fictional data only.
+- Never upload a real National ID, bank account, exact home address, or private landlord contact during preview testing.
+- Never enter real M-Pesa payment references or transfer money in preview.
+- Do not test by editing production records.
+- Record the browser/device, account role, steps, expected result, actual result, evidence and defect reference for every test.
+- A green static syntax check is not a browser end-to-end pass.
+
+## A. Rental marketplace role and access tests
+- [ ] New customer signup creates only a customer profile.
+- [ ] Selecting Contributor, Landlord, Estate Agent or Investor in the UI does not grant the corresponding database role.
+- [ ] Contributor application is private to applicant/admin; status begins pending.
+- [ ] Pending/rejected contributor cannot claim requests or submit leads.
+- [ ] Approved contributor can claim no more than three active requests; concurrent fourth claim is rejected server-side.
+- [ ] Contributor can release only their own unsubmitted claim.
+- [ ] Contributor cannot submit a lead without confirming owner/authorised representative permission.
+- [ ] Contributor cannot view another contributor's private claims or leads.
+- [ ] Landlord application requires review; approval changes role only through guarded admin workflow.
+- [ ] Landlord sees only own listings/submissions.
+- [ ] Estate Agent and Investor interest screens do not expose privileged data or grant roles.
+- [ ] Admin review actions reject non-admin users.
+- [ ] Public property search shows approved listings only; pending/rejected listings remain private.
+- [ ] Tenant request is free; tenant sees only safe property details before verified service payment.
+- [ ] Landlord private contact is released only after payment verification and accepted introduction.
+- [ ] Temporary support number is replaced with official business contact before public launch.
+
+## B. Move Me Home customer tests
+- [ ] Customer can create standard and urgent requests without exposing exact pickup/destination addresses publicly.
+- [ ] Customer can upload optional request photos to private storage; file type/size limits are enforced.
+- [ ] Customer can see only own requests, quotes and bookings.
+- [ ] Customer can compare eligible provider quotations, rating summary and insurance disclosure.
+- [ ] Customer can accept one quote only; competing quote acceptance cannot create duplicate bookings.
+- [ ] Customer can read/send chat messages only for their own booking.
+- [ ] Customer can see booking status events only for their own booking.
+- [ ] Customer can upload damage/missing-item evidence and open a dispute.
+- [ ] Customer can confirm completion only for own eligible booking.
+- [ ] Customer can submit one permitted review per review target/booking.
+- [ ] Customer can report a review without editing another user's review.
+
+## C. Move Me Home provider tests
+- [ ] Individual and company applications begin pending.
+- [ ] Provider ID and business/vehicle/insurance documents are private; never publicly accessible.
+- [ ] Unverified provider cannot submit an eligible quote or accept work.
+- [ ] Provider cannot change their own verification status or insurance badge.
+- [ ] Provider sees only own quotes, bookings, earnings and payout history.
+- [ ] Provider can quote only a request they are eligible to serve.
+- [ ] Server calculates 20% platform commission and 80% provider share; client-supplied split is ignored.
+- [ ] Provider cannot change an accepted quote or booking amount outside the guarded workflow.
+- [ ] Company owner can add pending staff and vehicles but cannot self-verify them.
+- [ ] Only verified staff/vehicles can be assigned where required.
+- [ ] Provider can add before/after evidence only to an assigned booking.
+- [ ] Provider cannot confirm tenant completion on the tenant's behalf.
+- [ ] Provider can review customer only after a genuine completed booking.
+
+## D. Payments, refunds and payout tests (sandbox only)
+- [ ] Payment reference submission does not mark payment paid.
+- [ ] Only an authorised admin/payment callback path can mark a payment verified.
+- [ ] Duplicate callback/reference does not create duplicate payment or payout records.
+- [ ] Unpaid booking cannot become payout-ready.
+- [ ] Tenant confirmation plus paid status creates exactly one ready payout record.
+- [ ] Open/under-review/refund-required dispute prevents payout record creation or keeps payout held.
+- [ ] Resolved dispute follows recorded admin decision and audit trail.
+- [ ] Commission is exactly 20% and provider share 80%, with rounding rules documented.
+- [ ] Customer cancellation before provider departure triggers full refund workflow.
+- [ ] Provider cancellation triggers full refund workflow.
+- [ ] Customer cancellation after departure uses only a pre-disclosed, approved and evidenced travel-cost deduction.
+- [ ] Refund/reversal reconciliation is tested before payout integration is enabled.
+- [ ] Real M-Pesa/bank payout is not enabled until authorised PSP, settlement and payout controls are signed off.
+
+## E. Storage, privacy and security tests
+- [ ] Anonymous users cannot read any Move Me Home private table or private bucket object.
+- [ ] Customer A cannot read Customer B's request addresses, photos, messages, evidence or payments.
+- [ ] Provider A cannot read Provider B's private verification documents, payout preferences or bookings.
+- [ ] Non-admin cannot read National ID, business documents, exact addresses or private evidence without booking-specific permission.
+- [ ] Signed URLs are short-lived and cannot be reused after expiry.
+- [ ] Upload rejects disallowed file types and oversized files.
+- [ ] Authenticated SECURITY DEFINER RPCs are individually reviewed for explicit caller/ownership/admin checks.
+- [ ] Enable leaked-password protection in Supabase Auth before public launch.
+- [ ] Review all RLS-disabled/no-policy warnings; confirm RPC-only tables have direct grants revoked intentionally.
+- [ ] Confirm backup, incident response, account recovery, admin MFA and staff access review.
+
+## F. Mobile/browser compatibility
+- [ ] Android Chrome: signup, login, password reset, role dashboard and logout.
+- [ ] Android Chrome: customer rental request and property search.
+- [ ] Android Chrome: contributor application, claims and lead submission.
+- [ ] Android Chrome: Move Me Home request, provider application and quotation comparison.
+- [ ] Android Chrome: private uploads, chat, status tracking, evidence and reviews.
+- [ ] Desktop browser: admin review queues and dispute workflow.
+- [ ] Test slow/mobile network, interrupted upload, refresh during submission, expired session and back navigation.
+- [ ] No horizontal overflow, clipped controls, inaccessible labels or unhandled errors.
+
+## G. Operational and legal launch gates
+- [ ] Kenyan advocate's written opinion on EARB obligations and contributor/scout activity.
+- [ ] ODPC registration status, DPIA screening, privacy notice, data retention/deletion schedule and cross-border safeguards.
+- [ ] Written legal/payment-provider confirmation for marketplace collection and provider settlement.
+- [ ] CBK-authorised PSP contract supports collection, split/delayed settlement, refunds and payout reconciliation.
+- [ ] Insurance broker confirms acceptable goods-in-transit cover and evidence-check process.
+- [ ] Company registration, permits, KRA/tax and commission invoicing reviewed.
+- [ ] Customer terms, provider agreement, privacy notice, cancellation/refund and complaints procedures signed off.
+- [ ] Official business phone, email, payment channels and support coverage ready.
+- [ ] Provider vetting and escalation SOPs trained with named staff.
+- [ ] Incident response, fraud, damage claims and customer complaint drills completed.
+
+## H. Pilot acceptance criteria
+- At least one successful synthetic end-to-end rental journey for each permitted role.
+- At least one successful synthetic Move Me Home journey from request through quote, booking, evidence, tenant confirmation, payout record and review.
+- Negative tests prove cross-account privacy and role restrictions.
+- Payment and payout tests run only in sandbox with no real funds.
+- No unresolved critical/high security or data-integrity defects.
+- All legal/payment/insurance gates have written sign-off.
+- User reviews final preview and explicitly authorises production release.
+
+## Current verified facts
+- Development Supabase project is separate from production.
+- 20 Move Me Home tables have RLS enabled.
+- No anonymous SELECT privilege was found on Move Me Home tables.
+- Three Move Me Home storage buckets are private.
+- Quote-acceptance and company-owner RLS simulations were previously reported as passing in rolled-back tests.
+- Full mobile browser testing and full payment-to-payout end-to-end testing remain outstanding.
+- Current Supabase security checks still report 15 authenticated-executable SECURITY DEFINER rental RPCs and leaked-password protection disabled.
+- No live payment or payout integration is configured.
+- GitHub PR #1 remains draft/unmerged; production must remain untouched.
