@@ -67,7 +67,7 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - Maximum 5 community listings per Kenya-local calendar day; no cap on the number of approved active listings.
 - Each community listing requires 5–10 genuine photos, one optional walkthrough video, availability date, and an owner/authorised-representative permission attestation.
 - Owner/representative name, phone and permission method are stored in the private property_private_contacts table; they are not exposed in the public listing view.
-- The public website reads from public.available_properties, a security-barrier view that excludes submitter IDs and private contact details. Anonymous users cannot SELECT the base properties table.
+- The public website reads from public.available_properties, a security-barrier/security-invoker view that excludes submitter IDs and permission flags. Anonymous users cannot SELECT the base properties table; column-level grants expose only safe listing fields. Private contact details remain in property_private_contacts.
 - Property-media and property-video buckets are private. Approved/unexpired media is accessed through short-lived signed URLs; pending media is limited to its owner and admin.
 - Admin approval checks the permission attestation, private contact record, availability date and photo count. Approved community listings expire after 7 days and disappear from public search unless the scout reconfirms availability and permission.
 - Admin review shows possible duplicate listings and submission timestamps for manual evidence-based resolution; duplicates are not automatically rejected.
