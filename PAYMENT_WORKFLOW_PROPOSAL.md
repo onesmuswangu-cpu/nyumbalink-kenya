@@ -49,3 +49,7 @@ All customer-facing SECURITY DEFINER functions must use an empty/fixed search_pa
 6. Only then enable the payment UI and consider production changes.
 
 No payment integration has been activated and no money can be collected through this proposal.
+
+
+## Frontend state
+The renter introduction panel is wired to the proposed safe-introduction and post-verification contact-release RPCs. Acceptance and payment-reference actions are guarded by `PAYMENT_CHANNEL_CONFIGURED=false`; no customer can be prompted to send money until official KAA NAMI payment details or a Daraja integration are configured.
