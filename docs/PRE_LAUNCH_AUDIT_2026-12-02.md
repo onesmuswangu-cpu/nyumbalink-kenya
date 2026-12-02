@@ -308,3 +308,6 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Added `supabase/manual/dev_first_admin_bootstrap.sql` for a future isolated development project. It requires an explicit confirmed Auth-user UUID, refuses to run if an admin already exists, and is not part of automatic migrations.
 - Added `supabase/migrations/README.md` documenting ordering, bootstrap separation and production safety.
 - No migration was re-applied to the current development project during this source reconciliation. A full replay on a second clean disposable Supabase project remains untested; no second project was provisioned.
+
+
+- Follow-up source parity check: all 64 portable migration files were fetched back from the integration branch and compared byte-for-byte with their recorded SQL statements in the development migration history; all 64 matched. The remaining versioned file is the intentionally sanitised first-admin role-guard migration; its function body was checked against the current development function definition. This confirms source parity, not a clean-project replay.
