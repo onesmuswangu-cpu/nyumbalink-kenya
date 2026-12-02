@@ -122,5 +122,5 @@ Development work may continue. Do not merge PR #1, change production Supabase, c
 - Move Me Home queue counts refresh on initial admin load, when the existing realtime subscriptions reload the admin workspace, and every 45 seconds while an admin is signed in. This is periodic/realtime-assisted polling, not a push notification guarantee.
 - Corrected contributor earnings totals: rejected commissions are excluded from eligible earnings and shown separately as rejected/not payable.
 - Re-ran syntax compilation against the inline module scripts in both `index.html` and `move-me-home.html`; both parsed successfully.
-- Latest commit `044c765174b009735c5445e1ce003b169d6f647a` passed Cloudflare Pages deployment and Vercel preview feedback checks.
+- Latest commit `044c765508ead520c04bed24a3897d844038b8e5` passed Cloudflare Pages deployment and Vercel preview feedback checks.
 - Both the KAA NAMI homepage and Move Me Home preview returned HTTP 200 after the build. The Move Me Home page redirected to its canonical `/move-me-home` route.
