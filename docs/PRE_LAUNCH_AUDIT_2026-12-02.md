@@ -253,3 +253,14 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Confirmed the public view schema does not contain submitter ID or landlord/owner contact columns.
 - Transaction rolled back. No synthetic landlord application, role change, property listing or audit row was retained.
 - This validates database workflow and view shape, not browser form uploads or signed-in dashboard usability.
+
+
+## Community scout listing approval guard defect fixed — 2026-12-02
+
+- The first rollback-only community scout acceptance test exposed a real trigger conflict: `admin_set_property_status` attempted to set status=approved and the initial seven-day expiry together, while `guard_community_property_reconfirmation` rejected any simultaneous status change. The test failed before completion; its transaction was not retained.
+- Applied development migration `20261202141500_fix_community_listing_approval_guard` and committed the same migration to the integration branch.
+- The guard now permits only an administrator's pending → approved transition when assigning the initial expiry, and still checks owner permission, availability date, 5–10 photos, private owner contact and a maximum seven-day initial expiry.
+- Existing contributor reconfirmation remains limited to the original listing owner (or admin), keeps status and ownership unchanged, requires renewed permission, and cannot extend beyond seven days plus the small clock tolerance.
+- Re-ran the rollback-only community scout workflow after the fix. Assertions passed for contributor approval, five-photo listing submission, admin approval, sixth same-day submission blocked at the five/day limit, and owner reconfirmation extending expiry within seven days.
+- The test transaction was rolled back. No synthetic contributor application, profile role change, listings, private contacts or storage placeholder objects were retained.
+- This is database-level QA; actual browser photo uploads and signed-in contributor/admin interaction still require separate acceptance testing.
