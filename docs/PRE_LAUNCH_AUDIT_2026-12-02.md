@@ -325,3 +325,13 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 
 - Browser-preview smoke test after deployment: opened the public homepage login modal and confirmed the visible “Forgot password?” link; opened the Move Me Home login panel and confirmed its visible “Forgot password?” button. No email, password or form submission was used. The logged-out homepage browser output did not show the private admin workspace.
 - Cloudflare Pages and Vercel checks passed for the password-recovery code commit. The later documentation-only commit does not change the app code.
+
+
+## Move Me Home cancellation, refund and travel-cost compensation — rollback QA, 2026-12-02
+
+- Completed two synthetic cancellation journeys in the development database inside one transaction that was rolled back.
+- Pre-departure customer cancellation: verified KSh 10,000 payment, customer cancellation request, admin approval with zero deduction, full KSh 10,000 refund queued and marked paid using a synthetic reference. Assertions passed: booking cancelled, payment refunded and provider payout held.
+- Post-departure customer cancellation: verified KSh 10,000 payment, provider marked en route, provider-owned travel-cost receipt metadata added, customer cancellation request, admin approval with KSh 1,000 evidenced travel-cost deduction, KSh 9,000 refund queued and marked paid, and KSh 1,000 provider compensation queued and marked paid using synthetic references.
+- Assertions passed: post-departure payment status became partially_refunded, booking remained cancelled, provider payout remained held, and the compensation record stored the synthetic payout method/reference.
+- The transaction was rolled back. Follow-up counts confirmed zero synthetic provider, request, quote, cancellation, refund, compensation or placeholder storage rows remained. No real refund or compensation transfer occurred.
+- This validates database workflow/state transitions only. Actual payment-provider refunds and provider compensation transfers remain manual external operations and have not been tested.
