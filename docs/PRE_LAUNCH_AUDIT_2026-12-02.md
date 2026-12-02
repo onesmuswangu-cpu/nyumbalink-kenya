@@ -311,3 +311,13 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 
 
 - Follow-up source parity check: all 64 portable migration files were fetched back from the integration branch and compared byte-for-byte with their recorded SQL statements in the development migration history; all 64 matched. The remaining versioned file is the intentionally sanitised first-admin role-guard migration; its function body was checked against the current development function definition. This confirms source parity, not a clean-project replay.
+
+
+## Password recovery flow added — 2026-12-02
+
+- Added a “Forgot password?” entry point to the KAA NAMI sign-in flow and Move Me Home sign-in panel.
+- Both pages call Supabase Auth `resetPasswordForEmail` and direct the recovery link back to the current site origin.
+- The main KAA NAMI page now handles the Supabase `PASSWORD_RECOVERY` event, prompts for a new password and confirmation, calls `updateUser({ password })`, and returns the user to login.
+- Reset-email errors are handled in the UI; the success message does not reveal whether an email address is registered.
+- Development preview build checks passed for the initial implementation commit. The follow-up error-handling fix is committed separately and is awaiting its deployment check at the time of this note.
+- Not yet proven: actual email delivery, token exchange, password update in a real browser, and the Supabase Auth URL Configuration allowlist. The development preview origin must be allowlisted in Supabase Auth Redirect URLs; production origins must be added separately before launch. No password reset was sent to a real user during this work.
