@@ -355,3 +355,13 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Re-ran the rollback-only review workflow: a customer review before booking completion was blocked by RLS; after verified payment, provider completion evidence and customer confirmation, both customer-to-provider and provider-to-customer reviews were accepted; a participant report was submitted; admin moderation hid the reported review and resolved the report; the public rating summary correctly dropped to zero rows.
 - All assertions passed after the fix. Follow-up counts confirmed zero synthetic provider, reviews, reports, request or placeholder storage objects remained.
 - This validates database review and moderation state only; browser UX, abuse-report handling and actual customer/provider review content remain to be acceptance-tested.
+
+
+## Move Me Home provider-favour dispute resolution — rollback QA, 2026-12-02
+
+- Completed a separate synthetic dispute journey in the development project inside a transaction that was rolled back.
+- Created a verified individual provider, accepted quote and verified KSh 8,000 payment; provider advanced through en-route and in-progress, submitted after-unloading evidence, and the customer opened a dispute.
+- Admin resolved the dispute as `resolved_provider`.
+- Assertions passed: dispute status stored as resolved_provider, booking moved to completed, payment remained paid, payout status and payout record moved to ready, and no refund record was created.
+- Follow-up counts confirmed zero synthetic provider, dispute, request or placeholder storage rows remained.
+- No provider payout was transferred. This validates the database state transition only; actual payout settlement remains external and untested.
