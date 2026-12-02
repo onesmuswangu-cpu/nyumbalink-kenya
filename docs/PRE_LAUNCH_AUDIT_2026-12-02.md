@@ -109,3 +109,8 @@ Development work may continue. Do not merge PR #1, change production Supabase, c
 - The contributor earnings display was corrected so rejected commissions are excluded from total eligible earnings and shown separately as rejected/not payable. This prevents rejected amounts from being counted as earned or payable.
 - The integration preview continued to return HTTP 200 after the changes.
 - Confirmed the development data tables for rental requests, property submissions, tenant service payments, commissions, Move Me Home requests, bookings, payment records and payout records remain empty. All commission RLS test rows were rolled back.
+
+
+- Additional transaction-rolled-back RLS test: two synthetic customer house requests were inserted, then a signed-in customer could read exactly their own request and not the other customer's request. The transaction was rolled back.
+- Confirmed every public base table has RLS enabled and at least one RLS policy; no table was returned by the missing-RLS/no-policy check.
+- The latest documentation-only commit `ab5be417607169e2c72220387e611990985427a8` passed its Cloudflare Pages build check.
