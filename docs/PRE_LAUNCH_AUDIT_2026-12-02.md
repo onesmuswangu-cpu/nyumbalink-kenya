@@ -285,3 +285,15 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - The administrator could read the row for support/review.
 - The transaction was rolled back; no synthetic moving request or private location record remains.
 - Static policy review also confirmed the assigned provider's read condition requires a booking for that request, provider ownership, and verified paid payment status. The private-location table grants authenticated users SELECT/INSERT only; no authenticated UPDATE/DELETE grants were present.
+
+
+## Source and compliance review continuation — 2026-12-02
+
+- Rechecked both frontend entry files, `index.html` and `move-me-home.html`: each points only to the development Supabase project `kpprdsdurtsvdcwrlesi`; neither contains the production project reference, a service-role key literal, or a service-role secret-key pattern.
+- Updated `docs/KENYA_LAUNCH_COMPLIANCE_RESEARCH.md` against current primary sources:
+  - Estate Agents Act consolidated version dated 20 June 2025: the definition of practising includes bringing a prospective lessor and lessee together and payment for those acts; the community-contributor commission model needs an EARB/legal opinion.
+  - National Payment System Act consolidated version dated 4 November 2025: sections 11–12 are the current statutory starting point for third-party payments and PSP authorisation.
+  - CBK's September 2026 National Payment System Bill/Policy are labelled drafts, not treated as enacted law.
+  - ODPC's 2026 cross-border guidance treats foreign cloud hosting as a cross-border transfer, classifies property details as sensitive personal data, and describes explicit consent plus appropriate safeguards for cross-border transfer of sensitive data. It also clarifies that localisation is tied to specified strategic-state-interest processing, not a blanket rule for all private-sector data.
+  - Consumer Protection Act section 17(4) and (6) make the detailed internet/remote agreement provisions subject to a prescribed monetary threshold. This research did not confirm an enacted instrument setting that threshold; the checklist now flags this for counsel instead of implying those provisions necessarily apply to every low-value transaction.
+- These are legal issue-spotting updates, not legal advice or professional sign-off. Production remains untouched.
