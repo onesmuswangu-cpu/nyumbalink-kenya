@@ -168,3 +168,16 @@ This workflow has been reviewed statically and the migration/schema verified. A 
 
 - A transaction-rolled-back negative authorization test confirmed an ordinary customer cannot call the new dispute-refund resolution RPC; it returned the expected admin-only denial.
 - Latest commit `f933cb0505f7a8fcb1c4e9cbf15bdbbed11dc4ad` passed both Cloudflare Pages and Vercel preview checks. The homepage and Move Me Home preview both returned HTTP 200.
+
+
+## SECURITY DEFINER review — 2026-12-02
+
+Reviewed all 16 functions currently flagged by the Supabase authenticated-SECURITY-DEFINER linter:
+- All 16 have an explicitly empty `search_path`.
+- All 16 deny EXECUTE to `anon`.
+- All 16 remain executable by `authenticated` because the signed-in application needs these RPCs.
+- The six admin mutation/payment RPCs explicitly check the caller with `is_admin()` before changing protected records.
+- The customer/contributor RPCs use `auth.uid()` and enforce customer ownership, approved-contributor status, or claim ownership as appropriate.
+- Separate negative authorization tests confirmed ordinary customers are rejected by the six admin rental/commission/payment functions, contributor-only request listing/claiming, and the new Move Me Home dispute-refund admin RPC.
+
+The linter still reports 16 warnings because it flags any authenticated-executable SECURITY DEFINER function, even when this is intentional and guarded. These are documented residual warnings, not marked as fixed or suppressed. Leaked-password protection remains disabled and still needs to be enabled in the Supabase Auth dashboard.
