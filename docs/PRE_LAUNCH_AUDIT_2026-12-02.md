@@ -297,3 +297,14 @@ The linter still reports 16 warnings because it flags any authenticated-executab
   - ODPC's 2026 cross-border guidance treats foreign cloud hosting as a cross-border transfer, classifies property details as sensitive personal data, and describes explicit consent plus appropriate safeguards for cross-border transfer of sensitive data. It also clarifies that localisation is tied to specified strategic-state-interest processing, not a blanket rule for all private-sector data.
   - Consumer Protection Act section 17(4) and (6) make the detailed internet/remote agreement provisions subject to a prescribed monetary threshold. This research did not confirm an enacted instrument setting that threshold; the checklist now flags this for counsel instead of implying those provisions necessarily apply to every low-value transaction.
 - These are legal issue-spotting updates, not legal advice or professional sign-off. Production remains untouched.
+
+
+## Supabase migration history reconciled to source control — 2026-12-02
+
+- Read the applied migration records from the isolated development project's `supabase_migrations.schema_migrations` table.
+- Restored all 65 applied migration versions as ordered SQL files under `supabase/migrations/`; a path/version comparison returned 65 files for 65 database migration versions, with zero missing versions and zero extra versioned SQL files.
+- Corrected two migration filenames that previously used a timestamp different from the recorded applied version; updated the existing payout migration to match the recorded SQL.
+- Sanitised the one-time first-admin bootstrap migration: the versioned migration now preserves only the portable profile-role guard function and does not attempt to promote a user during a fresh schema replay.
+- Added `supabase/manual/dev_first_admin_bootstrap.sql` for a future isolated development project. It requires an explicit confirmed Auth-user UUID, refuses to run if an admin already exists, and is not part of automatic migrations.
+- Added `supabase/migrations/README.md` documenting ordering, bootstrap separation and production safety.
+- No migration was re-applied to the current development project during this source reconciliation. A full replay on a second clean disposable Supabase project remains untested; no second project was provisioned.
