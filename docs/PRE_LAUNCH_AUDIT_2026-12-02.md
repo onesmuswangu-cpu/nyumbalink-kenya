@@ -321,3 +321,7 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Reset-email errors are handled in the UI; the success message does not reveal whether an email address is registered.
 - Development preview build checks passed for the initial implementation commit. The follow-up error-handling fix is committed separately and is awaiting its deployment check at the time of this note.
 - Not yet proven: actual email delivery, token exchange, password update in a real browser, and the Supabase Auth URL Configuration allowlist. The development preview origin must be allowlisted in Supabase Auth Redirect URLs; production origins must be added separately before launch. No password reset was sent to a real user during this work.
+
+
+- Browser-preview smoke test after deployment: opened the public homepage login modal and confirmed the visible “Forgot password?” link; opened the Move Me Home login panel and confirmed its visible “Forgot password?” button. No email, password or form submission was used. The logged-out homepage browser output did not show the private admin workspace.
+- Cloudflare Pages and Vercel checks passed for the password-recovery code commit. The later documentation-only commit does not change the app code.
