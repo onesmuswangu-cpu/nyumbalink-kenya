@@ -1,0 +1,81 @@
+# KAA NAMI — development audit and pre-launch status
+
+Audit date: 2026-12-02  
+Scope: development Supabase project, GitHub integration branch, Cloudflare Pages integration preview, rental marketplace and Move Me Home.  
+Production scope: read-only / untouched. No merge, production deployment, live payment activation or public launch was performed.
+
+## Verified in this audit
+
+### Hosting and mobile public pages
+- Integration branch: `integration/profile-gateway-2026-12-01`.
+- Draft PR #1 remains open, draft and unmerged.
+- Latest recorded Cloudflare Pages deployment for commit `da47d09` succeeded.
+- Branch preview returned HTTP 200.
+- Public homepage inspected in a mobile browser at 375 × 812 px: five profile choices were visible; no horizontal overflow or browser console/page errors were reported.
+- Move Me Home page returned HTTP 200 and its public content was readable.
+- These checks cover the public pages only, not authenticated dashboards.
+
+### Development database and access controls
+- Development Supabase project is active and healthy.
+- All 34 public tables have Row Level Security enabled.
+- Five Storage buckets are private: property media, property video, Move Me Home request photos, job evidence and provider-private documents.
+- Public property browsing uses the safe `available_properties` view. The view exposes public listing fields, not landlord/private contact fields.
+- The frontend source uses the development Supabase project and a publishable key; no service-role or secret key literal was found in the inspected main-page source.
+- Authenticated table grants are narrower than broad table-level write access on sensitive rental financial tables. Commission records are SELECT-only for authenticated users, scoped by RLS to the contributor or admin.
+- Critical security, performance and health issue queries returned no critical findings and no performance/health warnings at audit time.
+
+### Rental introduction and contributor commission
+- Tenant introduction fee is constrained to KSh 2,000 and currency KES.
+- A verified paid introduction creates one contributor commission using the 30% rule (KSh 600 from KSh 2,000); the service-payment ID is unique.
+- Contributor commissions are visible only to their contributor and administrators under RLS.
+- Contributor earnings history and admin commission review/payout controls are present in the integration-branch source.
+- Added commission state-integrity checks: positive amount, valid status, 0–100 commission rate, review metadata for reviewed states, and payout metadata/reference for paid states.
+- A negative database test confirmed a commission cannot be marked paid without payout metadata; the test row was removed and the commission table remained empty.
+- Non-admin negative checks against the new admin commission-review and payout RPCs completed without an authorization bypass.
+- The UI payment gate remains `PAYMENT_CHANNEL_CONFIGURED=false`. No Paybill/Till, Daraja callback or payment gateway is configured. No real payment can be collected through this preview.
+
+### Security Advisor
+- Current Supabase security warnings: 16 authenticated-executable SECURITY DEFINER functions and one disabled leaked-password-protection setting.
+- The 16 functions are not anonymous endpoints: the audit confirmed `anon` does not have EXECUTE on them, and their function search paths are fixed to empty.
+- Admin operations include an `is_admin()` check. Customer and contributor RPCs check `auth.uid()` and the relevant request/claim ownership or approved-contributor state.
+- These warnings still require a final security decision and documented review. Do not blanket-revoke EXECUTE because the application relies on authenticated RPCs.
+- Leaked-password protection remains disabled. Supabase documentation states the feature is available on Pro and above and is enabled in Auth settings; it was not changed in this audit.
+
+### Move Me Home safeguards present in schema/source
+- Provider applications, private verification documents, vehicles, quotes, bookings, chat, evidence, cancellation requests, disputes, refunds and payout records are represented in the development schema.
+- Booking insert validation derives financial values from the provider's stored quote, sets payment to pending, booking to awaiting payment and payout to not ready.
+- Provider completion requires provider-owned after-unloading evidence; customer completion requires payment verification and can open a dispute instead of releasing payout.
+- Payout records are admin-controlled; payout identity and amount fields are immutable; paid status requires a payout method, reference and timestamp.
+- A database trigger synchronizes booking payout status only after an eligible completed and paid booking is marked paid out.
+- The public Move Me Home page states that payment is not enabled until the official KAA NAMI payment channel is configured and tested.
+
+## Not yet proven / launch blockers
+
+### Real account and workflow testing
+- Development profiles currently comprise one admin and two customer accounts; there are no approved contributor or landlord profiles.
+- The main rental tables and Move Me Home booking/payment/payout tables contain no test records.
+- Therefore the authenticated renter, contributor, landlord, admin, individual-provider and company-provider workflows have not passed full end-to-end testing.
+- Estate-agent and investor screens remain interest/coming-soon experiences, not configured operational dashboards.
+- No real Auth signup/confirmation, password recovery, cross-account RLS, property upload, private document upload, signed URL, booking chat, status update, cancellation, refund, dispute or payout transfer test was completed in this audit.
+- Notification badges for seven admin queues are present in code (including contributor commissions); they refresh after admin access, on manual refresh and every 45 seconds. Runtime badge counts still need a signed-in admin test.
+
+### Payment and operations
+- Rental service payment remains a manual reference-verification design, with no live collection integration.
+- Move Me Home has no payment-provider integration, signed webhook/callback verification or live settlement.
+- Refund and provider payout transfers are not automated; records and admin controls are not proof that money has moved.
+- Do not collect real customer money or enable either payment flow until a CBK-authorised PSP and lawful marketplace settlement arrangement are confirmed in writing.
+
+### Legal, privacy and business readiness
+- Kenyan legal drafts are explicitly marked for advocate and data-protection review; they are not approved public terms.
+- Obtain written advice on EARB registration and whether the paid rental-introduction/community-scout model requires registration or a registered estate-agent partner.
+- Confirm ODPC registration obligations, DPIA screening, privacy notice, retention/deletion schedule, processor agreements and cross-border transfer safeguards.
+- Obtain written confirmation from a CBK-authorised payment provider and Kenyan payments lawyer for collection, provider settlement, refunds and reconciliation.
+- Have an insurance broker and lawyer review goods-in-transit, motor, worker and platform liability cover and the uninsured-provider disclosure.
+- Complete KRA/tax, invoicing, company registration and consumer-protection review.
+- Confirm official customer-support contact details and the registered legal entity details before publication.
+
+## Release decision
+
+**NOT READY FOR PUBLIC LAUNCH.**
+
+Development work may continue. Do not merge PR #1, change production Supabase, connect production hosting, activate live payments or launch publicly without the user's separate explicit approval after the final readiness report.
