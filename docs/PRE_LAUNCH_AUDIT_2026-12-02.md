@@ -164,3 +164,7 @@ Development migration `20261202130000_move_dispute_refund_queue` fixes this:
 - Confirmed both website scripts still pass syntax compilation after the UI change.
 
 This workflow has been reviewed statically and the migration/schema verified. A full synthetic Move Me Home payment/dispute browser journey has not yet been completed; no real payment/refund was made.
+
+
+- A transaction-rolled-back negative authorization test confirmed an ordinary customer cannot call the new dispute-refund resolution RPC; it returned the expected admin-only denial.
+- Latest commit `f933cb0505f7a8fcb1c4e9cbf15bdbbed11dc4ad` passed both Cloudflare Pages and Vercel preview checks. The homepage and Move Me Home preview both returned HTTP 200.
