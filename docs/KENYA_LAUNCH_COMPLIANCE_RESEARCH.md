@@ -6,7 +6,7 @@
 
 ## 1. Estate agency registration — critical issue for the rental marketplace
 
-The Estate Agents Registration Board (EARB) states that persons who, by way of business, negotiate for or otherwise act in relation to selling, purchasing or letting land/buildings must be registered and hold a current annual practising certificate. The Estate Agents Act (Cap. 533), section 18, restricts individuals, partnerships and bodies corporate from practising as estate agents unless the relevant people are registered. Section 19 provides for an indemnity bond or policy of insurance.
+The current consolidated Estate Agents Act (Cap. 533), dated 20 June 2025, defines “practice as an estate agent” to include bringing together (or taking steps to bring together) a prospective lessor and lessee, as well as negotiating letting terms as an intermediary. The Act also treats a person as practising where payment is received for those acts, including acts done by an employee or someone acting on their behalf. Section 18 restricts individuals, partnerships and bodies corporate from practising unless the relevant practising individuals/partners/directors are registered; section 19 requires an EARB-approved indemnity bond or insurance policy. The statutory definition makes paid lead-generation and renter/landlord matching a material regulatory risk even where a contributor does not negotiate the rent.
 
 KAA NAMI's rental introduction workflow, house leads, landlord/renter matching and success-based commission may fall within regulated estate agency activity. Calling participants “community scouts”, “contributors” or “house hunters” does not by itself make the activity exempt. The legal classification depends on what they actually do, how they are paid, and how KAA NAMI operates.
 
@@ -25,7 +25,7 @@ KAA NAMI may process National ID images, names, phone numbers, exact pickup/dest
 
 The Data Protection Act, 2019 section 18 requires controller/processor registration subject to the registration regulations. ODPC's current FAQ describes the small-entity exemption as requiring **both** annual turnover below KSh 5 million and fewer than 10 employees, and lists property management (including selling land) and transport services firms among categories not exempt from mandatory registration. KAA NAMI should obtain an ODPC/legal determination of its correct category and register where required.
 
-The Act's principles require lawful, fair and transparent processing, purpose limitation, data minimisation, accuracy, retention limitation and safeguards. Before collecting IDs or live customer information:
+The Act's principles require lawful, fair and transparent processing, purpose limitation, data minimisation, accuracy, retention limitation and safeguards. ODPC's current FAQ and 2026 cross-border guidance classify property details as sensitive personal data, requiring heightened safeguards. Cross-border transfer of sensitive personal data requires explicit consent and confirmation of appropriate safeguards under section 49(1). Before collecting IDs, property details or live customer information:
 - Publish a clear privacy notice and provider data-processing notice.
 - Identify the lawful basis and specific purpose for each field/document.
 - Collect only documents actually needed; avoid unnecessary copies and restrict access.
@@ -37,11 +37,11 @@ The Act's principles require lawful, fair and transparent processing, purpose li
 
 ### Cross-border hosting
 
-The separate development Supabase project is in the EU (eu-west-1). No production customer data has been copied there. Before placing real Kenyan personal data in a foreign region or with an overseas processor, obtain advice on sections 48–49 of the Act and the Data Protection (General) Regulations, including appropriate safeguards, legal basis, contracts and data-subject notice/consent where applicable. Choose the production hosting region only after that review.
+The separate development Supabase project is in the EU (eu-west-1). No production customer data has been copied there. ODPC's 2026 Guidance Notes confirm that cloud hosting outside Kenya is a cross-border transfer. They also clarify that the Data Protection Act's localisation rule is not a blanket requirement for all private-sector data: section 50 and regulation 26 apply to specified strategic-state-interest processing (such as civil registration, elections, public-finance systems, protected computer systems, basic education and primary/secondary healthcare). KAA NAMI must still assess whether any system or dataset falls within those categories or designated critical infrastructure. Before placing real Kenyan personal data in a foreign region or with an overseas processor, obtain advice on sections 48–50 of the Act and regulations 40–48 of the General Regulations; document the transfer basis, destination, safeguards, processor/sub-processor contracts, audit rights, onward-transfer restrictions and retention/deletion. For sensitive personal data transferred abroad, obtain the explicit consent and appropriate-safeguards confirmation required by section 49(1). The production hosting region has not been verified in this audit; do not copy live customer data into the development EU project.
 
 ## 3. Consumer protection and online agreements
 
-The Consumer Protection Act, 2012 includes requirements for internet agreements (sections 31–33) and remote agreements (sections 36–38). These include pre-contract disclosure, an express opportunity to accept or decline and correct errors, and delivery of a copy of the agreement. The Act provides cancellation rights in specified cases where disclosure/agreement requirements are not met.
+The Consumer Protection Act, 2012 distinguishes internet agreements (text-based internet communications) from remote agreements (the parties are not present together). Important threshold caveat: section 17(4) applies sections 31–33 to an internet agreement only where the consumer's total potential payment obligation, excluding borrowing costs, exceeds a prescribed amount; section 17(6) applies sections 36–38 to remote agreements on the same prescribed-amount basis. This research did not identify an enacted primary-source instrument specifying that monetary threshold. A Kenyan advocate should confirm whether a threshold has been prescribed and how it applies to the KSh 2,000 rental introduction fee and moving quotations. Do not assume the detailed cancellation provisions automatically apply to every low-value transaction. As a prudent product standard, KAA NAMI should nevertheless provide clear pre-contract disclosures, an express accept/decline and error-correction step, and a durable written copy of the agreed service/quote and terms. The Act provides cancellation rights in specified cases where applicable disclosure/agreement requirements are not met.
 
 Before a tenant or moving customer pays, show and retain:
 - The supplier/provider identity and the exact service being booked.
@@ -56,11 +56,11 @@ Deliver a durable booking/quote/terms copy to the customer. The agreed cancellat
 
 ## 4. Payment collection and provider payouts — critical regulatory issue
 
-The National Payment System Act, 2011 sections 11–13 regulates regular acceptance of money or payment instructions for paying another person and the authorisation of payment service providers. KAA NAMI's proposed Move Me Home flow — collecting the full customer price and later remitting 80% to the provider — raises a payment-services/third-party-payment question that must be answered by a Kenyan payments lawyer and the selected provider.
+The current consolidated National Payment System Act (Cap. 491A), dated 4 November 2025, section 11 addresses regular acceptance of money or payment instructions for making payment on another person's behalf and lists the permitted categories of recipient; section 12 prohibits conducting payment-service-provider business without authorisation. KAA NAMI's proposed Move Me Home flow — collecting the full customer price and later remitting 80% to the provider — therefore raises a material third-party-payment/payment-services question that must be answered in writing by a Kenyan payments lawyer and the selected authorised provider. This is a legal classification question, not a conclusion that KAA NAMI necessarily requires its own PSP licence.
 
 **Recommended direction:** use a CBK-authorised payment service provider that explicitly supports the marketplace/merchant collection and provider settlement arrangement. Have the licensed provider handle the regulated collection/settlement flow and confirm whether split settlement, delayed settlement, refunds and provider payouts are supported. Do not hold customer funds in an ordinary KAA NAMI account or describe the service as escrow without legal advice.
 
-The CBK's Directory of Authorized Payment Service Providers (10 August 2026) includes providers authorised for merchant payment processing, including Safaricom PLC and other payment processors. Verify the current CBK directory and each provider's approved service scope and written marketplace/payout capability before selecting one. A Daraja API account or a merchant shortcode alone does not establish that KAA NAMI may operate as a payment service provider.
+The CBK's Directory of Authorized Payment Service Providers (10 August 2026) includes providers authorised for merchant payment processing, including Safaricom PLC and other processors. Verify the latest directory and each provider's approved service scope and written marketplace/payout capability before selecting one. A Daraja API account or a merchant shortcode alone does not establish that KAA NAMI may operate as a payment service provider. CBK published a Draft National Payment System Policy and Draft National Payment System Bill on 21 September 2026; the CBK page labels them as drafts and public-participation material. They are not treated as enacted law in this checklist as at 2 December 2026; monitor the legislative status before launch.
 
 The development application currently records payment references and payout records for testing only. It does not collect real money or initiate M-Pesa/bank transfers. Keep payment UI disabled until the merchant account, licensed provider, signed callbacks/webhooks, idempotency, reconciliation, refunds and payout controls are implemented and tested.
 
@@ -95,7 +95,8 @@ Before public launch, confirm:
 
 ## Primary sources
 
-- [Estate Agents Act (Cap. 533), sections 18–19 — EARB-hosted Act PDF](https://www.estateagentsboard.or.ke/Estate%20Agents%20Act%2017%20of1984.pdf)
+- [Estate Agents Act (Cap. 533), current consolidated version dated 20 June 2025 — Kenya Law](https://kenyalaw.org/akn/ke/act/1984/17/eng@2025-06-20)
+- [EARB-hosted Estate Agents Act PDF](https://www.estateagentsboard.or.ke/Estate%20Agents%20Act%2017%20of1984.pdf)
 - [EARB public notice to consumers of estate-agent services](https://estateagentsboard.or.ke/public-notice-consumers-of-estate-agents-services/)
 - [EARB public notice on unregistered agents](https://estateagentsboard.or.ke/public-notice-unregistered-agents/)
 - [Data Protection Act, 2019 — Kenya Law](https://kenyalaw.org/akn/ke/act/2019/24/)
@@ -104,6 +105,8 @@ Before public launch, confirm:
 - [ODPC Data Protection (Registration of Data Controllers and Data Processors) Regulations, 2021](https://www.odpc.go.ke/wp-content/uploads/2024/03/THE-DATA-PROTECTION-REGISTRATION-OF-DATA-CONTROLLERS-AND-DATA-PROCESSORS-REGULATIONS-2021.pdf)
 - [ODPC Guidance Notes for Cross-border Data Transfers (2026)](https://odpc.go.ke/wp-content/uploads/2026/09/ODPC-%E2%80%93-Guidance-Notes-for-Cross-border-Data-Transfers.pdf)
 - [Consumer Protection Act, 2012 — Kenya Law](https://kenyalaw.org/akn/ke/act/2012/46/eng%402022-12-31)
+- [National Payment System Act (Cap. 491A), current consolidated version dated 4 November 2025 — Kenya Law](https://kenyalaw.org/akn/ke/act/2011/39/eng@2025-11-04)
+- [CBK draft National Payment System Policy and Draft Bill, 21 September 2026](https://www.centralbank.go.ke/2026/09/21/draft-national-payment-system-policy-and-national-payment-system-bill-2026/)
 - [National Payment System Act, 2011 — CBK PDF](https://www.centralbank.go.ke/wp-content/uploads/2016/08/NATIONAL-PAYMENT-SYSTEM-ACT-No-39-of-2011-21.pdf)
 - [CBK Directory of Authorized Payment Service Providers — 10 August 2026](https://www.centralbank.go.ke/wp-content/uploads/2026/09/Directory-of-Authorized-Payment-Service-Providers-August-10-2026.pdf)
 - [Safaricom Daraja Developer Portal](https://developer.safaricom.co.ke/)
