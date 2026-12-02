@@ -205,3 +205,12 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Reviewed all six Move Me Home SECURITY DEFINER trigger/helper functions. Each has an explicitly empty `search_path`; payout-paid synchronization explicitly requires an authenticated administrator. These are not the 16 RPC linter warnings listed above.
 - Verified that every table used by the Move Me Home admin notification queue exists in the development schema. Queue counts are computed for pending provider applications, payment verification, disputes, payout records, vehicle checks, customer confirmations, staff verification, reported reviews, cancellations, refunds and provider compensation.
 - This was a schema, grants and policy review, not a substitute for signed-in browser testing or an independent penetration test. No production database was queried or modified.
+
+
+## Move Me Home dispute-refund lifecycle test — 2026-12-02
+
+- Completed a controlled synthetic database journey in the development project, entirely inside a transaction that was rolled back: created a synthetic provider; verified placeholder private-ID and vehicle-document storage objects; completed provider and vehicle verification; submitted a quotation; accepted it as the customer; inserted a payment record and verified it as admin; opened a customer dispute; and resolved it using `refund_required`.
+- Assertions passed: dispute resolution created one pending refund for the full KSh 10,000 paid amount, the booking remained `disputed`, and provider payout remained `held`.
+- The first attempt was correctly blocked by the provider-document guard because no private National ID object existed. The successful controlled test used transaction-only placeholder storage metadata and did not upload or retain document bytes.
+- Verified after rollback that the synthetic provider, request, quote, dispute, refund and both placeholder storage objects all had zero remaining rows. No real customer, payment, refund or provider data was changed.
+- This closes the database-level dispute-refund queue test, but does not prove the real payment-provider transfer or complete signed-in browser workflow. The refund still requires an authorised external transfer and actual reference entry by an administrator.
