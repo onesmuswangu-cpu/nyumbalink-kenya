@@ -199,7 +199,7 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 
 ## Move Me Home access-control review — 2026-12-02 (continued)
 
-- Reviewed the 22 Move Me Home public tables: row-level security is enabled on every table.
+- Reviewed the 23 Move Me Home public tables: row-level security is enabled on every table.
 - Checked table grants for all `move_*` tables: no `anon` table grants were present; authenticated grants are limited to the operations defined for each table and remain subject to RLS.
 - Reviewed the Move Me Home policies for booking participants, providers, staff, payment verification, disputes, evidence, refunds, payout accounts and payout records. Policies consistently scope participant reads/writes through the signed-in user, provider ownership or `is_admin()`; admin-only mutations are guarded.
 - Reviewed all six Move Me Home SECURITY DEFINER trigger/helper functions. Each has an explicitly empty `search_path`; payout-paid synchronization explicitly requires an authenticated administrator. These are not the 16 RPC linter warnings listed above.
