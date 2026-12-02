@@ -545,10 +545,15 @@ function openAuth(mode='signup',profileKey=null){
     const email=$('email').value.trim();
     if(!email){notice('authNotice','Enter your email address first.',true);$('email').focus();return;}
     const link=$('forgotPassword');link.textContent='Sending…';link.style.pointerEvents='none';
-    const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/'});
-    if(error){notice('authNotice',error.message||'Could not send the reset email. Please try again.',true);link.textContent='Forgot password?';link.style.pointerEvents='';return;}
-    notice('authNotice','If an account exists for that email, a password reset link has been sent. Open it on this device to choose a new password.');
-    link.textContent='Email sent';
+    try{
+      const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/'});
+      if(error)throw error;
+      notice('authNotice','If an account exists for that email, a password reset link has been sent. Open it on this device to choose a new password.');
+      link.textContent='Email sent';
+    }catch(err){
+      notice('authNotice',err.message||'Could not send the reset email. Please try again.',true);
+      link.textContent='Forgot password?';link.style.pointerEvents='';
+    }
   };
 }
 $('loginBtn').onclick=()=>{selectedProfile=null;openAuth('login')};
