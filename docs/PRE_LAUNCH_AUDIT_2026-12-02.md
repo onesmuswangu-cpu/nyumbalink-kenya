@@ -181,3 +181,17 @@ Reviewed all 16 functions currently flagged by the Supabase authenticated-SECURI
 - Separate negative authorization tests confirmed ordinary customers are rejected by the six admin rental/commission/payment functions, contributor-only request listing/claiming, and the new Move Me Home dispute-refund admin RPC.
 
 The linter still reports 16 warnings because it flags any authenticated-executable SECURITY DEFINER function, even when this is intentional and guarded. These are documented residual warnings, not marked as fixed or suppressed. Leaked-password protection remains disabled and still needs to be enabled in the Supabase Auth dashboard.
+
+
+## Additional pre-launch checks — 2026-12-02 (continued)
+
+- Added the Move Me Home admin-tab notification badge and a queue summary for pending provider applications, payment verification, disputes, payouts, vehicle checks, customer confirmations, staff verification, reported reviews, cancellations, refunds and provider compensation.
+- Move Me Home queue counts refresh on initial admin load, through existing realtime-assisted reloads, and every 45 seconds while an admin is signed in. This is not a push-notification guarantee.
+- Contributor earnings totals now exclude rejected commissions from payable/eligible totals and show rejected items separately.
+- Rechecked the integration branch source: the renter, contributor, landlord, estate-agent and investor profile entry points are present; contributor commission management and earnings strings are present; admin notification refresh code is present.
+- The latest documentation commit `788cfc978fb0a1d26de5dc46ce90ddf8d2d53c72` passed its Cloudflare Pages build check and Vercel preview feedback check. The branch preview remains a preview only; no production deployment or merge was performed.
+- Read-only page extraction of the homepage and Move Me Home route returned their expected service summaries. A full signed-in/mobile browser acceptance test was not completed: the hosted browser automation environment did not provide its Playwright module and a natural-language inspection attempt timed out. No user credentials were supplied or used.
+- Confirmed all seven Move Me Home transactional tables queried for QA remain empty in the development project: requests, providers, bookings, payment records, disputes, refund records and payout records. No synthetic Move Me Home transaction was left behind.
+- The new dispute-origin refund queue migration is present in the development migration history. It has been statically reviewed and its admin-only authorization was negatively tested, but its full payment-to-dispute-to-refund-to-payout lifecycle still needs a controlled end-to-end acceptance test.
+- Supabase security review still reports the same 16 authenticated-executable SECURITY DEFINER warnings and leaked-password protection disabled. Do not treat either item as cleared. The password-protection setting requires an authorised Supabase Auth dashboard action.
+- Production remains untouched. The integration pull request remains open and unmerged.
