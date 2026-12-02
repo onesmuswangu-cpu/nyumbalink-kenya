@@ -124,3 +124,27 @@ Development work may continue. Do not merge PR #1, change production Supabase, c
 - Re-ran syntax compilation against the inline module scripts in both `index.html` and `move-me-home.html`; both parsed successfully.
 - Latest commit `044c765508ead520c04bed24a3897d844038b8e5` passed Cloudflare Pages deployment and Vercel preview feedback checks.
 - Both the KAA NAMI homepage and Move Me Home preview returned HTTP 200 after the build. The Move Me Home page redirected to its canonical `/move-me-home` route.
+
+
+## Rental introduction and contributor workflow — rollback QA, 2026-12-02
+
+A synthetic end-to-end database workflow was executed inside a transaction and rolled back:
+
+1. Admin-approved a test contributor application.
+2. Contributor claimed a test renter request and submitted a lead with permission confirmation.
+3. Admin verified the lead.
+4. Renter accepted the introduction and submitted a synthetic payment reference.
+5. Admin verified the KSh 2,000 tenant service payment.
+6. The payment trigger created exactly one KSh 600 pending contributor commission (30%).
+7. Admin approved the commission and marked it paid with a unique test payout reference.
+8. The renter's paid-introduction RPC returned the landlord contact row.
+
+The final in-transaction assertions passed: payment paid, lead completed, commission KSh 600 and paid, and one contact row returned to the owning renter. No payment was made and the transaction was rolled back.
+
+A separate rollback test confirmed the contributor can claim three active requests, the fourth is rejected with the three-request limit, releasing one claim allows another request to be claimed, and the contributor remains at three active claims.
+
+A repeated negative authorization test as an ordinary customer confirmed all six administrator RPCs reject the caller with an access-required error. Non-contributor access to contributor-only request listing/claiming was also rejected. Wrong-customer paid-contact lookup returned zero rows.
+
+### Test caveats
+
+These were database transaction tests using synthetic records and a development admin context, not browser-based acceptance tests or actual payment-provider settlement. The first attempt at the contact-release assertion did not pass; a corrected, instrumented repeat passed and returned exactly one contact row. The corrected result is the valid test evidence.
