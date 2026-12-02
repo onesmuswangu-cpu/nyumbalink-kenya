@@ -1,0 +1,17 @@
+revoke all on function public.handle_new_user() from public,anon,authenticated;
+revoke all on function public.prevent_profile_role_change() from public,anon,authenticated;
+revoke all on function public.create_contributor_commission() from public,anon,authenticated;
+revoke all on function public.is_admin() from public,anon;
+grant execute on function public.is_admin() to authenticated;
+create index if not exists commissions_contributor_id_idx on public.commissions(contributor_id);
+create index if not exists commissions_house_lead_id_idx on public.commissions(house_lead_id);
+create index if not exists commissions_approved_by_idx on public.commissions(approved_by);
+create index if not exists commissions_paid_by_idx on public.commissions(paid_by);
+create index if not exists contributor_applications_reviewed_by_idx on public.contributor_applications(reviewed_by);
+create index if not exists house_leads_submitted_by_idx on public.house_leads(submitted_by);
+create index if not exists house_leads_reviewed_by_idx on public.house_leads(reviewed_by);
+create index if not exists house_requests_customer_id_idx on public.house_requests(customer_id);
+create index if not exists landlord_applications_reviewed_by_idx on public.landlord_applications(reviewed_by);
+create index if not exists role_change_audit_actor_admin_id_idx on public.role_change_audit(actor_admin_id);
+create index if not exists role_change_audit_target_user_id_idx on public.role_change_audit(target_user_id);
+create index if not exists tenant_service_payments_verified_by_idx on public.tenant_service_payments(verified_by);
