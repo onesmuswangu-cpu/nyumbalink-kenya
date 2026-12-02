@@ -115,10 +115,10 @@ Kenyan law is intended to govern, subject to mandatory consumer, data-protection
 Depending on the service, KAA NAMI may process:
 - Account name, email, phone number and role.
 - Rental preferences, budget and location.
-- Property details, landlord/authorised-agent contact and property photos/videos.
+- Property details (which ODPC guidance identifies as sensitive personal data), landlord/authorised-agent contact and property photos/videos.
 - Provider identity details and National ID verification documents.
 - Company registration documents, staff identity documents, driver licences, vehicle registration/logbook documents and insurance documents.
-- Pickup and destination addresses, belongings descriptions and moving photos.
+- Pickup and destination addresses, belongings descriptions and moving photos. Exact addresses are sensitive location/property details and must remain restricted to the customer, KAA NAMI staff with a need to know, and the assigned provider only at the approved booking stage.
 - Booking messages, call-support records where lawfully recorded, tracking events and customer complaints.
 - Payment references, payment status, payout preference and masked account reference.
 - Ratings, reviews, moderation reports, device/security logs and audit records.
@@ -141,7 +141,8 @@ The final notice must map each purpose to the lawful basis relied on under Kenya
 
 ## 4. Sharing and processors
 Personal data may be shared only as necessary with:
-- The other party to a confirmed booking, with access staged according to the booking/payment workflow.
+- Approved local rental contributors, limited to the minimum renter request details needed to find a suitable home; landlord private contacts remain restricted.
+- The other party to a confirmed booking, with access staged according to the booking/payment workflow. Exact Move Me Home addresses are not shown to providers before the approved booking/payment stage.
 - Licensed estate-agent partners where lawfully engaged.
 - Authorised payment providers and banks for payment/payout processing.
 - Hosting, database, storage, security, email, SMS and customer-support processors.
@@ -150,7 +151,7 @@ Personal data may be shared only as necessary with:
 A current vendor list and written processor agreements must be maintained.
 
 ## 5. International transfers
-Some development infrastructure is hosted in the EU. No production personal data has been copied to the development project. Before using overseas production hosting or processors, KAA NAMI must assess and document the lawful transfer basis, appropriate safeguards, contracts, onward transfers and data-subject information under the Data Protection Act and regulations.
+Some development infrastructure is hosted in the EU. No production personal data has been copied to the development project. Property details are treated as sensitive personal data in ODPC's 2026 guidance. Before transferring sensitive personal data outside Kenya, obtain and record the explicit consent and appropriate-safeguards confirmation required by section 49(1), alongside the applicable transfer basis, risk assessment, processor/sub-processor contracts, onward-transfer restrictions and data-subject information. Confirm the production hosting region before launch; do not assume the development EU region is suitable for production.
 
 ## 6. Security
 Planned safeguards include private storage for IDs and exact addresses, RLS, least-privilege access, signed time-limited document links, encryption in transit, audit logs, staff access controls, backups and incident response. These controls must be tested before live data is collected.
@@ -190,7 +191,8 @@ Publish the effective date, version history and official contact details. Give u
 - Confirm ODPC registration and DPIA requirements.
 - Confirm lawful basis for each ID/document and location field.
 - Set document retention/deletion periods.
-- Confirm cross-border hosting safeguards and processor contracts.
+- Confirm cross-border hosting safeguards, explicit consent for sensitive-data transfers and processor contracts.
+- Ask Kenyan counsel to confirm whether a monetary threshold has been prescribed for Consumer Protection Act section 17(4) and (6), and which internet/remote agreement provisions apply to KAA NAMI's fees and moving quotations.
 - Select CBK-authorised payment provider and confirm marketplace settlement.
 - Finalise cancellation/refund and dispute timelines with counsel and PSP.
 - Finalise insurance/liability terms with broker and lawyer.
