@@ -264,3 +264,14 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Re-ran the rollback-only community scout workflow after the fix. Assertions passed for contributor approval, five-photo listing submission, admin approval, sixth same-day submission blocked at the five/day limit, and owner reconfirmation extending expiry within seven days.
 - The test transaction was rolled back. No synthetic contributor application, profile role change, listings, private contacts or storage placeholder objects were retained.
 - This is database-level QA; actual browser photo uploads and signed-in contributor/admin interaction still require separate acceptance testing.
+
+
+## Post-fix security and deployment verification — 2026-12-02
+
+- Confirmed all 34 public base tables in the development project have RLS enabled (34/34; zero missing).
+- Re-ran Supabase Security Advisor: the same 16 intentional-but-linter-flagged authenticated SECURITY DEFINER RPCs and the disabled leaked-password-protection setting remain. No attempt was made to suppress or mislabel these findings.
+- Re-ran the Performance issue check: no warnings returned.
+- The community listing guard migration is present in development migration history.
+- Latest integration commit at this check, `3b4572c2fc98a6c54ce56180dbd62e9524277bc5`, passed Cloudflare Pages deployment and Vercel preview feedback checks. Cloudflare reported “Deployed successfully”; the branch preview is reachable at the integration URL.
+- Mobile-mode page extraction of both public routes returned the expected homepage and Move Me Home sections. The extraction includes hidden dashboard markup and cannot by itself establish rendered mobile layout or authenticated dashboard access. Signed-in browser acceptance testing remains open.
+- Production remains untouched; PR #1 remains draft and unmerged.
