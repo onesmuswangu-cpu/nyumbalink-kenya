@@ -258,7 +258,7 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 ## Community scout listing approval guard defect fixed — 2026-12-02
 
 - The first rollback-only community scout acceptance test exposed a real trigger conflict: `admin_set_property_status` attempted to set status=approved and the initial seven-day expiry together, while `guard_community_property_reconfirmation` rejected any simultaneous status change. The test failed before completion; its transaction was not retained.
-- Applied development migration `20261202141500_fix_community_listing_approval_guard` and committed the same migration to the integration branch.
+- Applied development migration `20261202111837_fix_community_listing_approval_guard` and committed the same migration to the integration branch.
 - The guard now permits only an administrator's pending → approved transition when assigning the initial expiry, and still checks owner permission, availability date, 5–10 photos, private owner contact and a maximum seven-day initial expiry.
 - Existing contributor reconfirmation remains limited to the original listing owner (or admin), keeps status and ownership unchanged, requires renewed permission, and cannot extend beyond seven days plus the small clock tolerance.
 - Re-ran the rollback-only community scout workflow after the fix. Assertions passed for contributor approval, five-photo listing submission, admin approval, sixth same-day submission blocked at the five/day limit, and owner reconfirmation extending expiry within seven days.
@@ -365,3 +365,11 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Assertions passed: dispute status stored as resolved_provider, booking moved to completed, payment remained paid, payout status and payout record moved to ready, and no refund record was created.
 - Follow-up counts confirmed zero synthetic provider, dispute, request or placeholder storage rows remained.
 - No provider payout was transferred. This validates the database state transition only; actual payout settlement remains external and untested.
+
+
+## Documentation reconciliation — 2026-12-02
+
+- Corrected the community-listing approval-guard migration reference above to the actual applied/source-controlled version `20261202111837_fix_community_listing_approval_guard`. An earlier note used an incorrect timestamp; the development migration history and integration-branch filename use `20261202111837`.
+- The separate QA pilot checklist has been reconciled with the later rollback-only Move Me Home tests. Those database tests passed; authenticated browser/mobile acceptance, private Storage upload/signed-URL tests, live PSP callbacks, real refunds and real payouts remain outstanding.
+- The current Security Advisor count remains 16 authenticated-executable SECURITY DEFINER warnings plus disabled leaked-password protection. The warnings remain visible and documented; they have not been suppressed.
+- This documentation update does not change application code, development database state, production hosting or production Supabase.
