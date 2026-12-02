@@ -302,7 +302,7 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 ## Supabase migration history reconciled to source control — 2026-12-02
 
 - Read the applied migration records from the isolated development project's `supabase_migrations.schema_migrations` table.
-- Restored all 65 applied migration versions as ordered SQL files under `supabase/migrations/`; a path/version comparison returned 65 files for 65 database migration versions, with zero missing versions and zero extra versioned SQL files.
+- Restored all 66 applied migration versions as ordered SQL files under `supabase/migrations/`; a path/version comparison returned 66 files for 66 database migration versions, with zero missing versions and zero extra versioned SQL files.
 - Corrected two migration filenames that previously used a timestamp different from the recorded applied version; updated the existing payout migration to match the recorded SQL.
 - Sanitised the one-time first-admin bootstrap migration: the versioned migration now preserves only the portable profile-role guard function and does not attempt to promote a user during a fresh schema replay.
 - Added `supabase/manual/dev_first_admin_bootstrap.sql` for a future isolated development project. It requires an explicit confirmed Auth-user UUID, refuses to run if an admin already exists, and is not part of automatic migrations.
@@ -310,7 +310,7 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - No migration was re-applied to the current development project during this source reconciliation. A full replay on a second clean disposable Supabase project remains untested; no second project was provisioned.
 
 
-- Follow-up source parity check: all 64 portable migration files were fetched back from the integration branch and compared byte-for-byte with their recorded SQL statements in the development migration history; all 64 matched. The remaining versioned file is the intentionally sanitised first-admin role-guard migration; its function body was checked against the current development function definition. This confirms source parity, not a clean-project replay.
+- Follow-up source parity check: all 65 portable migration files were fetched back from the integration branch and compared byte-for-byte with their recorded SQL statements in the development migration history; all 64 matched. The remaining versioned file is the intentionally sanitised first-admin role-guard migration; its function body was checked against the current development function definition. This confirms source parity, not a clean-project replay.
 
 
 ## Password recovery flow added — 2026-12-02
@@ -345,3 +345,13 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Switched to the authenticated company-owner role and inserted a booking staff assignment. The owner-scoped RLS policy accepted the assignment only for the same company, its booking and a verified team member.
 - Assertions passed. Follow-up counts confirmed zero synthetic company provider, staff, assignment, request or placeholder storage rows remained.
 - This validates database onboarding/assignment state only. Real document uploads, staff invitations/login accounts and staff mobile/browser workflows remain untested; staff members currently do not receive separate login accounts.
+
+
+## Move Me Home review moderation and rating summary — rollback QA, 2026-12-02
+
+- A synthetic review workflow exposed a defect when an administrator hid the last visible provider review: the rating-summary trigger attempted to insert a NULL average with a zero review count, violating the summary table's NOT NULL constraint and aborting moderation.
+- Applied development migration `20261202114101_fix_empty_move_provider_rating_summary` and committed the matching migration source file.
+- The trigger now recalculates visible reviews and deletes the provider rating-summary row when no visible reviews remain; otherwise it upserts the current average and count.
+- Re-ran the rollback-only review workflow: a customer review before booking completion was blocked by RLS; after verified payment, provider completion evidence and customer confirmation, both customer-to-provider and provider-to-customer reviews were accepted; a participant report was submitted; admin moderation hid the reported review and resolved the report; the public rating summary correctly dropped to zero rows.
+- All assertions passed after the fix. Follow-up counts confirmed zero synthetic provider, reviews, reports, request or placeholder storage objects remained.
+- This validates database review and moderation state only; browser UX, abuse-report handling and actual customer/provider review content remain to be acceptance-tested.
