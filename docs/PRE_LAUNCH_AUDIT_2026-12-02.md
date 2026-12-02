@@ -100,3 +100,12 @@ Development work may continue. Do not merge PR #1, change production Supabase, c
 - The above SQL checks are database-level tests, not full browser tests with separate authenticated accounts.
 - A second automated Playwright pass could not run because the hosted browser runtime did not have the Playwright module available. Do not count that attempt as a browser test.
 - Supabase leaked-password protection remains a dashboard Auth setting; it has not been enabled by this work.
+
+
+## Additional frontend and deployment checks — 2026-12-02
+
+- Compared all explicit frontend Supabase `.select(...)` field lists in `index.html` and `move-me-home.html` against the development database's `information_schema.columns`; no missing selected columns were found.
+- Verified the latest integration commit `fed2b30b167a9965d13604a5ed5ebd3d1bd83cf2` passed both the Cloudflare Pages check and Vercel Preview Comments check. The branch remains a draft PR and is not merged.
+- The contributor earnings display was corrected so rejected commissions are excluded from total eligible earnings and shown separately as rejected/not payable. This prevents rejected amounts from being counted as earned or payable.
+- The integration preview continued to return HTTP 200 after the changes.
+- Confirmed the development data tables for rental requests, property submissions, tenant service payments, commissions, Move Me Home requests, bookings, payment records and payout records remain empty. All commission RLS test rows were rolled back.
