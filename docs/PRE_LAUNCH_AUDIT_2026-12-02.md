@@ -275,3 +275,13 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Latest integration commit at this check, `3b4572c2fc98a6c54ce56180dbd62e9524277bc5`, passed Cloudflare Pages deployment and Vercel preview feedback checks. Cloudflare reported “Deployed successfully”; the branch preview is reachable at the integration URL.
 - Mobile-mode page extraction of both public routes returned the expected homepage and Move Me Home sections. The extraction includes hidden dashboard markup and cannot by itself establish rendered mobile layout or authenticated dashboard access. Signed-in browser acceptance testing remains open.
 - Production remains untouched; PR #1 remains draft and unmerged.
+
+
+## Move Me Home private address access test — rollback RLS QA, 2026-12-02
+
+- Ran a transaction-rolled-back test with a synthetic moving request and private pickup/destination address row, using the `authenticated` database role so RLS policies were enforced.
+- The signed-in customer could read exactly their own private address row.
+- An unrelated signed-in account (not the assigned provider) received zero rows before any paid booking.
+- The administrator could read the row for support/review.
+- The transaction was rolled back; no synthetic moving request or private location record remains.
+- Static policy review also confirmed the assigned provider's read condition requires a booking for that request, provider ownership, and verified paid payment status. The private-location table grants authenticated users SELECT/INSERT only; no authenticated UPDATE/DELETE grants were present.
