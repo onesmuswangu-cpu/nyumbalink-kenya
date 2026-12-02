@@ -310,7 +310,7 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - No migration was re-applied to the current development project during this source reconciliation. A full replay on a second clean disposable Supabase project remains untested; no second project was provisioned.
 
 
-- Follow-up source parity check: all 65 portable migration files were fetched back from the integration branch and compared byte-for-byte with their recorded SQL statements in the development migration history; all 64 matched. The remaining versioned file is the intentionally sanitised first-admin role-guard migration; its function body was checked against the current development function definition. This confirms source parity, not a clean-project replay.
+- Follow-up source parity check: all 65 portable migration files were fetched back from the integration branch and compared byte-for-byte with their recorded SQL statements in the development migration history; all 65 matched. The remaining versioned file is the intentionally sanitised first-admin role-guard migration; its function body was checked against the current development function definition. This confirms source parity, not a clean-project replay.
 
 
 ## Password recovery flow added — 2026-12-02
