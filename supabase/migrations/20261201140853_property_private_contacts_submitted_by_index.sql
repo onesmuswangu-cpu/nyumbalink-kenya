@@ -1,0 +1,1 @@
+create index if not exists property_private_contacts_submitted_by_idx on public.property_private_contacts(submitted_by);
