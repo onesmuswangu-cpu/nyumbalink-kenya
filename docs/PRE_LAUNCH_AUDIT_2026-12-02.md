@@ -148,3 +148,19 @@ A repeated negative authorization test as an ordinary customer confirmed all six
 ### Test caveats
 
 These were database transaction tests using synthetic records and a development admin context, not browser-based acceptance tests or actual payment-provider settlement. The first attempt at the contact-release assertion did not pass; a corrected, instrumented repeat passed and returned exactly one contact row. The corrected result is the valid test evidence.
+
+
+## Move Me Home dispute-refund gap closed — 2026-12-02
+
+A review of the dispute-resolution path found that choosing `refund_required` previously marked the dispute and held payout, but did not create a refund record for the admin refund queue. This meant the UI said a refund was required without actually queueing one.
+
+Development migration `20261202130000_move_dispute_refund_queue` fixes this:
+- Refund records can now originate from either an approved cancellation or a resolved dispute; a database check requires exactly one source.
+- Dispute-origin refund records have a dispute foreign key and a unique index, preventing duplicate refund records for the same dispute.
+- When an admin selects `refund_required`, the workflow now checks for a verified paid/partially-refunded payment, calculates the remaining refundable balance after paid and pending refunds, creates a pending refund record, and keeps the provider payout held.
+- The existing admin refund queue and `admin_mark_move_refund_paid` action can process the queued refund and record the actual external transfer reference.
+- Updated the UI confirmation so it clearly says the refund is queued and must be externally transferred before its reference is recorded.
+- Confirmed the new RPC remains SECURITY INVOKER, executable by authenticated users only, and has an explicit admin check.
+- Confirmed both website scripts still pass syntax compilation after the UI change.
+
+This workflow has been reviewed statically and the migration/schema verified. A full synthetic Move Me Home payment/dispute browser journey has not yet been completed; no real payment/refund was made.
