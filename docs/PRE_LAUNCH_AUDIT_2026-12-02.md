@@ -195,3 +195,13 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - The new dispute-origin refund queue migration is present in the development migration history. It has been statically reviewed and its admin-only authorization was negatively tested, but its full payment-to-dispute-to-refund-to-payout lifecycle still needs a controlled end-to-end acceptance test.
 - Supabase security review still reports the same 16 authenticated-executable SECURITY DEFINER warnings and leaked-password protection disabled. Do not treat either item as cleared. The password-protection setting requires an authorised Supabase Auth dashboard action.
 - Production remains untouched. The integration pull request remains open and unmerged.
+
+
+## Move Me Home access-control review — 2026-12-02 (continued)
+
+- Reviewed the 22 Move Me Home public tables: row-level security is enabled on every table.
+- Checked table grants for all `move_*` tables: no `anon` table grants were present; authenticated grants are limited to the operations defined for each table and remain subject to RLS.
+- Reviewed the Move Me Home policies for booking participants, providers, staff, payment verification, disputes, evidence, refunds, payout accounts and payout records. Policies consistently scope participant reads/writes through the signed-in user, provider ownership or `is_admin()`; admin-only mutations are guarded.
+- Reviewed all six Move Me Home SECURITY DEFINER trigger/helper functions. Each has an explicitly empty `search_path`; payout-paid synchronization explicitly requires an authenticated administrator. These are not the 16 RPC linter warnings listed above.
+- Verified that every table used by the Move Me Home admin notification queue exists in the development schema. Queue counts are computed for pending provider applications, payment verification, disputes, payout records, vehicle checks, customer confirmations, staff verification, reported reviews, cancellations, refunds and provider compensation.
+- This was a schema, grants and policy review, not a substitute for signed-in browser testing or an independent penetration test. No production database was queried or modified.
