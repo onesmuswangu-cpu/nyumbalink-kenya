@@ -114,3 +114,13 @@ Development work may continue. Do not merge PR #1, change production Supabase, c
 - Additional transaction-rolled-back RLS test: two synthetic customer house requests were inserted, then a signed-in customer could read exactly their own request and not the other customer's request. The transaction was rolled back.
 - Confirmed every public base table has RLS enabled and at least one RLS policy; no table was returned by the missing-RLS/no-policy check.
 - The latest documentation-only commit `ab5be417607169e2c72220387e611990985427a8` passed its Cloudflare Pages build check.
+
+
+## Latest continuation work — 2026-12-02
+
+- Added a Move Me Home admin-tab notification badge and a visible queue summary covering pending provider applications, payment verification, disputes, payouts, vehicle checks, customer confirmations, staff verification, reported reviews, cancellations, refunds and provider compensation.
+- Move Me Home queue counts refresh on initial admin load, when the existing realtime subscriptions reload the admin workspace, and every 45 seconds while an admin is signed in. This is periodic/realtime-assisted polling, not a push notification guarantee.
+- Corrected contributor earnings totals: rejected commissions are excluded from eligible earnings and shown separately as rejected/not payable.
+- Re-ran syntax compilation against the inline module scripts in both `index.html` and `move-me-home.html`; both parsed successfully.
+- Latest commit `044c765174b009735c5445e1ce003b169d6f647a` passed Cloudflare Pages deployment and Vercel preview feedback checks.
+- Both the KAA NAMI homepage and Move Me Home preview returned HTTP 200 after the build. The Move Me Home page redirected to its canonical `/move-me-home` route.
