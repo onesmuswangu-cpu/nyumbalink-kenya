@@ -373,3 +373,12 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - The separate QA pilot checklist has been reconciled with the later rollback-only Move Me Home tests. Those database tests passed; authenticated browser/mobile acceptance, private Storage upload/signed-URL tests, live PSP callbacks, real refunds and real payouts remain outstanding.
 - The current Security Advisor count remains 16 authenticated-executable SECURITY DEFINER warnings plus disabled leaked-password protection. The warnings remain visible and documented; they have not been suppressed.
 - This documentation update does not change application code, development database state, production hosting or production Supabase.
+
+
+## Fresh Supabase security verification — 2026-12-02 17:04 EAT
+
+- Re-ran the current Supabase issue checks against the isolated development project. Security, performance and health checks all completed. The only warning findings returned were leaked-password protection disabled (1) and authenticated-executable SECURITY DEFINER functions (16); no performance or health warnings were returned.
+- Queried all public-schema SECURITY DEFINER functions directly: 24 functions were found. All 24 have an explicitly empty `search_path` setting; none grants EXECUTE to `anon`.
+- Of those 24 functions, 16 are executable by `authenticated`; the remaining eight are not executable by either `anon` or `authenticated` and are internal trigger/helper functions. Each of the 16 authenticated-callable functions references `auth.uid()` in its function definition. The six admin mutation functions also reference the `is_admin()` authorization helper. This is a structural verification, not a substitute for the separate rollback authorization tests or a full manual code audit.
+- No SQL changes were made during this verification. Leaked-password protection remains a dashboard-only owner action. The 16 linter warnings remain visible and are not suppressed.
+- Scope remained development-only. Production Supabase, production hosting, payment settings and customer data were not accessed or changed.
