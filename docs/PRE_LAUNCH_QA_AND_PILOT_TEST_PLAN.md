@@ -122,9 +122,9 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - No anonymous SELECT privilege was found on Move Me Home tables.
 - Three Move Me Home storage buckets are private.
 - Quote-acceptance and company-owner RLS simulations were previously reported as passing in rolled-back tests.
-- Cancellation/refund tables and admin RPCs are implemented, but their end-to-end role and refund/compensation tests remain outstanding.
-- Full mobile browser testing and full payment-to-payout end-to-end testing remain outstanding.
-- Current Supabase security checks still report 14 authenticated-executable SECURITY DEFINER rental/property RPCs and leaked-password protection disabled; the admin property-review RPC now uses SECURITY INVOKER with admin/owner RLS; the earlier RLS-enabled/no-policy finding on tenant_service_payments has been addressed with an admin-only read policy.
+- Database-level rollback tests passed for pre-departure full refunds, post-departure evidenced travel-cost deductions, refund queueing, provider compensation records, refund-required disputes and provider-favour dispute resolution. Real browser workflows and payment-provider transfers remain outstanding.
+- Full signed-in mobile browser testing remains outstanding. Database-level rollback tests passed for quote acceptance, verified-payment state transitions, completion evidence, customer confirmation, payout-record creation and admin payout-state synchronization. Live payment callbacks, actual settlement and provider transfers remain untested.
+- Current Supabase Security Advisor checks report 16 authenticated-executable SECURITY DEFINER warnings across the application and leaked-password protection disabled. These warnings were individually reviewed; anon EXECUTE is denied and the functions enforce fixed empty search paths plus caller/ownership/admin checks as appropriate. The admin property-review RPC uses SECURITY INVOKER with admin/owner RLS; tenant_service_payments has an admin-only read policy.
 - No live payment or payout integration is configured.
 - GitHub PR #1 remains draft/unmerged; production must remain untouched.
 
@@ -158,3 +158,10 @@ Release status: NOT READY FOR PUBLIC LAUNCH
 - Quotes for transport/full-service requests are rejected if no verified vehicle exists; booking creation rechecks eligibility.
 - Admin verification must fail if required document paths are missing, owned by another account or absent from private storage.
 - Provider hardening script: database/reference/MOVE_PROVIDER_VERIFICATION_HARDENING.sql. Browser tests with real test uploads remain outstanding.
+
+
+## QA status reconciliation — 2026-12-02
+
+- The database-level Move Me Home cancellation/refund/compensation, dispute-resolution, completion/payout and review-moderation rollback tests described in the development audit have since passed. This updates earlier checklist wording that still described those database workflows as outstanding. Browser/mobile acceptance, real payment-provider callbacks, actual refunds and payouts remain open.
+- The current Supabase Security Advisor count is 16 authenticated-executable SECURITY DEFINER warnings, not the earlier 14-function count recorded in the original checklist. These remain documented warnings; leaked-password protection is still disabled.
+- No real customer funds, refunds or provider payouts were used in QA. All synthetic workflow rows were rolled back.
