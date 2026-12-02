@@ -79,3 +79,24 @@ Production scope: read-only / untouched. No merge, production deployment, live p
 **NOT READY FOR PUBLIC LAUNCH.**
 
 Development work may continue. Do not merge PR #1, change production Supabase, connect production hosting, activate live payments or launch publicly without the user's separate explicit approval after the final readiness report.
+
+
+## Additional validation — 2026-12-02
+
+- Confirmed the integration-branch main page points to the development Supabase project `kpprdsdurtsvdcwrlesi`, not production. It contains only a publishable key; no service-role/secret key literal was found.
+- Confirmed the public `available_properties` view exposes only approved, unexpired property fields and excludes private owner contact details.
+- Confirmed `anon` has only SELECT access to the public `available_properties` view among public-schema tables/views; no anon table grants were found on customer, contributor, landlord, payment or commission tables.
+- Confirmed the public view is filtered to `status='approved'` and `expires_at IS NULL OR expires_at > now()`.
+- Confirmed tenant service-payment constraints enforce exactly KSh 2,000, KES, one payment record per lead, unique provider references and allowed payment states.
+- Confirmed the commission trigger runs after verified tenant payment; a unique service-payment index prevents duplicate contributor commission records.
+- Ran a transaction-rolled-back RLS test with two synthetic commission rows: a signed-in customer saw exactly their own commission row and not the other customer's row. The transaction was rolled back; no test commission records remain.
+- Ran negative authorization checks as a customer against six admin RPCs (contributor application review, commission review, commission payout, house-lead review, landlord application review and tenant payment verification), and checks against contributor claim and customer introduction ownership. The SQL test blocks completed without an authorization bypass.
+- Confirmed sensitive rental tables grant authenticated users SELECT-only for commissions, claims and leads; tenant payment table is admin-read-only; role profile table is SELECT-only to authenticated users.
+- Reviewed Move Me Home booking guards: customers cannot set payment or payout status; bookings are priced from a verified stored quote; providers must upload after-unloading evidence before asking for customer completion; customer completion requires paid status and provider evidence; disputes hold payout.
+- Reviewed provider verification triggers: new providers/vehicles/staff start pending, and required private ID/business/vehicle documents must exist in the provider-owned private storage folder before verification.
+
+### Additional limitations
+
+- The above SQL checks are database-level tests, not full browser tests with separate authenticated accounts.
+- A second automated Playwright pass could not run because the hosted browser runtime did not have the Playwright module available. Do not count that attempt as a browser test.
+- Supabase leaked-password protection remains a dashboard Auth setting; it has not been enabled by this work.
