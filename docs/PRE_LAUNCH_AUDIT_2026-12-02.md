@@ -216,3 +216,14 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - This closes the database-level dispute-refund queue test, but does not prove the real payment-provider transfer or complete signed-in browser workflow. The refund still requires an authorised external transfer and actual reference entry by an administrator.
 
 - Extended the rollback-only test through the admin refund-completion RPC using a clearly synthetic reference: the refund record changed to `paid`, the linked payment and booking changed to `refunded`, and the provider payout remained `held`. All assertions passed and the transaction was rolled back. This validates database state transitions only; it does not represent a real refund transfer.
+
+
+## Preview deployment and current advisor recheck — 2026-12-02 (latest)
+
+- Latest integration commit checked: `d73455f28a69409eb4b2ba8ba321c6b41fe61bcd`.
+- Cloudflare Pages completed successfully for this exact commit; its deployment check reports `Deployed successfully`. The branch preview URL is `https://integration-profile-gateway.nyumbalink-kenya.pages.dev`.
+- Vercel Preview Comments check also completed successfully with no unresolved feedback.
+- Fresh mobile-mode page fetches returned HTTP 200 for both the homepage and `/move-me-home`. The homepage displayed the approved KAA NAMI brand copy, all five profile choices, nationwide county filter, rental search and request/listing entry points. The Move Me Home route displayed its booking, provider application and admin workspace sections, and clearly states that payments are not enabled until an official KAA NAMI payment channel is configured and tested.
+- Re-ran Supabase Security, Performance and Health issue checks on the development project. Performance and health returned no warnings. Security still reports the same 16 authenticated-executable SECURITY DEFINER warnings and one disabled leaked-password-protection setting. These remain documented; no warning was suppressed or represented as fixed.
+- These are preview deployment and page-content checks, not signed-in dashboard/browser acceptance tests. The public page extraction includes hidden authenticated workspace markup and does not prove that any protected dashboard is accessible to an unauthorised visitor.
+- Production remains untouched. PR #1 remains open and unmerged. No payment, refund, payout, production migration or public launch was performed.
