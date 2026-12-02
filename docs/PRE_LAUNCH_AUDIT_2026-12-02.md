@@ -241,3 +241,15 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Exercised administrator payout marking using synthetic rollback-only M-Pesa reference `QA-PAYOUT-ROLLBACK-001`. Payout record became paid and the synchronization trigger marked the booking payout status paid.
 - After rollback, checked all test provider, request, quote, booking, payment, payout and placeholder storage rows; every count was zero. No real payment or provider payout occurred.
 - This validates database state transitions and trigger behavior only. It does not validate live M-Pesa settlement, payment callbacks, actual provider identity, or signed-in browser workflows.
+
+
+## Landlord application and property publication — rollback QA, 2026-12-02
+
+- Ran a synthetic landlord workflow inside a transaction and rolled it back.
+- A customer submitted a landlord application with ownership/permission confirmation.
+- Admin review approved the application through `admin_review_landlord_application`; the role-change audit path ran and the profile role became landlord inside the transaction.
+- The approved landlord submitted an owner property listing; admin approved it through `admin_set_property_status`.
+- Assertions passed: the approved property appeared in the `available_properties` safe public view with its public listing fields.
+- Confirmed the public view schema does not contain submitter ID or landlord/owner contact columns.
+- Transaction rolled back. No synthetic landlord application, role change, property listing or audit row was retained.
+- This validates database workflow and view shape, not browser form uploads or signed-in dashboard usability.
