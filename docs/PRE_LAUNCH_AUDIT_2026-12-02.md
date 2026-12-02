@@ -227,3 +227,17 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Re-ran Supabase Security, Performance and Health issue checks on the development project. Performance and health returned no warnings. Security still reports the same 16 authenticated-executable SECURITY DEFINER warnings and one disabled leaked-password-protection setting. These remain documented; no warning was suppressed or represented as fixed.
 - These are preview deployment and page-content checks, not signed-in dashboard/browser acceptance tests. The public page extraction includes hidden authenticated workspace markup and does not prove that any protected dashboard is accessible to an unauthorised visitor.
 - Production remains untouched. PR #1 remains open and unmerged. No payment, refund, payout, production migration or public launch was performed.
+
+
+## Move Me Home completion and payout lifecycle — rollback QA, 2026-12-02
+
+- Completed a second controlled synthetic lifecycle in the development database, entirely inside `BEGIN ... ROLLBACK`.
+- Created a synthetic individual provider, placeholder private National ID and vehicle-logbook storage metadata, provider verification, verified vehicle and activated provider. No document bytes were uploaded.
+- Created a synthetic customer moving request, provider quote and customer-accepted booking.
+- Inserted a synthetic payment record and exercised the payment-verification trigger, which advanced the booking to confirmed/paid.
+- Exercised the provider status sequence (en route → in progress), inserted provider-owned after-unloading evidence metadata, and requested customer confirmation.
+- Exercised customer completion confirmation. The completion trigger automatically created the provider payout record.
+- Assertions passed: KSh 10,000 gross, KSh 2,000 KAA NAMI commission (20%), KSh 8,000 provider net; booking reached completed/paid/payout-ready.
+- Exercised administrator payout marking using synthetic rollback-only M-Pesa reference `QA-PAYOUT-ROLLBACK-001`. Payout record became paid and the synchronization trigger marked the booking payout status paid.
+- After rollback, checked all test provider, request, quote, booking, payment, payout and placeholder storage rows; every count was zero. No real payment or provider payout occurred.
+- This validates database state transitions and trigger behavior only. It does not validate live M-Pesa settlement, payment callbacks, actual provider identity, or signed-in browser workflows.
