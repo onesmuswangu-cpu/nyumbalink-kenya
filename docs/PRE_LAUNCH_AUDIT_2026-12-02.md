@@ -335,3 +335,13 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Assertions passed: post-departure payment status became partially_refunded, booking remained cancelled, provider payout remained held, and the compensation record stored the synthetic payout method/reference.
 - The transaction was rolled back. Follow-up counts confirmed zero synthetic provider, request, quote, cancellation, refund, compensation or placeholder storage rows remained. No real refund or compensation transfer occurred.
 - This validates database workflow/state transitions only. Actual payment-provider refunds and provider compensation transfers remain manual external operations and have not been tested.
+
+
+## Move Me Home company-provider team assignment — rollback QA, 2026-12-02
+
+- Completed a synthetic company-provider workflow inside a transaction and rolled it back.
+- Created a company provider with placeholder private ID and company-registration document metadata, verified both as admin, and activated the provider.
+- Added a pending team member with placeholder private document metadata, verified the member as admin, and created a moving request/quote/confirmed paid booking.
+- Switched to the authenticated company-owner role and inserted a booking staff assignment. The owner-scoped RLS policy accepted the assignment only for the same company, its booking and a verified team member.
+- Assertions passed. Follow-up counts confirmed zero synthetic company provider, staff, assignment, request or placeholder storage rows remained.
+- This validates database onboarding/assignment state only. Real document uploads, staff invitations/login accounts and staff mobile/browser workflows remain untested; staff members currently do not receive separate login accounts.
