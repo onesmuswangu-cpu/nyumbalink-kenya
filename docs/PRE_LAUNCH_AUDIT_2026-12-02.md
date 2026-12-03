@@ -427,3 +427,18 @@ Read-only review of the isolated development project `kpprdsdurtsvdcwrlesi`; no 
 - Both frontend inline JavaScript module bodies passed syntax compilation after the latest UI and cleanup changes.
 - Existing limitations remain: actual file upload/rendering, signed-link expiry, cross-account denial with separate signed-in accounts, and full signed-in dashboard acceptance still require user-controlled Android acceptance because development Storage contains zero objects and the interactive browser smoke test timed out.
 - These two database migrations affect only development project `kpprdsdurtsvdcwrlesi`. Production Supabase and the live website remain untouched. PR #1 remains draft and unmerged.
+
+
+## Upload failure cleanup and pending provider application recovery — 2026-12-03
+
+- Landlord property-photo submission now removes uploaded private property photos if the subsequent property-row insert fails.
+- Move Me Home request creation validates all selected photos before creating a request. If a later step fails, it removes any uploaded request photos, marks the unbooked request cancelled and deletes its private pickup/destination location.
+- Move Me Home provider application, vehicle document, company staff document, provider job evidence and customer damage-evidence flows now remove uploaded private files when their corresponding database insert fails.
+- Provider application failure after profile creation now attempts to remove uploaded files and delete the owner's incomplete pending provider profile, rather than leaving a pending profile that hides the application form.
+- Added development-only migrations `20261203092946_allow_owner_cleanup_pending_provider_without_activity` and `20261203093026_remove_recursive_provider_cleanup_policy_checks`. The final RLS DELETE policy permits an owner to delete only their own pending provider profile. Operational foreign keys with RESTRICT semantics prevent deletion if bookings, quotes, reviews, payouts, staff assignments or compensation records reference the provider. The policy deliberately avoids querying child tables because their RLS policies reference provider ownership and caused recursive RLS evaluation during the first rollback test.
+- Authenticated users have DELETE privilege on `move_providers` only under that RLS policy; the authenticated role has no UPDATE privilege on `move_providers`, so it cannot self-approve by changing status.
+- Rollback QA created a synthetic pending provider profile, switched to an unrelated authenticated identity and confirmed that identity could not delete it, then switched back to the owner and confirmed owner cleanup succeeded. No synthetic provider rows remain. The recursive-policy attempt was corrected before final verification.
+- Development migration history now contains 70 versions. The migration README reflects the count and explains the final cleanup policies.
+- Both frontend inline JavaScript module bodies passed syntax compilation after these changes. Cloudflare Pages previously deployed the preceding commit successfully; the newest code/doc commits still require a final deployment check.
+- Real Storage upload tests remain outstanding: development buckets contain zero objects, so these code paths have not been exercised with actual binary uploads or two separately signed-in user sessions. Do not interpret SQL rollback tests or static syntax checks as end-to-end upload acceptance.
+- These database policies and grants exist only in development project `kpprdsdurtsvdcwrlesi`. Production remains untouched; PR #1 remains draft and unmerged.
