@@ -413,3 +413,17 @@ Read-only review of the isolated development project `kpprdsdurtsvdcwrlesi`; no 
 - The interactive browser smoke-test attempt timed out. Static preview retrieval succeeded, but no new signed-in end-to-end browser test was completed.
 - Actual Storage object upload, image rendering, cross-account denial, signed-link expiry and deletion behaviour remain unproven because the development buckets contain zero objects and a signed-in user-controlled acceptance test has not yet been performed. Do not create fake object metadata directly in `storage.objects`.
 - No schema, RLS, bucket, Auth, payment or production setting was changed by this continuation. All changes are integration-branch frontend code and documentation only.
+
+
+## Moving-request photo workflow and failed-submission privacy cleanup — 2026-12-03
+
+- Customer moving-request cards now render their own private request photos using 5-minute signed URLs.
+- Paid assigned provider booking cards now attempt to render request photos only when the booking payment status is `paid`; Storage RLS still requires the provider profile owner to match the authenticated user and the booking request ID to match the object path.
+- Provider open-request browsing now selects only the fields needed to quote. It no longer fetches customer IDs, private photo paths or unused customer fields before a booking.
+- Moving-request photo types and size are validated before a database request is created. If request creation fails after the request row exists, already-uploaded request photos are removed, the unbooked request is marked cancelled, and its private pickup/destination location row is deleted.
+- Added development-only migration `20261203092739_allow_customer_cleanup_cancelled_unbooked_move_locations` plus `20261203092806_grant_cancelled_move_location_cleanup`. The DELETE policy permits only the customer who owns a cancelled request with no booking to delete that request's private location. Authenticated DELETE table privilege is granted only to enable this policy; RLS remains the row-level restriction.
+- Rollback QA under the authenticated role exercised creation of a synthetic request and private location, cancellation, and deletion. The first attempt exposed the missing table DELETE grant; the grant was added and the retry completed without error. Follow-up checks confirmed the policy and privilege exist and zero synthetic request/location rows remain.
+- Development migration history now contains 68 versions, and both new migration source files are in the integration branch. The migration README was updated to 68.
+- Both frontend inline JavaScript module bodies passed syntax compilation after the latest UI and cleanup changes.
+- Existing limitations remain: actual file upload/rendering, signed-link expiry, cross-account denial with separate signed-in accounts, and full signed-in dashboard acceptance still require user-controlled Android acceptance because development Storage contains zero objects and the interactive browser smoke test timed out.
+- These two database migrations affect only development project `kpprdsdurtsvdcwrlesi`. Production Supabase and the live website remain untouched. PR #1 remains draft and unmerged.
