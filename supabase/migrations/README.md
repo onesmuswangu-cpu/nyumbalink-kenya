@@ -2,7 +2,7 @@
 
 The `supabase/migrations/` directory contains the ordered SQL migration source reconstructed from the isolated development project's `supabase_migrations.schema_migrations` history on 2 December 2026.
 
-- There are 70 recorded migration versions in the development project (66 reconstructed baseline/workflow migrations plus four December 3, 2026 cleanup/security-hardening migrations).
+- There are 71 recorded migration versions in the development project (66 reconstructed baseline/workflow migrations plus five December 3, 2026 cleanup/security-hardening migrations).
 - The one-time development administrator bootstrap at version `20261201091812` was **not** copied as an executable one-time promotion. Its portable `prevent_profile_role_change()` guard definition is preserved in `20261201091812_first_admin_role_change_guard.sql`.
 - Use `supabase/manual/dev_first_admin_bootstrap.sql` only when preparing a separate, empty development project and after creating and confirming the intended first Auth user.
 - The December 3, 2026 migrations add a DELETE policy and matching table privilege for a customer to remove exact pickup/destination details only from their own cancelled request when no booking exists. They also allow an owner to remove only their own pending Move Me Home provider profile; operational foreign-key references prevent deletion after quotes, bookings, reviews or payouts exist. A follow-up migration removes recursive policy subqueries discovered during rollback QA. The failed-submission cleanup path uses these safeguards after deleting any uploaded files.
