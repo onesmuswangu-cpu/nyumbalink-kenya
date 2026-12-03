@@ -61,7 +61,7 @@ async function pollAdminAlerts(){
   if(alertFirstPoll)continue;
   let title=r.s.label,detail='';
   if(r.s.table==='move_bookings'){title=row.booking_status==='awaiting_customer_confirmation'?'Customer confirmation needed':'Moving booking updated';detail='Booking '+String(row.id).slice(0,8)+' · '+String(row.booking_status||'status updated').replaceAll('_',' ');}
-  else detail=row.preferred_location||row.pickup_town&&row.destination_town?((row.pickup_town||'')+' → '+(row.destination_town||'')):(row.full_name||row.display_name||row.title||row.property_title||'New record');
+  else detail=row.preferred_location||(row.pickup_town&&row.destination_town?row.pickup_town+' → '+row.destination_town:(row.full_name||row.display_name||row.title||row.property_title||'New record'));
   addAdminAlert({title,detail,view:r.s.view,id:row.id});
  }}
  alertFirstPoll=false;
@@ -90,8 +90,7 @@ const money=v=>Number(v||0).toLocaleString('en-KE');
 function setMessage(t){$('loginMessage').textContent=t||''}
 async function guard(){const {data,error}=await db.rpc('is_admin');if(error||data!==true){user=null;$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');setMessage(error?'Could not verify admin permission. Please try again.':'This account does not have admin access. Contact the system owner.');return false}return true}
 async function start(){const {data}=await db.auth.getSession();if(!data.session)return;user=data.session.user;if(await guard()){showApp();await loadView()}}
-function showApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('userLabel').textContent=user?.email||'Administrator'}
-function showApp(){enableAdminAlerts();}
+function showApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('userLabel').textContent=user?.email||'Administrator';enableAdminAlerts()}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;setMessage('Signing in securely…');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('loginBtn').disabled=false;if(error){setMessage(error.message);return}user=data.user;if(!(await guard())){await db.auth.signOut();return}showApp();await loadView()});
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();user=null;if(alertPollTimer!==null){clearInterval(alertPollTimer);alertPollTimer=null;}$('alertSoundBtn').classList.add('hidden');$('notificationBell').classList.add('hidden');$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');setMessage('You have signed out.')};
 async function count(table,filters=[]){let q=db.from(table).select('id',{count:'exact',head:true});for(const [c,v] of filters)q=Array.isArray(v)?q.in(c,v):q.eq(c,v);const {count,error}=await q;return error?'—':count||0}
