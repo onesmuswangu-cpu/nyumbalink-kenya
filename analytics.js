@@ -32,6 +32,7 @@ if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) {
 }
 
 function showConsent() {
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
   if (!document.body || document.getElementById('kaanamiAnalyticsConsent')) return;
   const panel = document.createElement('section');
   panel.id = 'kaanamiAnalyticsConsent';
@@ -93,6 +94,7 @@ async function startTracking() {
 }
 
 function addPrivacyControl() {
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
   const footer = document.querySelector('footer,[role="contentinfo"]');
   if (!footer || document.getElementById('kaanamiPrivacyControl')) return;
   const control = document.createElement('button');
