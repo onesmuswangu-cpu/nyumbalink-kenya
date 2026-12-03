@@ -536,6 +536,18 @@ function closeModals() {document.querySelectorAll('.modal').forEach(m=>m.classLi
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeModals));
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
 function notice(id,msg,isError=false){const el=$(id);el.textContent=msg;el.style.background=isError?'#fff0ef':'#eff8f6';el.style.color=isError?'#a33':'#176b65';el.classList.add('show')}
+function authErrorMessage(err){
+ const raw=String(err?.message||'');const code=String(err?.code||'');
+ if(code==='over_email_send_rate_limit'||/over_email_send_rate_limit|email rate limit exceeded/i.test(raw)){
+  const until=Date.now()+60*60*1000;try{localStorage.setItem('kaanami_signup_email_cooldown_until',String(until))}catch{}
+  return 'KAA NAMI confirmation emails are temporarily rate-limited by Supabase. Please wait about 60 minutes before trying signup again. Do not keep resubmitting the form. This is an email-service limit, not a problem with your details. Reliable sign-ups require KAA NAMI to configure its own SMTP email provider.';
+ }
+ return raw||'Something went wrong. Please try again.';
+}
+function signupEmailCooldownMessage(){
+ try{const until=Number(localStorage.getItem('kaanami_signup_email_cooldown_until'))||0;if(until>Date.now())return 'Signup confirmation emails are temporarily rate-limited. Please wait about 60 minutes before trying again; repeated submissions will not help.';if(until)localStorage.removeItem('kaanami_signup_email_cooldown_until')}catch{}
+ return '';
+}
 function money(n){return 'KSh '+Number(n).toLocaleString('en-KE')}
 function openAuth(mode='signup',profileKey=null){
   authMode=mode;
@@ -583,7 +595,7 @@ $('loginBtn').onclick=()=>{selectedProfile=null;openAuth('login')};
 $('gatewayLogin').onclick=()=>{selectedProfile=null;openAuth('login')};
 document.querySelectorAll('[data-profile]').forEach(card=>card.addEventListener('click',()=>openAuth('signup',card.dataset.profile)));
 $('signupBtn').onclick=()=>openAuth('signup');
-$('authForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value.trim(),password=$('password').value;const btn=$('authSubmit');btn.disabled=true;btn.textContent='Please wait…';try{
+$('authForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value.trim(),password=$('password').value;const btn=$('authSubmit');btn.disabled=true;btn.textContent='Please wait…';try{if(authMode==='signup'){const cooldown=signupEmailCooldownMessage();if(cooldown)throw new Error(cooldown)}
 if(authMode==='recovery'){
  if(password!==$('confirmPassword').value)throw new Error('The new passwords do not match.');
  const {error}=await supabase.auth.updateUser({password});if(error)throw error;
@@ -598,7 +610,7 @@ result=await supabase.auth.signUp({email,password,options:{data:userMetadata}});
 const extra=selectedProfile?' Selected profile: '+selectedProfile.title+'. This does not grant additional permissions.':'';
 notice('authNotice',(result.data.session?'Account created. You are signed in.':'Account created. Check your email to confirm, then log in.')+extra);
 if(result.data.session){currentUser=result.data.user;setTimeout(closeModals,1600)}}else{result=await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;currentUser=result.data.user;notice('authNotice','You are now logged in.');setTimeout(closeModals,800)}await updateAuthUI()
-}catch(err){notice('authNotice',err.message||'Something went wrong. Please try again.',true)}finally{btn.disabled=false;btn.textContent=authMode==='signup'?'Create account':authMode==='recovery'?'Update password':'Log in'}};
+}catch(err){notice('authNotice',authErrorMessage(err),true)}finally{btn.disabled=false;btn.textContent=authMode==='signup'?'Create account':authMode==='recovery'?'Update password':'Log in'}};
 
 const PAYMENT_CHANNEL_CONFIGURED=false; // Enable only after official KAA NAMI payment destination is configured and tested.
 function dashEscape(v=''){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
