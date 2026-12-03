@@ -67,6 +67,22 @@
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const supabase=createClient('https://kpprdsdurtsvdcwrlesi.supabase.co','sb_publishable_81_v0z8LAY0Gw3w6glfiZQ_eyiQeemk');
+
+async function applyKaaNamiSeasonalTheme(){
+ try{
+  const {data}=await supabase.from('site_theme_settings').select('theme_id,enabled,starts_at,ends_at').eq('id',true).maybeSingle();
+  if(!data?.enabled)return;
+  if(data.starts_at&&Date.now()<Date.parse(data.starts_at))return;
+  if(data.ends_at&&Date.now()>Date.parse(data.ends_at))return;
+  const easterDate=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;return new Date(y,month-1,day)};
+  const now=new Date(),m=now.getMonth()+1,d=now.getDate();let theme=data.theme_id;
+  if(theme==='auto'){const easter=easterDate(now.getFullYear()),diff=Math.round((new Date(now.getFullYear(),m-1,d)-easter)/86400000);if(m===12&&d>=15&&d<=26)theme='christmas';else if((m===12&&d>=27)||(m===1&&d<=5))theme='new_year';else if(m===2&&d>=10&&d<=16)theme='valentines';else if(diff>=-3&&diff<=1)theme='easter';else if(m===6&&d>=1&&d<=3)theme='madaraka';else if(m===10&&d===20)theme='mashujaa';else if(m===12&&d>=10&&d<=14)theme='jamhuri';else if((m>=3&&m<=5)||(m===10&&d<20)||(m===11&&d<15))theme='rainy_season';else if(m>=10&&m<=11)theme='harvest';else theme='default';}
+  const themes={christmas:['#164b38','#c9a64a','#e8f2ec','#f5f7f2'],new_year:['#23345d','#e9c46a','#e9edf7','#f5f6fa'],valentines:['#963d62','#ef9bb7','#f8e8ef','#fff7fa'],easter:['#64856c','#d9c6a0','#edf4eb','#f8faf6'],madaraka:['#176b50','#d2aa45','#e8f3ed','#f6f8f5'],mashujaa:['#963b36','#d7b35b','#f2e9e7','#faf7f4'],jamhuri:['#176b50','#b94b43','#e8f3ed','#f6f8f5'],ramadan:['#285c63','#d6b56b','#e8f0ef','#f5f8f6'],eid:['#47735c','#d9c17c','#eaf1eb','#f7f8f3'],rainy_season:['#326a91','#a8d5e8','#e6f0f7','#f5f8fb'],harvest:['#82602d','#d5a64a','#f2ecdf','#faf8f2'],default:['#087e8b','#f3b544','#e7f5f2','#f7f9fc']};
+  const c=themes[theme]||themes.default,root=document.documentElement;root.style.setProperty('--navy',c[0]);root.style.setProperty('--teal',c[0]);root.style.setProperty('--gold',c[1]);root.style.setProperty('--mint',c[2]);root.style.setProperty('--paper',c[3]);root.dataset.seasonalTheme=theme;
+ }catch(e){console.warn('Seasonal theme unavailable; using standard brand theme.',e)}
+}
+applyKaaNamiSeasonalTheme();
+
 const counties=['Baringo','Bomet','Bungoma','Busia','Elgeyo-Marakwet','Embu','Garissa','Homa Bay','Isiolo','Kajiado','Kakamega','Kericho','Kiambu','Kilifi','Kirinyaga','Kisii','Kisumu','Kitui','Kwale','Laikipia','Lamu','Machakos','Makueni','Mandera','Marsabit','Meru','Migori','Mombasa','Murang’a','Nairobi','Nakuru','Nandi','Narok','Nyamira','Nyandarua','Nyeri','Samburu','Siaya','Taita-Taveta','Tana River','Tharaka-Nithi','Trans Nzoia','Turkana','Uasin Gishu','Vihiga','Wajir','West Pokot'];
 const $=id=>document.getElementById(id);
 let user=null,authMode='login',provider=null,isAdmin=false,realtimeChannel=null;
