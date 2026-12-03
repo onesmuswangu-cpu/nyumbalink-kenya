@@ -2,6 +2,7 @@ const SUPABASE_URL = 'https://kpprdsdurtsvdcwrlesi.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_81_v0z8LAY0Gw3w6glfiZQ_eyiQeemk';
 const CONSENT_KEY = 'kaanami_analytics_consent_v1';
 const SESSION_KEY = 'kaanami_analytics_session_v1';
+let privacyConfig = {analytics_enabled:true,consent_prompt_enabled:true,consent_title:'Help us improve KAA NAMI',consent_message:'May we count anonymous page views? We do not store your IP address or personal contact details.'};
 const privacySignal = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
 
 function addMeta(name, content) {
@@ -78,11 +79,11 @@ function showConsent() {
   panel.setAttribute('aria-label','Anonymous analytics choice');
   panel.style.cssText = 'position:fixed;z-index:2147483000;left:14px;right:14px;bottom:14px;max-width:620px;margin:auto;background:#102a43;color:#fff;padding:16px;border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.3);font:14px/1.5 system-ui,sans-serif';
   if (privacySignal) {
-    panel.innerHTML = '<strong style="display:block;font-size:15px;margin-bottom:5px">Your privacy comes first</strong><p style="margin:0 0 12px;color:#dbe8f4">Your browser sends a Do Not Track or Global Privacy Control signal. Anonymous analytics are switched off for this visit.</p><button type="button" data-close style="border:0;border-radius:9px;padding:10px 13px;background:#a3e635;color:#18320b;font-weight:800">Close</button>';
+    panel.innerHTML = '<strong style="display:block;font-size:15px;margin-bottom:5px">Your privacy comes first</strong><p style="margin:0 0 12px;color:#dbe8f4">Your browser privacy signal or the site privacy settings have disabled analytics. No page views will be counted.</p><button type="button" data-close style="border:0;border-radius:9px;padding:10px 13px;background:#a3e635;color:#18320b;font-weight:800">Close</button>';
   } else {
-    panel.innerHTML = '<strong style="display:block;font-size:15px;margin-bottom:5px">Help us improve KAA NAMI</strong><p style="margin:0 0 12px;color:#dbe8f4">May we count anonymous page views? We do not store your IP address or personal contact details.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-choice="yes" style="border:0;border-radius:9px;padding:10px 13px;background:#a3e635;color:#18320b;font-weight:800">Allow anonymous analytics</button><button type="button" data-choice="no" style="border:1px solid #8ca3b5;border-radius:9px;padding:10px 13px;background:transparent;color:#fff;font-weight:700">Not now</button></div>';
+    panel.innerHTML = '<strong data-consent-title style="display:block;font-size:15px;margin-bottom:5px"></strong><p data-consent-message style="margin:0 0 12px;color:#dbe8f4"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-choice="yes" style="border:0;border-radius:9px;padding:10px 13px;background:#a3e635;color:#18320b;font-weight:800">Allow anonymous analytics</button><button type="button" data-choice="no" style="border:1px solid #8ca3b5;border-radius:9px;padding:10px 13px;background:transparent;color:#fff;font-weight:700">Not now</button></div>';
   }
-  document.body.appendChild(panel);
+  const titleNode = panel.querySelector('[data-consent-title]');\n  const messageNode = panel.querySelector('[data-consent-message]');\n  if (titleNode) titleNode.textContent = privacyConfig.consent_title;\n  if (messageNode) messageNode.textContent = privacyConfig.consent_message;\n  document.body.appendChild(panel);
   panel.addEventListener('click', event => {
     if (event.target.closest('[data-close]')) { closePanel(); return; }
     const choice = event.target.closest('[data-choice]')?.dataset.choice;
@@ -103,13 +104,22 @@ function addPrivacyControl() {
   control.addEventListener('click', showConsent);
   footer.appendChild(control);
 }
-function initialiseAnalytics() {
+async function initialiseAnalytics() {
   addPrivacyControl();
-  if (privacySignal) return;
+  try {
+    const response = await fetch(SUPABASE_URL + '/rest/v1/site_privacy_settings?select=analytics_enabled,consent_prompt_enabled,consent_title,consent_message&id=eq.true', {
+      headers: {'apikey': SUPABASE_PUBLISHABLE_KEY, 'Authorization': 'Bearer ' + SUPABASE_PUBLISHABLE_KEY}
+    });
+    if (response.ok) {
+      const settings = await response.json();
+      if (settings[0]) privacyConfig = {...privacyConfig, ...settings[0]};
+    }
+  } catch {}
+  if (privacySignal || !privacyConfig.analytics_enabled) return;
   let existing = null;
   try { existing = localStorage.getItem(CONSENT_KEY); } catch {}
   if (existing === 'yes') startTracking();
-  else if (existing !== 'no') showConsent();
+  else if (existing !== 'no' && privacyConfig.consent_prompt_enabled) showConsent();
 }
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initialiseAnalytics, {once:true});
