@@ -442,3 +442,14 @@ Read-only review of the isolated development project `kpprdsdurtsvdcwrlesi`; no 
 - Both frontend inline JavaScript module bodies passed syntax compilation after these changes. Cloudflare Pages previously deployed the preceding commit successfully; the newest code/doc commits still require a final deployment check.
 - Real Storage upload tests remain outstanding: development buckets contain zero objects, so these code paths have not been exercised with actual binary uploads or two separately signed-in user sessions. Do not interpret SQL rollback tests or static syntax checks as end-to-end upload acceptance.
 - These database policies and grants exist only in development project `kpprdsdurtsvdcwrlesi`. Production remains untouched; PR #1 remains draft and unmerged.
+
+
+## Least-privilege review of unused UPDATE grants — 2026-12-03
+
+- Read-only frontend search found no update operation against `move_booking_staff_assignments` or `move_provider_members`; current workflows only insert and read these records.
+- The development database previously granted authenticated UPDATE on both tables. The assignment update policy's owner check did not constrain every relationship field, so leaving an unused write surface was unnecessary.
+- Applied migration `20261203093138_revoke_unused_provider_membership_update_access`: revoked authenticated UPDATE and dropped the corresponding unused UPDATE policies on both tables. Existing INSERT/SELECT policies remain.
+- Rechecked authenticated UPDATE grants across the public schema: only `move_disputes` and `move_payment_records` remain. Their UPDATE policies are admin-only.
+- Rechecked anonymous table grants: only SELECT on the safe `available_properties` view remains.
+- Development migration history now contains 71 versions; README updated.
+- No production schema, grants or policies were touched.
