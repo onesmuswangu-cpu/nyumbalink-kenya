@@ -453,3 +453,17 @@ Read-only review of the isolated development project `kpprdsdurtsvdcwrlesi`; no 
 - Rechecked anonymous table grants: only SELECT on the safe `available_properties` view remains.
 - Development migration history now contains 71 versions; README updated.
 - No production schema, grants or policies were touched.
+
+
+## Latest integration preview and technical verification — 2026-12-03
+
+- Latest integration head at this check: `477f729a3805d9f7687e093eaf6a6683586c6df5`.
+- Cloudflare Pages check completed successfully for that exact commit. The integration branch preview remains `https://integration-profile-gateway.nyumbalink-kenya.pages.dev`.
+- Latest preview retrieval returned HTTP 200 for both the homepage and `/move-me-home`; both contained their expected public content and KAA NAMI branding.
+- Both inline JavaScript module bodies passed syntax compilation after stubbing the single external Supabase SDK import and supporting module-level await.
+- Pull request #1 remains open, draft and unmerged. The PR contains 94 changed files, including 71 SQL migration files; the development database also reports 71 migration versions.
+- Latest development security snapshot: 34/34 public base tables have RLS enabled; all five Storage buckets are private; no objects are stored in development Storage; only one anonymous table grant remains (SELECT on the safe `available_properties` view); only two authenticated UPDATE table grants remain (`move_disputes` and `move_payment_records`), each protected by admin-only UPDATE policy.
+- All 24 public SECURITY DEFINER functions have an explicit empty search_path; none is executable by anon; 16 are executable by authenticated users and remain individually reviewed/guarded.
+- Supabase Advisor reports two security warnings: leaked-password protection disabled and 16 authenticated-executable SECURITY DEFINER functions. It also reports 41 unused-index informational findings in the lightly populated development project; no index was removed on that basis.
+- No new signed-in browser acceptance was completed. The interactive browser test timed out earlier; actual private Storage uploads, rendering, cross-account denial and signed-link expiry still require separate user-controlled Android testing with synthetic files and test accounts.
+- No production database, website, payment provider, secrets or live customer data were touched. This remains a development preview, not a production release or launch approval.
