@@ -382,3 +382,19 @@ The linter still reports 16 warnings because it flags any authenticated-executab
 - Of those 24 functions, 16 are executable by `authenticated`; the remaining eight are not executable by either `anon` or `authenticated` and are internal trigger/helper functions. Each of the 16 authenticated-callable functions references `auth.uid()` in its function definition. The six admin mutation functions also reference the `is_admin()` authorization helper. This is a structural verification, not a substitute for the separate rollback authorization tests or a full manual code audit.
 - No SQL changes were made during this verification. Leaked-password protection remains a dashboard-only owner action. The 16 linter warnings remain visible and are not suppressed.
 - Scope remained development-only. Production Supabase, production hosting, payment settings and customer data were not accessed or changed.
+
+## Supabase Storage access review — 2026-12-03
+
+Read-only review of the isolated development project `kpprdsdurtsvdcwrlesi`; no storage settings, policies, objects or production resources were changed.
+
+- All five configured buckets are private: `property-media` (5 MB images), `property-video` (50 MB MP4/MOV/WebM), `move-request-photos` (5 MB images), `move-job-evidence` (5 MB images), and `move-provider-private` (10 MB images/PDFs).
+- Row Level Security is enabled on both `storage.objects` and `storage.buckets`. The bucket table has no RLS policies; object access is controlled by bucket-specific object policies.
+- Anonymous object SELECT policies exist only for `property-media` and `property-video`, and only when the path is referenced by `available_properties`. That view is marked `security_invoker=true` and `security_barrier=true`, and filters to approved, unexpired properties.
+- Authenticated property-media/video reads are limited to the owner, an administrator, or a currently approved/unexpired listing. The frontend uses signed URLs for public listing photos (15 minutes) and walkthrough videos (30 minutes), rather than requiring public buckets.
+- `move-provider-private` reads are limited to the owning user and administrators. The frontend uses 2-minute signed links for admin document review.
+- `move-job-evidence` reads are limited to the booking customer, assigned provider owner, or administrator. Upload paths include booking ID and uploader ID; the frontend uses 5-minute signed links for customer evidence viewing.
+- `move-request-photos` reads are limited to the customer, administrator, or provider owner with a paid booking for that request. No anonymous read policy exists.
+- Upload flows inspected use `upsert:false`; no object UPDATE policy is currently defined or needed for those create-only upload calls.
+- The current development `storage.objects` table contains zero objects. Therefore policy definitions and frontend URL generation were reviewed, but real upload, cross-account download denial, signed-link expiry and file rendering have not yet been exercised with actual test objects and separate authenticated sessions.
+- Frontend follow-up: provider request cards currently do not generate/render signed URLs for the request photos, even though the storage policy permits an assigned paid provider to read them. Treat this as a missing UI integration, not an access-control bypass; verify intended use before implementing.
+- No Storage changes were made. Next validation requires controlled synthetic test files and separate signed-in customer/provider/admin sessions, followed by explicit cleanup of every test object.
