@@ -92,10 +92,26 @@ async function startTracking() {
   }
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showIfNeeded, {once:true});
+function addPrivacyControl() {
+  const footer = document.querySelector('footer,[role="contentinfo"]');
+  if (!footer || document.getElementById('kaanamiPrivacyControl')) return;
+  const control = document.createElement('button');
+  control.id = 'kaanamiPrivacyControl';
+  control.type = 'button';
+  control.textContent = 'Privacy choices';
+  control.style.cssText = 'margin-top:12px;border:0;background:transparent;color:inherit;text-decoration:underline;font:inherit;font-size:12px;cursor:pointer';
+  control.addEventListener('click', () => showConsent(true));
+  footer.appendChild(control);
+}
 function showIfNeeded() {
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
   try {
     if (!localStorage.getItem(CONSENT_KEY) && !document.getElementById('kaanamiAnalyticsConsent')) showConsent();
   } catch { showConsent(); }
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => { showIfNeeded(); addPrivacyControl(); }, {once:true});
+} else {
+  showIfNeeded();
+  addPrivacyControl();
 }
