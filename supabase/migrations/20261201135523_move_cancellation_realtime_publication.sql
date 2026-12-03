@@ -1,0 +1,4 @@
+
+alter publication supabase_realtime add table public.move_cancellation_requests;
+alter publication supabase_realtime add table public.move_refund_records;
+alter publication supabase_realtime add table public.move_cancellation_compensation_records;

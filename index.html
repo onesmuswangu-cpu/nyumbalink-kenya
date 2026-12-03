@@ -209,6 +209,10 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
 .admin-tabs button { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: rgb(241, 245, 248); color: var(--navy); font-weight: 800; cursor: pointer; }
 
 .admin-tabs button.active { background: var(--navy); color: rgb(255, 255, 255); }
+.notification-badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;margin-left:7px;border-radius:999px;background:#c2410c;color:#fff;font-size:11px;font-weight:900;line-height:1;vertical-align:middle}
+.notification-badge[hidden]{display:none}
+.admin-tabs button{position:relative}
+
 
 .admin-item { padding: 16px 0px; border-bottom: 1px solid var(--line); }
 
@@ -273,34 +277,164 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
   .footgrid { grid-template-columns: 1fr; }
   .footgrid > div:first-child { grid-column: auto; }
   .footer { padding-top: 38px; }
-}</style>
+}.profile-gateway{background:radial-gradient(circle at 88% 0%,#d8f0ec 0,transparent 30%),linear-gradient(135deg,#f5f9fb,#eef5f7);padding:58px 0 54px;border-bottom:1px solid var(--line)}
+.gateway-head{max-width:760px;margin:0 auto 28px;text-align:center}.gateway-head h1{font:800 clamp(32px,4.4vw,48px)/1.1 Manrope,sans-serif;letter-spacing:-1.8px;color:var(--navy);margin:12px 0}.gateway-head p{color:var(--muted);font-size:16px;line-height:1.65;margin:0 auto;max-width:650px}
+.profile-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.profile-card{grid-column:span 2;min-height:218px;background:#fff;border:1px solid #dfe8ed;border-radius:19px;padding:21px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 8px 25px rgba(16,42,67,.055);transition:transform .18s,border-color .18s,box-shadow .18s;cursor:pointer;color:var(--ink)}.profile-card:nth-child(4){grid-column:2 / span 2}.profile-card:nth-child(5){grid-column:4 / span 2}.profile-card:hover,.profile-card:focus-visible{transform:translateY(-3px);border-color:#79bcb7;box-shadow:0 14px 30px rgba(16,42,67,.11);outline:none}.profile-icon{width:48px;height:48px;border-radius:14px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:24px;margin-bottom:15px}.profile-card strong{font:800 17px Manrope,sans-serif;line-height:1.3}.profile-card .profile-desc{font-size:13px;color:var(--muted);line-height:1.55;margin-top:7px;flex:1}.profile-card .profile-cta{font-size:12px;color:var(--teal);font-weight:800;margin-top:15px}.gateway-foot{text-align:center;margin-top:24px;color:var(--muted);font-size:13px}.gateway-foot button{border:0;background:none;color:var(--teal);font-weight:800;text-decoration:underline;cursor:pointer}.profile-disclaimer{max-width:780px;margin:16px auto 0;text-align:center;font-size:11px;line-height:1.55;color:#718096}.selected-profile{display:none;background:#eff8f6;border:1px solid #cfe9e3;border-radius:12px;padding:12px 14px;margin:0 0 15px;color:#176b65;font-size:13px;line-height:1.5}.selected-profile.show{display:block}
+@media(max-width:850px){.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-card,.profile-card:nth-child(4),.profile-card:nth-child(5){grid-column:auto}.profile-card:last-child{grid-column:1/-1;min-height:180px}}
+@media(max-width:560px){.profile-gateway{padding:42px 0 38px}.gateway-head{margin-bottom:22px}.gateway-head p{font-size:14px}.profile-grid{gap:10px}.profile-card{min-height:205px;padding:16px;border-radius:16px}.profile-card strong{font-size:15px}.profile-card .profile-desc{font-size:12px}.profile-card:last-child{min-height:165px}}
 
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ae797def-a65c-4a91-8e48-49d1225eacbf
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+@media(max-width:850px){.links{display:none}.hero-grid{grid-template-columns:1fr}.hero{padding:58px 0 70px}.hero-art{min-height:300px;max-width:570px;width:100%;margin:auto}.searchgrid{grid-template-columns:1fr 1fr}.searchgrid .btn{grid-column:1/-1}.cards{grid-template-columns:repeat(2,1fr)}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.topbar .wrap{justify-content:center}.topbar .wrap span:last-child{display:none}.nav{height:66px}.brand{font-size:19px}.navactions .outline{display:none}.hero{padding:48px 0 62px}h1{font-size:43px}.hero p{font-size:15px}.hero-art{min-height:245px}.photo-main{inset:12px 10px 12px 22px}.float-card{padding:11px 12px}.float-card b{font-size:17px}.searchbox{padding:14px;margin-top:-25px}.searchgrid{grid-template-columns:1fr}.searchgrid .btn{grid-column:auto}.section{padding:52px 0}.section-head{align-items:start;flex-direction:column}.cards,.how{grid-template-columns:1fr}.property-img{height:205px}.cta{padding:25px;align-items:start;flex-direction:column}.footgrid{grid-template-columns:1fr}.footgrid>div:first-child{grid-column:auto}.footer{padding-top:38px}}
+
+.account-dashboard{background:#f3f8f8;border-block:1px solid var(--line)}.dashboard-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.dashboard-card{border:1px solid var(--line);border-radius:12px;padding:14px}.dashboard-card h3{margin:0 0 8px;font-size:16px}.dashboard-muted{font-size:13px;color:var(--muted);line-height:1.5}.dashboard-alert{padding:12px 14px;border-radius:10px;background:#eff8f6;border:1px solid #cfe9e3;color:#176b65;font-size:13px;line-height:1.55;margin:10px 0}.dashboard-warning{background:#fff8e8;border-color:#f0dfb4;color:#805b12}.dashboard-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dashboard-form .wide{grid-column:1/-1}.dashboard-form input,.dashboard-form select,.dashboard-form textarea{width:100%}.dashboard-form select[multiple]{min-height:115px}.dashboard-status{display:inline-block;padding:4px 8px;border-radius:20px;background:#eef2f6;color:#475569;font-size:11px;font-weight:800;text-transform:capitalize}@media(max-width:600px){.dashboard-form{grid-template-columns:1fr}.dashboard-form .wide{grid-column:auto}}
+
+/* KAA NAMI House Hunter Challenge tutorial */
+.hunter-hero{background:linear-gradient(120deg,#102a43,#087e8b);color:#fff;border-radius:18px;padding:20px;margin:14px 0;position:relative;overflow:hidden}.hunter-hero:after{content:'⌂';position:absolute;right:16px;bottom:-32px;font-size:120px;opacity:.12}.hunter-kicker{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#b9e7e2}.hunter-hero h3{font:800 24px Manrope;margin:8px 0}.hunter-hero p{max-width:650px;color:#e1f1f1;line-height:1.55;font-size:13px}.hunter-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}.hunter-step{background:#fff;color:var(--ink);border:1px solid #dce8e9;border-radius:13px;padding:13px}.hunter-step summary{font-weight:800;cursor:pointer;list-style:none}.hunter-step summary::-webkit-details-marker{display:none}.hunter-step summary:before{content:'＋';color:var(--teal);font-weight:900;margin-right:8px}.hunter-step[open] summary:before{content:'−'}.hunter-step p{font-size:12px;color:var(--muted);line-height:1.6;margin:10px 0 0}.hunter-tag{display:inline-block;background:#e7f5f2;color:#087e8b;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:900;margin-bottom:8px}.hunter-mission{margin-top:13px;padding:14px;border:1px dashed rgba(255,255,255,.55);border-radius:13px;background:rgba(255,255,255,.08)}.hunter-mission strong{display:block;margin-bottom:5px}.hunter-mission p{margin:0;font-size:12px}.hunter-rule{font-size:11px;color:#e1f1f1;margin-top:12px}@media(max-width:560px){.hunter-hero{padding:16px}.hunter-hero h3{font-size:21px}}
+
+/* KAA NAMI dark, cinematic five-profile chooser */
+.profile-gateway{
+  min-height:calc(100svh - 116px);
+  display:flex;
+  align-items:center;
+  padding:clamp(38px,6vh,76px) 0;
+  color:#f8fafc;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(25,91,115,.28),transparent 34%),
+    radial-gradient(ellipse at 88% 88%,rgba(112,45,83,.2),transparent 32%),
+    linear-gradient(145deg,#070b13 0%,#101827 52%,#090e18 100%);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.profile-gateway .wrap{width:min(1320px,100% - 48px)}
+.gateway-head{max-width:900px;margin:0 auto 38px;text-align:center}
+.gateway-head .eyebrow{color:#91ddd3!important;letter-spacing:2.2px;font-size:11px}
+.gateway-head .dot{background:#f3b544;box-shadow:0 0 14px rgba(243,181,68,.7)}
+.gateway-head h1{font:800 clamp(34px,5vw,58px)/1.04 Manrope,sans-serif;letter-spacing:-2.2px;color:#fff;margin:16px 0}
+.gateway-head p{max-width:690px;color:#aebdce;font-size:15px;line-height:1.7}
+.profile-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:stretch}
+.profile-card,.profile-card:nth-child(4),.profile-card:nth-child(5){
+  grid-column:auto;min-width:0;min-height:300px;padding:14px;
+  border:1px solid rgba(255,255,255,.12);border-radius:20px;
+  background:linear-gradient(160deg,rgba(35,48,68,.96),rgba(17,26,41,.98));
+  color:#f8fafc;text-align:left;display:flex;flex-direction:column;align-items:stretch;
+  box-shadow:0 18px 40px rgba(0,0,0,.22);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.profile-card:hover,.profile-card:focus-visible{
+  transform:translateY(-7px) scale(1.015);
+  border-color:rgba(135,220,211,.75);
+  box-shadow:0 24px 55px rgba(0,0,0,.42),0 0 0 1px rgba(135,220,211,.12);
+  outline:none;
+}
+.profile-icon{
+  width:100%;height:142px;flex:0 0 142px;border-radius:14px;
+  display:grid;place-items:center;font-size:58px;margin:0 0 20px;
+  color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#176b78,#243d5b);
+  text-shadow:0 5px 20px rgba(0,0,0,.28);
+}
+.profile-card:nth-child(2) .profile-icon{background:linear-gradient(135deg,#6a3c82,#263d68)}
+.profile-card:nth-child(3) .profile-icon{background:linear-gradient(135deg,#9a6332,#563b39)}
+.profile-card:nth-child(4) .profile-icon{background:linear-gradient(135deg,#235d83,#263b65)}
+.profile-card:nth-child(5) .profile-icon{background:linear-gradient(135deg,#26705c,#263f4d)}
+.profile-icon:after{content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(255,255,255,.17);border-radius:50%;right:-28px;top:-62px;box-shadow:0 0 0 20px rgba(255,255,255,.035),0 0 0 42px rgba(255,255,255,.025)}
+.profile-card strong{font:800 17px/1.3 Manrope,sans-serif;color:#fff}
+.profile-card .profile-desc{font-size:12px;line-height:1.6;color:#b8c5d4;margin-top:8px;flex:1}
+.profile-card .profile-cta{font-size:11px;letter-spacing:.25px;color:#91ddd3;font-weight:900;margin-top:17px}
+.gateway-foot{margin-top:28px;color:#b8c5d4;font-size:13px}
+.gateway-foot button{color:#91ddd3}
+.profile-disclaimer{max-width:850px;color:#8291a3;margin:17px auto 0;font-size:10px}
+@media(max-width:1050px){.profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-card{min-height:280px}}
+@media(max-width:680px){
+ .profile-gateway{min-height:calc(100svh - 106px);padding:36px 0 42px}
+ .profile-gateway .wrap{width:min(100% - 28px,600px)}
+ .gateway-head{margin-bottom:24px}
+ .gateway-head h1{font-size:36px;letter-spacing:-1.4px}
+ .gateway-head p{font-size:13px}
+ .profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .profile-card,.profile-card:nth-child(4),.profile-card:nth-child(5){min-height:250px;padding:10px;border-radius:16px}
+ .profile-icon{height:108px;flex-basis:108px;font-size:45px;margin-bottom:14px}
+ .profile-card strong{font-size:14px}
+ .profile-card .profile-desc{font-size:11px}
+ .profile-card .profile-cta{font-size:10px;margin-top:12px}
+ .profile-card:last-child{grid-column:1/-1;min-height:210px}
+ .profile-card:last-child .profile-icon{height:92px;flex-basis:92px}
+}
+@media(prefers-reduced-motion:reduce){.profile-card{transition:none}.profile-card:hover{transform:none}}
+
+/* KAA NAMI Macho Ground welcome copy */
+.mark{font-size:13px;letter-spacing:-.6px}
+.gateway-head{margin-bottom:30px}
+.gateway-head h1{margin:16px 0 10px}
+.gateway-swahili{font-size:clamp(19px,2.4vw,27px)!important;font-weight:800;color:#91ddd3!important;line-height:1.35!important;margin:0 auto 9px!important}
+.gateway-english{font-size:14px!important;color:#c2cedb!important;line-height:1.65!important;margin:0 auto 16px!important}
+.gateway-slogan{display:inline-flex;align-items:center;justify-content:center;margin:0 auto 24px;padding:9px 15px;border:1px solid rgba(145,221,211,.42);border-radius:999px;color:#91ddd3;font-size:11px;font-weight:900;letter-spacing:1.8px;background:rgba(145,221,211,.08)}
+.gateway-profile-title{font:800 clamp(25px,3.2vw,34px)/1.15 Manrope,sans-serif;color:#fff;margin:4px 0 7px;letter-spacing:-.8px}
+.gateway-instruction{font-size:13px!important;color:#aebdce!important;margin:0 auto!important}
+@media(max-width:680px){.gateway-head{margin-bottom:20px}.gateway-swahili{font-size:19px!important}.gateway-english{font-size:12px!important}.gateway-slogan{margin-bottom:19px}.gateway-profile-title{font-size:25px}}
+
+/* Distinct, role-led account workspaces. Colour is visual identity only; permissions remain database-controlled. */
+.account-dashboard{--role:#0f766e;--role-dark:#134e4a;--role-soft:#ecfdf5;--role-line:#a7f3d0}
+.account-dashboard[data-dashboard-theme="renter"]{--role:#0369a1;--role-dark:#0c4a6e;--role-soft:#eff6ff;--role-line:#bfdbfe}
+.account-dashboard[data-dashboard-theme="contributor"]{--role:#15803d;--role-dark:#14532d;--role-soft:#f0fdf4;--role-line:#bbf7d0}
+.account-dashboard[data-dashboard-theme="landlord"]{--role:#b45309;--role-dark:#78350f;--role-soft:#fffbeb;--role-line:#fde68a}
+.account-dashboard[data-dashboard-theme="agent"]{--role:#7e22ce;--role-dark:#581c87;--role-soft:#faf5ff;--role-line:#e9d5ff}
+.account-dashboard[data-dashboard-theme="investor"]{--role:#4338ca;--role-dark:#312e81;--role-soft:#eef2ff;--role-line:#c7d2fe}
+.account-dashboard[data-dashboard-theme="admin"]{--role:#0f172a;--role-dark:#111827;--role-soft:#f1f5f9;--role-line:#cbd5e1}
+.account-dashboard .section-head{border-bottom:3px solid var(--role-line);padding-bottom:16px}
+.account-dashboard #dashboardTitle{color:var(--role-dark)}
+.account-dashboard #dashboardContent .dashboard-panel{border-top:3px solid var(--role-line)}
+.account-dashboard #dashboardContent .dashboard-card{border-color:var(--role-line)}
+.account-dashboard #dashboardContent .dashboard-card h3{color:var(--role-dark)}
+.account-dashboard #dashboardContent .btn.primary{background:var(--role);border-color:var(--role)}
+.account-dashboard #dashboardContent .dashboard-status{background:var(--role-soft);color:var(--role-dark);border:1px solid var(--role-line)}
+.role-hero{display:flex;gap:18px;align-items:center;padding:22px;margin:0 0 18px;border-radius:18px;background:linear-gradient(120deg,var(--role-dark),var(--role));color:#fff;box-shadow:0 14px 30px rgba(15,23,42,.12)}
+.role-hero-icon{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.14);font-size:38px}
+.role-kicker{font-size:10px;font-weight:900;letter-spacing:1.5px;color:rgba(255,255,255,.78)}
+.role-hero h3{margin:5px 0 6px;color:#fff;font:800 clamp(20px,3vw,27px)/1.2 Manrope,sans-serif}
+.role-hero p{margin:0;color:rgba(255,255,255,.86);font-size:13px;line-height:1.6;max-width:700px}
+@media(max-width:560px){.role-hero{align-items:flex-start;padding:16px;gap:12px}.role-hero-icon{width:54px;height:54px;flex-basis:54px;font-size:28px;border-radius:14px}.role-hero p{font-size:12px}}
+</style>
+
+<!-- KAA NAMI development preview. This branch is isolated from production. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102a43">
-<title>NyumbaLink Kenya — We find. You choose. You move.</title>
-<meta name="description" content="Find rental homes across Kenya, compare monthly rent and search for a home within your budget with NyumbaLink.">
+<title>KAA NAMI Kenya — We find. You choose. You move.</title>
+<meta name="description" content="Find rental homes across Kenya, compare monthly rent and search for a home within your budget with KAA NAMI.">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span>KENYA RENTALS, MADE SIMPLE</span><span>Starting in Athi River · Growing across Kenya</span></div></div>
+<div class="topbar"><div class="wrap"><span>KENYA RENTALS, MADE SIMPLE</span><span>Serving all 47 counties across Kenya</span></div></div>
 <header class="nav"><div class="wrap navin">
-<a class="brand" href="https://bespoke-pastelito-5c2898.netlify.app/#"><span class="mark">N</span><span>Nyumba<em>Link</em></span></a>
-<nav class="links"><a href="https://bespoke-pastelito-5c2898.netlify.app/#homes">Find a house</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#how">How it works</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#request">Request a house</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#post">List a property</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#admin" id="adminNav" style="display:none">Admin</a></nav>
-<div class="navactions"><button class="btn outline small" id="loginBtn">Log in</button><button class="btn primary small" id="signupBtn">Get started</button></div>
+<a class="brand" href="/#"><span class="mark">KN</span><span>KAA NAMI</span></a>
+<nav class="links"><a href="/#homes">Find a house</a><a href="/#how">How it works</a><a href="/#request">Request a house</a><a href="/#post">List a property</a><a href="/#admin" id="adminNav" style="display:none">Admin</a></nav>
+<div class="navactions"><a class="btn soft small" href="move-me-home.html">Move Me Home</a><button class="btn outline small" id="loginBtn">Log in</button><button class="btn primary small" id="signupBtn">Get started</button></div>
 </div></header>
+<section class="section account-dashboard" id="accountDashboard" style="display:none"><div class="wrap"><div class="section-head"><div><div class="eyebrow"><span class="dot"></span> YOUR ACCOUNT</div><h2 id="dashboardTitle">Your dashboard</h2><p id="dashboardIntro">Your account and next steps.</p></div></div><div id="dashboardContent"></div></div></section>
 <main>
-<section class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow"><span class="dot"></span> YOUR NEXT HOME STARTS HERE</div><h1>Find a place<br>that feels like <span style="color:#83d7cc">home.</span></h1><p>Less house-hunting stress. Discover rental homes, tell us what you need, and let NyumbaLink help you find the right fit.</p>
-<div class="hero-actions"><a class="btn primary" href="https://bespoke-pastelito-5c2898.netlify.app/#homes">Explore homes <span>→</span></a><a class="btn outline" href="https://bespoke-pastelito-5c2898.netlify.app/#request">Let us find for you</a></div>
-<div class="trustline"><span>Clear rental details</span><span>Local property checks</span><span>Human support</span></div></div>
-<div class="hero-art"><div class="photo-main"><div class="photo-label"><strong>Everyday homes. Clear information.</strong><small>Single rooms, bedsitters and family homes across Kenya.</small></div></div><div class="float-card one"><b>KSh</b><small>Search within your budget</small></div><div class="float-card two"><b>47 counties</b><small>Built for local renting</small></div></div>
+<section class="profile-gateway" id="profiles"><div class="wrap">
+<div class="gateway-head">
+<div class="eyebrow"><span class="dot"></span> KAA NAMI · MACHO GROUND</div>
+<h1>Usichoke kutafuta nyumba.</h1>
+<p class="gateway-swahili">Tukiwa na macho ground. Tushow, tukusort.</p>
+<p class="gateway-english">We do the ground work. You choose the place that feels like home.</p>
+<div class="gateway-slogan">TUSHOW, TUKUSORT</div>
+<h2 class="gateway-profile-title">Who is using KAA NAMI?</h2>
+<p class="gateway-instruction">Choose your profile to continue.</p>
+</div>
+<div class="profile-grid" aria-label="Choose your KAA NAMI profile">
+<button class="profile-card" type="button" data-profile="renter"><span class="profile-icon" aria-hidden="true">🏡</span><strong>I'm looking for a house</strong><span class="profile-desc">Renter / Tenant — tell us your location, budget and the kind of home you need.</span><span class="profile-cta">Continue as a renter →</span></button>
+<button class="profile-card" type="button" data-profile="contributor"><span class="profile-icon" aria-hidden="true">🧭</span><strong>I find houses for people</strong><span class="profile-desc">House-finding contributor — help customers find homes and earn for successful introductions, subject to approval.</span><span class="profile-cta">Continue as a contributor →</span></button>
+<button class="profile-card" type="button" data-profile="landlord"><span class="profile-icon" aria-hidden="true">🔑</span><strong>I own a property</strong><span class="profile-desc">Landlord / Property owner — share rental details for review by KAA NAMI.</span><span class="profile-cta">Continue as a property owner →</span></button>
+<button class="profile-card" type="button" data-profile="estate_agent"><span class="profile-icon" aria-hidden="true">🏢</span><strong>I'm an estate agent</strong><span class="profile-desc">Property professional — explore working with KAA NAMI and connecting renters to homes.</span><span class="profile-cta">Continue as an estate agent →</span></button>
+<button class="profile-card" type="button" data-profile="investor"><span class="profile-icon" aria-hidden="true">📈</span><strong>I'm an investor</strong><span class="profile-desc">Explore KAA NAMI's business and express interest in potential investment opportunities.</span><span class="profile-cta">Continue as an investor →</span></button>
+</div>
+<div class="gateway-foot">Already have an account? <button type="button" id="gatewayLogin">Log in</button></div>
+<p class="profile-disclaimer">Your selection helps us understand why you're joining. It does not change your database role, approve an application, or grant access to restricted features. KAA NAMI verifies access separately.</p>
 </div></section>
+
 <div class="wrap"><div class="searchbox"><div class="searchgrid">
 <div class="field"><label>County</label><select id="searchCounty"><option value="">All counties</option><option value="Baringo">Baringo</option><option value="Bomet">Bomet</option><option value="Bungoma">Bungoma</option><option value="Busia">Busia</option><option value="Elgeyo-Marakwet">Elgeyo-Marakwet</option><option value="Embu">Embu</option><option value="Garissa">Garissa</option><option value="Homa Bay">Homa Bay</option><option value="Isiolo">Isiolo</option><option value="Kajiado">Kajiado</option><option value="Kakamega">Kakamega</option><option value="Kericho">Kericho</option><option value="Kiambu">Kiambu</option><option value="Kilifi">Kilifi</option><option value="Kirinyaga">Kirinyaga</option><option value="Kisii">Kisii</option><option value="Kisumu">Kisumu</option><option value="Kitui">Kitui</option><option value="Kwale">Kwale</option><option value="Laikipia">Laikipia</option><option value="Lamu">Lamu</option><option value="Machakos">Machakos</option><option value="Makueni">Makueni</option><option value="Mandera">Mandera</option><option value="Marsabit">Marsabit</option><option value="Meru">Meru</option><option value="Migori">Migori</option><option value="Mombasa">Mombasa</option><option value="Murang’a">Murang’a</option><option value="Nairobi">Nairobi</option><option value="Nakuru">Nakuru</option><option value="Nandi">Nandi</option><option value="Narok">Narok</option><option value="Nyamira">Nyamira</option><option value="Nyandarua">Nyandarua</option><option value="Nyeri">Nyeri</option><option value="Samburu">Samburu</option><option value="Siaya">Siaya</option><option value="Taita-Taveta">Taita-Taveta</option><option value="Tana River">Tana River</option><option value="Tharaka-Nithi">Tharaka-Nithi</option><option value="Trans Nzoia">Trans Nzoia</option><option value="Turkana">Turkana</option><option value="Uasin Gishu">Uasin Gishu</option><option value="Vihiga">Vihiga</option><option value="Wajir">Wajir</option><option value="West Pokot">West Pokot</option></select></div><div class="field"><label>Town or area</label><input id="searchTown" placeholder="e.g. Athi River"></div>
 <div class="field"><label for="searchBudget">Homes within my budget · max rent (KSh)</label><input id="searchBudget" type="number" min="0" placeholder="e.g. 15000" aria-describedby="searchBudgetHint"></div>
@@ -308,36 +442,41 @@ h1 { font: 800 clamp(38px, 5vw, 62px) / 1.06 Manrope, sans-serif; letter-spacing
 <button class="btn dark" id="searchBtn">Search homes →</button>
 </div></div></div>
 <section class="section" id="homes"><div class="wrap">
-<div class="section-head"><div><div class="kicker">Find your space</div><h2>Homes worth coming home to.</h2><p class="sub">Browse available rentals. Listings will appear here once approved by the NyumbaLink team.</p></div><button class="btn soft small" id="refreshBtn">↻ Refresh listings</button></div>
+<div class="section-head"><div><div class="kicker">Find your space</div><h2>Homes worth coming home to.</h2><p class="sub">Browse available rentals. Listings will appear here once approved by the KAA NAMI team.</p></div><button class="btn soft small" id="refreshBtn">↻ Refresh listings</button></div>
 <div class="cards" id="propertyCards"><div class="empty"><strong>No approved homes yet.</strong><br>Check back soon or send us a private house request.</div></div>
 </div></section>
 <section class="section" id="how" style="background:#fff"><div class="wrap"><div class="section-head"><div><div class="kicker">Simple by design</div><h2>Finding a home should feel easy.</h2><p class="sub">A clear process, useful information and support at every step.</p></div></div>
-<div class="how"><div class="step"><div class="num">01</div><h3>Search or tell us</h3><p>Browse available rentals or send your location, budget and preferred house type.</p></div><div class="step"><div class="num">02</div><h3>Compare your options</h3><p>Review property details and photos. Our goal is to check listings before recommending them.</p></div><div class="step"><div class="num">03</div><h3>Choose and move</h3><p>Contact the NyumbaLink team to arrange the next step and confirm details before paying anyone.</p></div></div>
+<div class="how"><div class="step"><div class="num">01</div><h3>Search or tell us</h3><p>Browse available rentals or send your location, budget and preferred house type.</p></div><div class="step"><div class="num">02</div><h3>Compare your options</h3><p>Review property details and photos. Our goal is to check listings before recommending them.</p></div><div class="step"><div class="num">03</div><h3>Choose and move</h3><p>Contact the KAA NAMI team to arrange the next step and confirm details before paying anyone.</p></div></div>
 </div></section>
 <section class="section" id="request"><div class="wrap"><div class="cta"><div><div class="kicker">Can't find what you need?</div><h2>Tell us your ideal home.</h2><p>Share your budget and preferred area. We'll save your request privately.</p></div><button class="btn primary" id="requestBtn">Request a house →</button></div></div></section>
 <section class="section" id="post" style="padding-top:0"><div class="wrap"><div class="section-head"><div><div class="kicker">For property owners</div><h2>Have a house to rent?</h2><p class="sub">Submit the details and photos. New listings start as pending while the team reviews them.</p></div><button class="btn dark" id="postBtn">Submit a property →</button></div></div></section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footgrid"><div><a class="brand" href="https://bespoke-pastelito-5c2898.netlify.app/#"><span class="mark">N</span><span>Nyumba<em>Link</em></span></a><p style="max-width:330px;margin-top:15px">We find. You choose. You move.<br>Making rental home-finding simpler, clearer and more human.</p></div><div><h4>Explore</h4><div class="footlinks"><a href="https://bespoke-pastelito-5c2898.netlify.app/#homes">Find a house</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#request">Request a house</a><a href="https://bespoke-pastelito-5c2898.netlify.app/#post">List a property</a></div></div><div><h4>Get in touch</h4><div class="footlinks"><a href="mailto:hello@nyumbalink.co.ke">hello@nyumbalink.co.ke</a><span>Serving all 47 counties across Kenya.</span></div></div></div><div class="copyright">© <span id="year">2026</span> NyumbaLink Kenya. Built to make moving simpler.</div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footgrid"><div><a class="brand" href="/#"><span class="mark">K</span><span>KAA NAMI</span></a><p style="max-width:330px;margin-top:15px">We find. You choose. You move.<br>Making rental home-finding simpler, clearer and more human.</p></div><div><h4>Explore</h4><div class="footlinks"><a href="/#homes">Find a house</a><a href="/#request">Request a house</a><a href="/#post">List a property</a><a href="move-me-home.html">Move Me Home</a></div></div><div><h4>Get in touch</h4><div class="footlinks"><a href="mailto:hello@nyumbalink.co.ke">hello@nyumbalink.co.ke</a><span>Serving all 47 counties across Kenya.</span></div></div></div><div class="copyright">© <span id="year">2026</span> KAA NAMI. Built to make moving simpler.</div></div></footer>
 
 
 <section id="admin" class="wrap admin-panel" style="display:none">
   <div class="section-head" style="margin-bottom:10px">
-    <div><div class="kicker">PRIVATE ADMIN AREA</div><h2>NyumbaLink Admin Dashboard</h2><p class="sub">Review property submissions and view customer house requests. This area is shown only to an account with admin permission.</p></div>
+    <div><div class="kicker">PRIVATE ADMIN AREA</div><h2>KAA NAMI Admin Dashboard</h2><p class="sub">Review property submissions and view customer house requests. This area is shown only to an account with admin permission.</p></div>
   </div>
   <div class="admin-tabs">
     <button type="button" id="adminPropertiesTab" class="active">Property reviews</button>
     <button type="button" id="adminRequestsTab">Customer requests</button>
+    <button type="button" id="adminContributorsTab">Contributor applications</button>
+    <button type="button" id="adminLeadsTab">House leads</button>
+    <button type="button" id="adminLandlordsTab">Landlord applications</button>
+    <button type="button" id="adminPaymentsTab">Service payments</button>
+    <button type="button" id="adminCommissionsTab">Contributor commissions</button>
     <button type="button" id="adminRefresh">Refresh</button>
   </div>
   <div id="adminContent"><p class="hint">Loading secure admin records…</p></div>
 </section>
-\n<div class="modal" id="authModal"><div class="dialog"><div class="dialog-head"><h2 id="authTitle">Welcome to NyumbaLink</h2><button class="x" data-close="">✕</button></div><div class="notice" id="authNotice"></div><form class="formgrid" id="authForm"><div class="field" id="nameWrap"><label>Full name</label><input id="fullName" autocomplete="name" placeholder="Your full name"></div><div class="field" id="phoneWrap"><label>Phone number</label><input id="phone" autocomplete="tel" placeholder="07…"></div><div class="field"><label>Email address</label><input id="email" type="email" autocomplete="email" required="" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" minlength="6" autocomplete="current-password" required="" placeholder="At least 6 characters"></div><button class="btn primary" id="authSubmit">Create account</button><p class="hint" id="authSwitch">Already registered? <a href="https://bespoke-pastelito-5c2898.netlify.app/#" id="switchMode" style="color:var(--teal);font-weight:800">Log in</a></p><p class="hint">By continuing, you agree to use accurate information. Never pay rent or a deposit before independently confirming the property and recipient.</p></form></div></div>
+\n<div class="modal" id="authModal"><div class="dialog"><div class="dialog-head"><h2 id="authTitle">Welcome to KAA NAMI</h2><button class="x" data-close="">✕</button></div><div class="notice" id="authNotice"></div><div class="selected-profile" id="selectedProfileNote" aria-live="polite"></div><form class="formgrid" id="authForm"><div class="field" id="nameWrap"><label>Full name</label><input id="fullName" autocomplete="name" placeholder="Your full name"></div><div class="field" id="phoneWrap"><label>Phone number</label><input id="phone" autocomplete="tel" placeholder="07…"></div><div class="field" id="emailWrap"><label>Email address</label><input id="email" type="email" autocomplete="email" required="" placeholder="you@example.com"></div><div class="field" id="passwordWrap"><label id="passwordLabel">Password</label><input id="password" type="password" minlength="6" autocomplete="current-password" required="" placeholder="At least 6 characters"></div><div class="field" id="confirmPasswordWrap" style="display:none"><label>Confirm new password</label><input id="confirmPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Enter your new password again"></div><button class="btn primary" id="authSubmit">Create account</button><p class="hint" id="authSwitch">Already registered? <a href="/#" id="switchMode" style="color:var(--teal);font-weight:800">Log in</a></p><p class="hint">By continuing, you agree to use accurate information. Never pay rent or a deposit before independently confirming the property and recipient.</p></form></div></div>
 <div class="modal" id="requestModal"><div class="dialog"><div class="dialog-head"><h2>Request a house</h2><button class="x" data-close="">✕</button></div><div class="notice" id="requestNotice"></div><form class="formgrid" id="requestForm"><div class="field"><label>Preferred location</label><input id="reqLocation" required="" placeholder="e.g. Athi River, Makadara"></div><div class="field"><label>Maximum monthly budget (KSh)</label><input id="reqBudget" type="number" min="1" required="" placeholder="e.g. 12000"></div><div class="field"><label>House type</label><select id="reqType" required=""><option value="">Choose one</option><option>Single room</option><option>Bedsitter</option><option>1 bedroom</option><option>2 bedroom</option><option>3 bedroom</option><option>Other</option></select></div><div class="field"><label>When do you want to move?</label><input id="moveDate" type="date"></div><div class="field"><label>Other requirements</label><textarea id="requirements" rows="3" placeholder="Parking, water, security, nearby transport…"></textarea></div><button class="btn primary">Send private request</button><p class="hint">You must be logged in. Your request is saved to your account and is not publicly displayed.</p></form></div></div>
-<div class="modal" id="postModal"><div class="dialog"><div class="dialog-head"><h2>Submit a rental property</h2><button class="x" data-close="">✕</button></div><div class="notice" id="postNotice"></div><form class="formgrid" id="postForm"><div class="field"><label>Listing title</label><input id="propTitle" required="" placeholder="e.g. Bright bedsitter near Athi River town"></div><div class="field"><label>House type</label><select id="propType" required=""><option value="">Choose one</option><option>Single room</option><option>Bedsitter</option><option>1 bedroom</option><option>2 bedroom</option><option>3 bedroom</option><option>Other</option></select></div><div class="field"><label>County</label><select id="county" required=""><option value="">Choose county</option><option value="Baringo">Baringo</option><option value="Bomet">Bomet</option><option value="Bungoma">Bungoma</option><option value="Busia">Busia</option><option value="Elgeyo-Marakwet">Elgeyo-Marakwet</option><option value="Embu">Embu</option><option value="Garissa">Garissa</option><option value="Homa Bay">Homa Bay</option><option value="Isiolo">Isiolo</option><option value="Kajiado">Kajiado</option><option value="Kakamega">Kakamega</option><option value="Kericho">Kericho</option><option value="Kiambu">Kiambu</option><option value="Kilifi">Kilifi</option><option value="Kirinyaga">Kirinyaga</option><option value="Kisii">Kisii</option><option value="Kisumu">Kisumu</option><option value="Kitui">Kitui</option><option value="Kwale">Kwale</option><option value="Laikipia">Laikipia</option><option value="Lamu">Lamu</option><option value="Machakos">Machakos</option><option value="Makueni">Makueni</option><option value="Mandera">Mandera</option><option value="Marsabit">Marsabit</option><option value="Meru">Meru</option><option value="Migori">Migori</option><option value="Mombasa">Mombasa</option><option value="Murang’a">Murang’a</option><option value="Nairobi">Nairobi</option><option value="Nakuru">Nakuru</option><option value="Nandi">Nandi</option><option value="Narok">Narok</option><option value="Nyamira">Nyamira</option><option value="Nyandarua">Nyandarua</option><option value="Nyeri">Nyeri</option><option value="Samburu">Samburu</option><option value="Siaya">Siaya</option><option value="Taita-Taveta">Taita-Taveta</option><option value="Tana River">Tana River</option><option value="Tharaka-Nithi">Tharaka-Nithi</option><option value="Trans Nzoia">Trans Nzoia</option><option value="Turkana">Turkana</option><option value="Uasin Gishu">Uasin Gishu</option><option value="Vihiga">Vihiga</option><option value="Wajir">Wajir</option><option value="West Pokot">West Pokot</option></select></div><div class="field"><label>Town</label><input id="town" required="" placeholder="e.g. Athi River, Kisumu, Nakuru"></div><div class="field"><label>Neighbourhood / estate</label><input id="neighbourhood" placeholder="e.g. Greatwall, Sabaki"></div><div class="field"><label>Monthly rent (KSh)</label><input id="rent" type="number" min="1" required="" placeholder="e.g. 8500"></div><div class="field"><label>Bedrooms</label><input id="bedrooms" type="number" min="0" value="0"></div><div class="field"><label>Bathrooms</label><input id="bathrooms" type="number" min="0" value="0"></div><div class="field"><label>Property photos (up to 5)</label><input id="propertyPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple=""><p class="hint">JPG, PNG or WebP only. Maximum 5 photos, 5 MB each.</p></div><div class="field"><label>Description</label><textarea id="description" rows="3" placeholder="Describe the house, water, power, access and nearby facilities"></textarea></div><button class="btn primary">Submit for review</button><p class="hint">You must be logged in. Listings are submitted as pending and will not appear publicly until reviewed by NyumbaLink.</p></form></div></div>
+<div class="modal" id="postModal"><div class="dialog"><div class="dialog-head"><h2>Submit a rental property</h2><button class="x" data-close="">✕</button></div><div class="notice" id="postNotice"></div><form class="formgrid" id="postForm"><div class="field"><label>Listing title</label><input id="propTitle" required="" placeholder="e.g. Bright bedsitter near Athi River town"></div><div class="field"><label>House type</label><select id="propType" required=""><option value="">Choose one</option><option>Single room</option><option>Bedsitter</option><option>1 bedroom</option><option>2 bedroom</option><option>3 bedroom</option><option>Other</option></select></div><div class="field"><label>County</label><select id="county" required=""><option value="">Choose county</option><option value="Baringo">Baringo</option><option value="Bomet">Bomet</option><option value="Bungoma">Bungoma</option><option value="Busia">Busia</option><option value="Elgeyo-Marakwet">Elgeyo-Marakwet</option><option value="Embu">Embu</option><option value="Garissa">Garissa</option><option value="Homa Bay">Homa Bay</option><option value="Isiolo">Isiolo</option><option value="Kajiado">Kajiado</option><option value="Kakamega">Kakamega</option><option value="Kericho">Kericho</option><option value="Kiambu">Kiambu</option><option value="Kilifi">Kilifi</option><option value="Kirinyaga">Kirinyaga</option><option value="Kisii">Kisii</option><option value="Kisumu">Kisumu</option><option value="Kitui">Kitui</option><option value="Kwale">Kwale</option><option value="Laikipia">Laikipia</option><option value="Lamu">Lamu</option><option value="Machakos">Machakos</option><option value="Makueni">Makueni</option><option value="Mandera">Mandera</option><option value="Marsabit">Marsabit</option><option value="Meru">Meru</option><option value="Migori">Migori</option><option value="Mombasa">Mombasa</option><option value="Murang’a">Murang’a</option><option value="Nairobi">Nairobi</option><option value="Nakuru">Nakuru</option><option value="Nandi">Nandi</option><option value="Narok">Narok</option><option value="Nyamira">Nyamira</option><option value="Nyandarua">Nyandarua</option><option value="Nyeri">Nyeri</option><option value="Samburu">Samburu</option><option value="Siaya">Siaya</option><option value="Taita-Taveta">Taita-Taveta</option><option value="Tana River">Tana River</option><option value="Tharaka-Nithi">Tharaka-Nithi</option><option value="Trans Nzoia">Trans Nzoia</option><option value="Turkana">Turkana</option><option value="Uasin Gishu">Uasin Gishu</option><option value="Vihiga">Vihiga</option><option value="Wajir">Wajir</option><option value="West Pokot">West Pokot</option></select></div><div class="field"><label>Town</label><input id="town" required="" placeholder="e.g. Athi River, Kisumu, Nakuru"></div><div class="field"><label>Neighbourhood / estate</label><input id="neighbourhood" placeholder="e.g. Greatwall, Sabaki"></div><div class="field"><label>Monthly rent (KSh)</label><input id="rent" type="number" min="1" required="" placeholder="e.g. 8500"></div><div class="field"><label>Bedrooms</label><input id="bedrooms" type="number" min="0" value="0"></div><div class="field"><label>Bathrooms</label><input id="bathrooms" type="number" min="0" value="0"></div><div class="field wide"><label><input id="propertyPermission" type="checkbox" required> I confirm I own this property or have the owner/authorised representative permission to list it.</label></div><div class="field"><label>Property photos (up to 5)</label><input id="propertyPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple=""><p class="hint">JPG, PNG or WebP only. Maximum 5 photos, 5 MB each.</p></div><div class="field"><label>Description</label><textarea id="description" rows="3" placeholder="Describe the house, water, power, access and nearby facilities"></textarea></div><button class="btn primary">Submit for review</button><p class="hint">You must be logged in. Listings are submitted as pending and will not appear publicly until reviewed by KAA NAMI.</p></form></div></div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const SUPABASE_URL='https://qumahqrtqdnupfqjxqyn.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_C1Eoh4hFrVj-Kfgb5TEolA_LC3AXslZ';
+const SUPABASE_URL='https://kpprdsdurtsvdcwrlesi.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_81_v0z8LAY0Gw3w6glfiZQ_eyiQeemk';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const KENYA_COUNTIES = [
 'Baringo','Bomet','Bungoma','Busia','Elgeyo-Marakwet','Embu','Garissa','Homa Bay','Isiolo','Kajiado','Kakamega','Kericho','Kiambu','Kilifi','Kirinyaga','Kisii','Kisumu','Kitui','Kwale','Laikipia','Lamu','Machakos','Makueni','Mandera','Marsabit','Meru','Migori','Mombasa','Murang’a','Nairobi','Nakuru','Nandi','Narok','Nyamira','Nyandarua','Nyeri','Samburu','Siaya','Taita-Taveta','Tana River','Tharaka-Nithi','Trans Nzoia','Turkana','Uasin Gishu','Vihiga','Wajir','West Pokot'
@@ -359,7 +498,14 @@ function populateCountySelects(){
 }
 populateCountySelects();
 
-let currentUser=null, authMode='signup';
+let currentUser=null, authMode='signup', selectedProfile=null;
+const PROFILE_OPTIONS={
+  renter:{key:'renter',title:'Renter / Tenant',note:'You can create an account and submit a house request. Your account keeps the existing customer permissions.'},
+  contributor:{key:'contributor',title:'House-finding Contributor',note:'Contributor access requires a separate application review and approval. Selecting this profile does not activate contributor permissions.'},
+  landlord:{key:'landlord',title:'Landlord / Property Owner',note:'Property submissions remain subject to existing account permissions and property review. This selection does not grant landlord permissions.'},
+  estate_agent:{key:'estate_agent',title:'Estate Agent',note:'Estate-agent partnership access is not yet configured as a separate database role. This selection records your interest only.'},
+  investor:{key:'investor',title:'Investor',note:'Investor access and investment arrangements are not yet configured. This selection records your interest only and is not an investment offer.'}
+};
 const $=id=>document.getElementById(id);
 $('year').textContent=new Date().getFullYear();
 function showModal(id){$(id).classList.add('open')}
@@ -368,20 +514,272 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
 function notice(id,msg,isError=false){const el=$(id);el.textContent=msg;el.style.background=isError?'#fff0ef':'#eff8f6';el.style.color=isError?'#a33':'#176b65';el.classList.add('show')}
 function money(n){return 'KSh '+Number(n).toLocaleString('en-KE')}
-function openAuth(mode='signup'){authMode=mode;$('authTitle').textContent=mode==='signup'?'Create your account':'Welcome back';$('authSubmit').textContent=mode==='signup'?'Create account':'Log in';$('nameWrap').style.display=mode==='signup'?'block':'none';$('phoneWrap').style.display=mode==='signup'?'block':'none';$('authSwitch').innerHTML=mode==='signup'?'Already registered? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Log in</a>':'New to NyumbaLink? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Create account</a>'; $('authNotice').classList.remove('show');showModal('authModal');$('switchMode').onclick=e=>{e.preventDefault();openAuth(authMode==='signup'?'login':'signup')}}
-$('loginBtn').onclick=()=>openAuth('login');$('signupBtn').onclick=()=>openAuth('signup');
-$('authForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value.trim(),password=$('password').value;const btn=$('authSubmit');btn.disabled=true;btn.textContent='Please wait…';try{let result;if(authMode==='signup'){result=await supabase.auth.signUp({email,password,options:{data:{full_name:$('fullName').value.trim(),phone:$('phone').value.trim()}}});if(result.error)throw result.error;notice('authNotice',result.data.session?'Account created. You are signed in.':'Account created. Check your email to confirm, then log in.');if(result.data.session){currentUser=result.data.user;setTimeout(closeModals,1200)}}else{result=await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;currentUser=result.data.user;notice('authNotice','You are now logged in.');setTimeout(closeModals,800)}await updateAuthUI()}catch(err){notice('authNotice',err.message||'Something went wrong. Please try again.',true)}finally{btn.disabled=false;btn.textContent=authMode==='signup'?'Create account':'Log in'}};
-async function updateAuthUI(){const {data}=await supabase.auth.getUser();currentUser=data.user||null;$('loginBtn').textContent=currentUser?'Account':'Log in';$('signupBtn').textContent=currentUser?'Log out':'Get started';$('signupBtn').onclick=async()=>{if(currentUser){await supabase.auth.signOut();currentUser=null;updateAuthUI()}else openAuth('signup')}}
-supabase.auth.onAuthStateChange(()=>updateAuthUI());updateAuthUI();
-function renderProperties(rows,hasFilters){const root=$('propertyCards');if(!rows.length){root.innerHTML=hasFilters?'<div class="empty"><strong>No homes match those filters yet.</strong><br>Try a higher budget, another area or a different house type. You can also send us a private house request.</div>':'<div class="empty"><strong>No approved homes yet.</strong><br>Check back soon or send us a private house request.</div>';return}root.innerHTML=rows.map(p=>{const photo=Array.isArray(p.photo_urls)&&p.photo_urls.length?p.photo_urls[0]:'';return `<article class="property"><div class="property-img ${photo?'':'photo-placeholder'}" ${photo?`style="background-image:linear-gradient(0deg,#102a4320,transparent),url('${escapeHtml(photo)}')"`:''}>${photo?'':`<span class="photo-note">Genuine property photo not yet supplied</span>`}<span class="tag">NyumbaLink listing</span></div><div class="property-body"><div class="price">${money(p.monthly_rent)} <small>/ month</small></div><h3>${escapeHtml(p.title)}</h3><div class="location">⌖ ${escapeHtml([p.neighbourhood,p.town,p.county].filter(Boolean).join(', '))}</div><div class="meta"><span>⌂ ${escapeHtml(p.property_type)}</span><span>${Number(p.bedrooms)||0} bed</span><span>${Number(p.bathrooms)||0} bath</span></div></div></article>`}).join('')}
+function openAuth(mode='signup',profileKey=null){
+  authMode=mode;
+  const isRecovery=mode==='recovery';
+  selectedProfile=mode==='signup'&&profileKey?(PROFILE_OPTIONS[profileKey]||null):null;
+  $('authTitle').textContent=mode==='signup'?'Create your account':isRecovery?'Set a new password':'Welcome back';
+  $('authSubmit').textContent=mode==='signup'?'Create account':isRecovery?'Update password':'Log in';
+  $('nameWrap').style.display=mode==='signup'?'block':'none';
+  $('phoneWrap').style.display=mode==='signup'?'block':'none';
+  $('emailWrap').style.display=isRecovery?'none':'block';
+  $('email').required=!isRecovery;
+  $('passwordLabel').textContent=isRecovery?'New password':'Password';
+  $('password').autocomplete=isRecovery?'new-password':'current-password';
+  $('password').value='';
+  $('confirmPasswordWrap').style.display=isRecovery?'block':'none';
+  $('confirmPassword').required=isRecovery;
+  $('confirmPassword').value='';
+  const profileNote=$('selectedProfileNote');
+  if(selectedProfile){profileNote.textContent='Selected profile: '+selectedProfile.title+'. '+selectedProfile.note;profileNote.classList.add('show')}
+  else{profileNote.textContent='';profileNote.classList.remove('show')}
+  $('authSwitch').innerHTML=mode==='signup'
+    ?'Already registered? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Log in</a>'
+    :isRecovery
+      ?'Remember your password? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Log in</a>'
+      :'New to KAA NAMI? <a href="#" id="switchMode" style="color:var(--teal);font-weight:800">Create account</a> · <a href="#" id="forgotPassword" style="color:var(--teal);font-weight:800">Forgot password?</a>';
+  $('authNotice').classList.remove('show');showModal('authModal');
+  $('switchMode').onclick=e=>{e.preventDefault();openAuth(isRecovery?'login':authMode==='signup'?'login':'signup')};
+  if(!isRecovery&&mode==='login')$('forgotPassword').onclick=async e=>{
+    e.preventDefault();
+    const email=$('email').value.trim();
+    if(!email){notice('authNotice','Enter your email address first.',true);$('email').focus();return;}
+    const link=$('forgotPassword');link.textContent='Sending…';link.style.pointerEvents='none';
+    try{
+      const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/'});
+      if(error)throw error;
+      notice('authNotice','If an account exists for that email, a password reset link has been sent. Open it on this device to choose a new password.');
+      link.textContent='Email sent';
+    }catch(err){
+      notice('authNotice',err.message||'Could not send the reset email. Please try again.',true);
+      link.textContent='Forgot password?';link.style.pointerEvents='';
+    }
+  };
+}
+$('loginBtn').onclick=()=>{selectedProfile=null;openAuth('login')};
+$('gatewayLogin').onclick=()=>{selectedProfile=null;openAuth('login')};
+document.querySelectorAll('[data-profile]').forEach(card=>card.addEventListener('click',()=>openAuth('signup',card.dataset.profile)));
+$('signupBtn').onclick=()=>openAuth('signup');
+$('authForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value.trim(),password=$('password').value;const btn=$('authSubmit');btn.disabled=true;btn.textContent='Please wait…';try{
+if(authMode==='recovery'){
+ if(password!==$('confirmPassword').value)throw new Error('The new passwords do not match.');
+ const {error}=await supabase.auth.updateUser({password});if(error)throw error;
+ await supabase.auth.signOut();currentUser=null;
+ $('password').value='';$('confirmPassword').value='';
+ openAuth('login');notice('authNotice','Your password has been updated. Log in with your new password.');
+ return;
+}
+let result;if(authMode==='signup'){const userMetadata={full_name:$('fullName').value.trim(),phone:$('phone').value.trim()};
+if(selectedProfile){userMetadata.intended_profile=selectedProfile.key;userMetadata.intended_profile_label=selectedProfile.title;}
+result=await supabase.auth.signUp({email,password,options:{data:userMetadata}});if(result.error)throw result.error;
+const extra=selectedProfile?' Selected profile: '+selectedProfile.title+'. This does not grant additional permissions.':'';
+notice('authNotice',(result.data.session?'Account created. You are signed in.':'Account created. Check your email to confirm, then log in.')+extra);
+if(result.data.session){currentUser=result.data.user;setTimeout(closeModals,1600)}}else{result=await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;currentUser=result.data.user;notice('authNotice','You are now logged in.');setTimeout(closeModals,800)}await updateAuthUI()
+}catch(err){notice('authNotice',err.message||'Something went wrong. Please try again.',true)}finally{btn.disabled=false;btn.textContent=authMode==='signup'?'Create account':authMode==='recovery'?'Update password':'Log in'}};
+
+const PAYMENT_CHANNEL_CONFIGURED=false; // Enable only after official KAA NAMI payment destination is configured and tested.
+function dashEscape(v=''){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function dashMoney(v){return Number(v||0).toLocaleString('en-KE');}
+function dashboardCountBadge(count,label){const n=Number(count)||0;return n>0?'<span class="notification-badge dashboard-count" aria-label="'+n+' '+label+'">'+(n>99?'99+':n)+'</span>':'';}
+function dashboardThemeFor(title){
+ const t=String(title||'').toLowerCase();
+ if(t.includes('contributor')||t.includes('house scout'))return 'contributor';
+ if(t.includes('landlord')||t.includes('property owner'))return 'landlord';
+ if(t.includes('estate agent'))return 'agent';
+ if(t.includes('investor'))return 'investor';
+ if(t.includes('admin'))return 'admin';
+ return 'renter';
+}
+function showDashboard(title,intro,html){
+ $('profiles').style.display='none';$('accountDashboard').style.display='block';
+ $('accountDashboard').setAttribute('data-dashboard-theme',dashboardThemeFor(title));
+ $('dashboardTitle').textContent=title;$('dashboardIntro').textContent=intro;$('dashboardContent').innerHTML=html;
+}
+async function loadAccountDashboard(){
+ if(!currentUser)return;
+ $('dashboardContent').innerHTML='<div class="dashboard-panel">Checking your account permissions…</div>';
+ const [pr,ar,lr]=await Promise.all([supabase.from('profiles').select('role').eq('id',currentUser.id).maybeSingle(),supabase.from('contributor_applications').select('status,admin_notes').eq('user_id',currentUser.id).maybeSingle(),supabase.from('landlord_applications').select('status,admin_notes').eq('user_id',currentUser.id).maybeSingle()]);
+ if(pr.error){showDashboard('Account dashboard','Secure account check required.','<div class="dashboard-alert dashboard-warning">We could not verify your account permissions. Please refresh and try again.</div>');return;}
+ const role=pr.data?.role||'customer', app=ar.data, intended=currentUser.user_metadata?.intended_profile||'renter';
+ if(role==='admin'){showAdminDashboard();return;}
+ if(role==='landlord'){await loadLandlordDashboard();return;}
+ if(role==='contributor'&&app?.status==='approved'){await loadContributorDashboard();return;}
+ if(app?.status==='approved'&&role!=='contributor'){showDashboard('Contributor access check','Your application record is approved, but your account role does not match.','<div class="dashboard-alert dashboard-warning">Contributor tools remain locked until KAA NAMI verifies your account role. Please contact support; do not create another account.</div>');return;}
+ if(app?.status==='pending'){showDashboard('Contributor application','Your application is awaiting review.','<div class="dashboard-alert">Your application is pending. You cannot claim customer requests until approved.</div>');return;}
+ if(app?.status==='rejected'){showDashboard('Contributor application not approved','Your application has been reviewed.','<div class="dashboard-alert dashboard-warning">Your contributor application was not approved. Please contact the KAA NAMI team for clarification; do not submit a duplicate application.</div>');return;}
+ if(lr.data?.status==='pending'){showDashboard('Landlord application','Your property-owner verification is awaiting review.','<div class="dashboard-alert">Your landlord application is pending. Property submission access will be enabled only after administrator approval.</div>');return;}
+ if(lr.data?.status==='rejected'){showDashboard('Landlord application not approved','Your property-owner application has been reviewed.','<div class="dashboard-alert dashboard-warning">Your landlord application was not approved. Please contact the KAA NAMI team for clarification.</div>');return;}
+ if(intended==='contributor'){showContributorApplication();return;}
+ if(intended==='landlord'){showLandlordApplication();return;}
+ if(intended==='estate_agent'){showEstateAgentDashboard();return;}if(intended==='investor'){showInvestorDashboard();return;}
+ await loadRenterDashboard();
+}
+
+function showAdminDashboard(){
+ showDashboard('KAA NAMI Admin Dashboard','Your control centre for reviewing activity across the rental marketplace.',`
+  <div class="role-hero"><div class="role-hero-icon">🛡️</div><div><span class="role-kicker">ADMIN CONTROL CENTRE</span><h3>Keep every part of KAA NAMI moving.</h3><p>Review new submissions, verify applications and monitor service activity. Sensitive actions remain permission-checked.</p></div></div>
+  <div class="dashboard-grid">
+   <div class="dashboard-card"><h3>Property reviews</h3><p class="dashboard-muted">Check new rental listings before publication.</p><a class="btn primary small" href="#admin" data-admin-jump="adminPropertiesTab">Open property reviews</a></div>
+   <div class="dashboard-card"><h3>Customer requests</h3><p class="dashboard-muted">See renters waiting for house-finding help.</p><a class="btn primary small" href="#admin" data-admin-jump="adminRequestsTab">Open requests</a></div>
+   <div class="dashboard-card"><h3>Contributor applications</h3><p class="dashboard-muted">Review people applying to join the network.</p><a class="btn primary small" href="#admin" data-admin-jump="adminContributorsTab">Review contributors</a></div>
+   <div class="dashboard-card"><h3>House leads</h3><p class="dashboard-muted">Check submitted leads and verification details.</p><a class="btn primary small" href="#admin" data-admin-jump="adminLeadsTab">Review house leads</a></div>
+   <div class="dashboard-card"><h3>Landlord applications</h3><p class="dashboard-muted">Review property-owner access requests.</p><a class="btn primary small" href="#admin" data-admin-jump="adminLandlordsTab">Review landlords</a></div>
+   <div class="dashboard-card"><h3>Service payments</h3><p class="dashboard-muted">Monitor payment records and verification status.</p><a class="btn primary small" href="#admin" data-admin-jump="adminPaymentsTab">View payments</a></div>
+   <div class="dashboard-card"><h3>Contributor commissions</h3><p class="dashboard-muted">Approve earned commissions and record payouts to contributors.</p><a class="btn primary small" href="#admin" data-admin-jump="adminCommissionsTab">Manage commissions</a></div>
+  </div>`);
+ document.querySelectorAll('[data-admin-jump]').forEach(a=>a.addEventListener('click',()=>{const target=$(a.dataset.adminJump);if(target)target.click();}));
+}
+function showEstateAgentDashboard(){
+ showDashboard('Estate agent workspace','A professional space for property agents interested in working with KAA NAMI.',`
+ <div class="role-hero"><div class="role-hero-icon">🏢</div><div><span class="role-kicker">PROPERTY PROFESSIONAL</span><h3>Grow your property connections.</h3><p>Explore how verified estate professionals may collaborate with KAA NAMI. This programme is not yet open for live agent access.</p></div></div>
+ <div class="dashboard-grid">
+  <div class="dashboard-card"><h3>Professional verification</h3><p class="dashboard-muted">Future onboarding will confirm your identity, agency details and applicable EARB registration before any agent tools are enabled.</p><span class="dashboard-status">Not yet enabled</span></div>
+  <div class="dashboard-card"><h3>Property portfolio</h3><p class="dashboard-muted">A future workspace for properties you are authorised to market, with review and availability checks.</p><span class="dashboard-status">Not yet enabled</span></div>
+  <div class="dashboard-card"><h3>Referral activity</h3><p class="dashboard-muted">Eligible referrals and their progress may appear here after the collaboration programme is approved and configured.</p><span class="dashboard-status">Not yet enabled</span></div>
+ </div>
+ <div class="dashboard-alert dashboard-warning">Your profile selection does not verify you as an estate agent or grant access to landlord contacts, customer requests or restricted property data.</div>
+ <div class="dashboard-panel"><h3>Interested in collaborating?</h3><p class="dashboard-muted">Contact the KAA NAMI team to register your interest. Do not send identity documents or sensitive information by ordinary email.</p><a class="btn primary small" href="mailto:hello@nyumbalink.co.ke?subject=KAA%20NAMI%20estate%20agent%20collaboration">Contact KAA NAMI</a></div>`);
+}
+function showInvestorDashboard(){
+ showDashboard('Investor information','A clear overview of KAA NAMI and the current stage of the project.',`
+ <div class="role-hero"><div class="role-hero-icon">📊</div><div><span class="role-kicker">BUSINESS OVERVIEW</span><h3>Building a simpler way to find home.</h3><p>KAA NAMI is developing a nationwide rental house-finding network, connecting renters with verified property information and local contributors.</p></div></div>
+ <div class="dashboard-grid">
+  <div class="dashboard-card"><h3>Business focus</h3><p class="dashboard-muted">Rental discovery, private house requests, property verification and community-powered house finding across Kenya.</p></div>
+  <div class="dashboard-card"><h3>Development stage</h3><p class="dashboard-muted">The platform is in development and pre-launch review. Public operations and payment services are not yet live.</p><span class="dashboard-status">Pre-launch</span></div>
+  <div class="dashboard-card"><h3>Investment opportunities</h3><p class="dashboard-muted">No public investment offer, fundraising round, valuation or promised return is currently available through this dashboard.</p><span class="dashboard-status">Not open</span></div>
+ </div>
+ <div class="dashboard-alert dashboard-warning">This page is informational only. It is not an investment solicitation, offer of securities or promise of financial returns.</div>
+ <div class="dashboard-panel"><h3>Express general interest</h3><p class="dashboard-muted">For a future business discussion, contact the team. Please do not email bank details, identity numbers or other sensitive financial information.</p><a class="btn primary small" href="mailto:hello@nyumbalink.co.ke?subject=KAA%20NAMI%20business%20interest">Contact KAA NAMI</a></div>`);
+}
+function showLandlordApplication(){
+ showDashboard('Landlord verification','Apply to list rental property as an owner or authorised representative.',`
+ <div class="dashboard-alert">Selecting Landlord does not grant property access. The team must review your details and approve the application before the landlord dashboard is enabled.</div>
+ <form id="landlordApplicationForm" class="dashboard-panel dashboard-form">
+ <div class="field"><label>Full name</label><input name="full_name" required minlength="2" maxlength="120" value="${dashEscape(currentUser.user_metadata?.full_name||'')}"></div>
+ <div class="field"><label>Phone</label><input name="phone" required minlength="7" maxlength="30" value="${dashEscape(currentUser.user_metadata?.phone||'')}"></div>
+ <div class="field"><label>County</label><select name="county" required><option value="">Choose county</option>${(KENYA_COUNTIES||[]).map(c=>'<option>'+dashEscape(c)+'</option>').join('')}</select></div>
+ <div class="field"><label>Your relationship to the property</label><select name="relationship" required><option value="">Choose</option><option value="owner">I am the owner</option><option value="authorised_agent">I am authorised by the owner</option><option value="property_manager">I am the property manager</option></select></div>
+ <div class="field wide"><label>Towns / neighbourhoods</label><textarea name="areas" required minlength="2" maxlength="500" placeholder="Where are your rental properties located?"></textarea></div>
+ <div class="field wide"><label>Supporting verification notes (optional)</label><textarea name="proof_notes" maxlength="1500" placeholder="Optional: explain how the team can verify your ownership or authorisation. Do not enter passwords or private account details."></textarea></div>
+ <div class="field wide"><label><input type="checkbox" name="permission_confirmed" required> I confirm I own or am authorised to represent the property/properties I submit.</label></div>
+ <div class="field wide"><button class="btn primary" type="submit">Submit landlord application</button></div>
+ </form>`);
+}
+
+function showContributorApplication(){
+ const opts=(KENYA_COUNTIES||[]).map(c=>'<option value="'+dashEscape(c)+'">'+dashEscape(c)+'</option>').join('');
+ showDashboard('Contributor application','Tell us the counties and areas where you can help customers find homes.',`
+ <div class="dashboard-alert">Approval is required before claiming requests. Approved contributors may hold a maximum of 3 active requests.</div>
+ <form id="contributorApplicationForm" class="dashboard-panel dashboard-form">
+ <div class="field"><label>Full name</label><input name="full_name" required minlength="2" maxlength="120" value="${dashEscape(currentUser.user_metadata?.full_name||'')}"></div>
+ <div class="field"><label>Phone</label><input name="phone" required minlength="7" maxlength="30" value="${dashEscape(currentUser.user_metadata?.phone||'')}"></div>
+ <div class="field wide"><label>Counties you know (select one or more)</label><select name="counties" multiple required>${opts}</select></div>
+ <div class="field wide"><label>Towns / neighbourhoods</label><textarea name="areas" required minlength="2" maxlength="500" placeholder="e.g. Athi River, Sabaki, Mlolongo"></textarea></div>
+ <div class="field wide"><label>Experience (optional)</label><textarea name="experience" maxlength="2000"></textarea></div>
+ <div class="field wide"><button class="btn primary" type="submit">Submit application</button></div></form>`);
+}
+async function loadRenterDashboard(){
+ const [rq,intros]=await Promise.all([
+  supabase.from('house_requests').select('id,preferred_location,budget,property_type,status,created_at').eq('customer_id',currentUser.id).order('created_at',{ascending:false}).limit(20),
+  supabase.rpc('customer_get_verified_introductions')
+ ]);
+ const data=rq.data||[];
+ const list=rq.error?'<p class="dashboard-muted">Could not load requests: '+dashEscape(rq.error.message)+'</p>':data.length?data.map(r=>'<div class="dashboard-card"><strong>'+dashEscape(r.preferred_location)+'</strong><p>'+dashEscape(r.property_type)+' · Up to KSh '+dashMoney(r.budget)+'</p><span class="dashboard-status">'+dashEscape(r.status)+'</span></div>').join(''):'<p class="dashboard-muted">No house requests submitted yet.</p>';
+ let introductionHtml='';
+ if(intros.error){introductionHtml='<div class="dashboard-alert dashboard-warning">Secure introduction details and payment release are awaiting the backend update. Do not send money using unverified instructions.</div>';}
+ else if(!(intros.data||[]).length){introductionHtml='<p class="dashboard-muted">No verified house introductions are ready yet.</p>';}
+ else{
+  introductionHtml=intros.data.map(p=>'<div class="dashboard-card" data-intro-card="'+dashEscape(p.payment_id)+'"><strong>'+dashEscape(p.property_title)+'</strong><p>'+dashEscape(p.county)+' · '+dashEscape(p.town)+(p.neighbourhood?' · '+dashEscape(p.neighbourhood):'')+'</p><p>'+dashEscape(p.property_type)+' · KSh '+dashMoney(p.monthly_rent)+'/month</p><p>Service fee: KSh '+dashMoney(p.fee_amount)+' · <span class="dashboard-status">'+dashEscape(p.payment_status)+'</span></p>'+(p.payment_status==='paid'&&p.verified_at?'<button class="btn primary small" type="button" data-release-contact="'+dashEscape(p.payment_id)+'">View landlord contact</button><div class="contact-release"></div>':p.payment_status==='processing'?'<p class="dashboard-muted">Your payment reference has been submitted and is awaiting verification. Landlord contact remains protected.</p>':p.accepted_at&&PAYMENT_CHANNEL_CONFIGURED?'<form class="dashboard-form" data-payment-reference="'+dashEscape(p.payment_id)+'"><div class="field wide"><label>M-Pesa transaction code</label><input name="reference" required minlength="5" maxlength="100" placeholder="Enter the M-Pesa code"></div><div class="field wide"><button class="btn primary small" type="submit">Submit payment reference</button></div></form>':PAYMENT_CHANNEL_CONFIGURED?'<button class="btn primary small" type="button" data-accept-intro="'+dashEscape(p.lead_id)+'">I want to proceed</button>':'<p class="dashboard-muted">Landlord contact is protected until payment is verified. The official KAA NAMI payment destination has not yet been configured, so no payment is due through this screen.</p>')+'</div>').join('');
+ }
+ showDashboard('Renter dashboard','Search homes and manage your house requests.',`<div class="dashboard-grid"><div class="dashboard-card"><h3>Find a home</h3><p class="dashboard-muted">Browse rental listings across Kenya.</p><button class="btn primary small" data-scroll="homes" type="button">Browse homes</button></div><div class="dashboard-card"><h3>Need help finding a home?</h3><p class="dashboard-muted">Submit your location, budget and house type.</p><button class="btn primary small" data-scroll="request" type="button">Request a house</button></div></div><div class="dashboard-panel"><h3>Need a real person? We are here.</h3><p class="dashboard-muted">Talk to the KAA NAMI team. Ask about your request, a property or your next steps.</p><div class="dashboard-grid"><div class="dashboard-card"><strong>Call our team</strong><p class="dashboard-muted">Speak to us by phone.</p><a class="btn primary small" href="tel:+254794484270">Call +254 794 484 270</a></div><div class="dashboard-card"><strong>Message us on WhatsApp</strong><p class="dashboard-muted">Send a text and continue the conversation there.</p><a class="btn outline small" href="https://wa.me/254794484270" target="_blank" rel="noopener noreferrer">Chat with KAA NAMI</a></div></div><p class="dashboard-muted">WhatsApp messages use an internet connection. Phone calls may use your normal mobile airtime.</p></div><div class="dashboard-card"><h3>Want to help customers find homes?</h3><p class="dashboard-muted">Apply to join the KAA NAMI contributor network. Approval is required before you can claim requests.</p><button class="btn primary small" type="button" data-become-contributor>Apply as a contributor</button></div><div class="dashboard-panel"><h3>Your recent requests ${dashboardCountBadge(data.length,'house requests')}</h3><div class="dashboard-grid">${list}</div></div><div class="dashboard-panel"><h3>Verified house introductions ${dashboardCountBadge((intros.data||[]).length,'verified introductions')}</h3><p class="dashboard-muted">You only pay KSh 2,000 if you choose to proceed with a verified introduction. No fee is due if the landlord cannot confirm the house.</p><div class="dashboard-grid">${introductionHtml}</div></div>`);
+}
+async function loadLandlordDashboard(){
+ const {data,error}=await supabase.from('properties').select('id,title,county,town,monthly_rent,status,created_at').eq('submitted_by',currentUser.id).order('created_at',{ascending:false}).limit(30);
+ const list=error?'<p class="dashboard-muted">Could not load properties: '+dashEscape(error.message)+'</p>':(data||[]).length?(data||[]).map(p=>'<div class="dashboard-card"><strong>'+dashEscape(p.title)+'</strong><p class="dashboard-muted">'+dashEscape(p.county)+' · '+dashEscape(p.town)+' · KSh '+dashMoney(p.monthly_rent)+'/month</p><span class="dashboard-status">'+dashEscape(p.status)+'</span></div>').join(''):'<p class="dashboard-muted">No property submissions yet.</p>';
+ showDashboard('Landlord dashboard','Manage your rental property submissions.',`<div class="dashboard-alert">All new property listings are reviewed before appearing publicly. Submit only properties you own or are authorised to represent.</div><button class="btn primary" type="button" data-open-property>Submit a property</button><div class="dashboard-panel"><h3>Your properties ${dashboardCountBadge((data||[]).length,'property submissions')}</h3><div class="dashboard-grid">${list}</div></div>`);
+}
+async function loadContributorDashboard(){
+ const [av,cl,scout,earn]=await Promise.all([supabase.rpc('get_available_house_requests'),supabase.rpc('get_my_contributor_claims'),supabase.from('properties').select('id,title,county,town,status,created_at,expires_at,available_from').eq('submitted_by',currentUser.id).eq('source_type','community_scout').order('created_at',{ascending:false}).limit(50),supabase.from('commissions').select('id,amount,payment_status,created_at,approved_at,paid_at').eq('contributor_id',currentUser.id).order('created_at',{ascending:false}).limit(100)]);
+ const available=av.error?'<p class="dashboard-muted">Could not load available requests: '+dashEscape(av.error.message)+'</p>':(av.data||[]).length?(av.data||[]).map(r=>'<div class="dashboard-card"><strong>'+dashEscape(r.preferred_location)+'</strong><p class="dashboard-muted">Up to KSh '+dashMoney(r.budget)+' · '+dashEscape(r.property_type)+'</p><button class="btn primary small" type="button" data-claim-request="'+dashEscape(r.id)+'">Claim request</button></div>').join(''):'<p class="dashboard-muted">No unclaimed requests available right now.</p>';
+ const claims=cl.error?'<p class="dashboard-muted">Could not load your claims: '+dashEscape(cl.error.message)+'</p>':(cl.data||[]).length?(cl.data||[]).map(c=>'<div class="dashboard-card"><strong>'+dashEscape(c.preferred_location)+'</strong><p class="dashboard-muted">Up to KSh '+dashMoney(c.budget)+' · '+dashEscape(c.property_type)+'</p><span class="dashboard-status">'+dashEscape(c.claim_status)+'</span> '+(c.lead_status?'<span class="dashboard-status">'+dashEscape(c.lead_status)+'</span>':'')+(c.claim_status==='claimed'&&!c.lead_status?'<form class="dashboard-panel dashboard-form" data-lead-form="'+dashEscape(c.claim_id)+'"><div class="field wide"><strong>Submit a house lead</strong></div><div class="field"><label>Property title</label><input name="property_title" required minlength="3" maxlength="160"></div><div class="field"><label>County</label><select name="county" required><option value="">Choose</option>'+((KENYA_COUNTIES||[]).map(x=>'<option>'+dashEscape(x)+'</option>').join(''))+'</select></div><div class="field"><label>Town</label><input name="town" required minlength="2" maxlength="100"></div><div class="field"><label>Neighbourhood</label><input name="neighbourhood" maxlength="120"></div><div class="field"><label>House type</label><select name="property_type" required><option value="">Choose</option><option>Bedsitter</option><option>Single room</option><option>1 bedroom</option><option>2 bedroom</option><option>3 bedroom</option><option>Other</option></select></div><div class="field"><label>Monthly rent (KSh)</label><input name="monthly_rent" type="number" min="1" required></div><div class="field"><label>Landlord / authorised contact name</label><input name="landlord_name" required></div><div class="field"><label>Landlord / authorised contact phone</label><input name="landlord_phone" type="tel" required></div><div class="field wide"><label>Notes</label><textarea name="notes" maxlength="2000"></textarea></div><div class="field wide"><label><input type="checkbox" name="permission_confirmed" required> I have permission to share these details with KAA NAMI for verification.</label></div><div class="field wide"><button class="btn primary small" type="submit">Submit house lead</button><button class="btn outline small" type="button" data-release-claim="'+dashEscape(c.claim_id)+'">Release claim</button></div></form>':'')+'</div>').join(''):'<p class="dashboard-muted">No claims yet.</p>';
+ const earnings=earn.error?'<p class="dashboard-muted">Earnings could not be loaded: '+dashEscape(earn.error.message)+'</p>':(earn.data||[]).length?(earn.data||[]).map(c=>'<div class="dashboard-card"><strong>KSh '+dashMoney(c.amount)+'</strong><p class="dashboard-muted">'+dashEscape(c.payment_status)+' · '+dashEscape(new Date(c.created_at).toLocaleDateString())+(c.paid_at?' · Paid '+dashEscape(new Date(c.paid_at).toLocaleDateString()):'')+'</p></div>').join(''):'<p class="dashboard-muted">No commissions earned yet. A KSh 600 commission is recorded after a successful verified tenant payment.</p>';
+ const earningsTotals=(earn.data||[]).reduce((a,c)=>{const amount=Number(c.amount||0);if(c.payment_status==='pending'){a.pending+=amount;a.total+=amount;}if(c.payment_status==='approved'){a.approved+=amount;a.total+=amount;}if(c.payment_status==='paid'){a.paid+=amount;a.total+=amount;}if(c.payment_status==='rejected')a.rejected+=amount;return a;},{total:0,pending:0,approved:0,paid:0,rejected:0});
+ const scoutListings=scout.error?'<p class="dashboard-muted">Could not load your community listings: '+dashEscape(scout.error.message)+'</p>':(scout.data||[]).length?(scout.data||[]).map(p=>'<div class="dashboard-card"><strong>'+dashEscape(p.title)+'</strong><p class="dashboard-muted">'+dashEscape([p.town,p.county].filter(Boolean).join(', '))+' · '+dashEscape(p.status)+' · Submitted '+dashEscape(new Date(p.created_at).toLocaleDateString())+'</p><p class="dashboard-muted">Available from '+dashEscape(p.available_from||'—')+' · Expires '+dashEscape(p.expires_at||'after approval')+'</p>'+(p.status==='approved'?'<button class="btn outline small" data-reconfirm-property="'+dashEscape(p.id)+'">Confirm still available · renew 7 days</button>':'')+'</div>').join(''):'<p class="dashboard-muted">You have not submitted any community property listings yet.</p>';
+ const scoutPanel='<div class="dashboard-panel"><h3>🌍 Community House Scout</h3><p class="dashboard-muted">Submit genuine vacant houses anywhere in Kenya. One house = one submission. Maximum 5 new submissions per Kenya day; no cap on approved active listings. Approved scout listings expire after 7 days unless you reconfirm availability.</p><div class="dashboard-alert">Legal review is still required before this paid rental-listing network can launch publicly. This is a development preview.</div><form class="dashboard-panel dashboard-form" id="communityPropertyForm"><div class="field"><label>Property title</label><input name="title" required minlength="3" maxlength="160" placeholder="e.g. Clean bedsitter in Sabaki"></div><div class="field"><label>County</label><select name="county" required><option value="">Choose county</option>'+((KENYA_COUNTIES||[]).map(x=>'<option value="'+dashEscape(x)+'">'+dashEscape(x)+'</option>').join(''))+'</select></div><div class="field"><label>Town</label><input name="town" required minlength="2" maxlength="100"></div><div class="field"><label>Neighbourhood / estate</label><input name="neighbourhood" maxlength="120"></div><div class="field"><label>House type</label><select name="property_type" required><option value="">Choose</option><option>Single room</option><option>Bedsitter</option><option>1 bedroom</option><option>2 bedroom</option><option>3 bedroom</option><option>Other</option></select></div><div class="field"><label>Monthly rent (KSh)</label><input name="monthly_rent" type="number" min="1" required></div><div class="field"><label>Bedrooms</label><input name="bedrooms" type="number" min="0" max="30" value="0"></div><div class="field"><label>Bathrooms</label><input name="bathrooms" type="number" min="0" max="30" value="0"></div><div class="field"><label>Available from</label><input name="available_from" type="date" required></div><div class="field"><label>Amenities (comma-separated)</label><input name="amenities" placeholder="Water, security, parking, electricity"></div><div class="field wide"><label>Description</label><textarea name="description" rows="3" maxlength="4000" placeholder="Describe the actual house and access."></textarea></div><div class="field"><label>Owner / authorised representative name</label><input name="contact_name" required maxlength="120"></div><div class="field"><label>Owner / authorised representative phone</label><input name="contact_phone" type="tel" required maxlength="30"></div><div class="field"><label>How did you confirm permission?</label><select name="permission_method" required><option value="">Choose</option><option value="in_person">In person</option><option value="phone">Phone call</option><option value="whatsapp">WhatsApp</option><option value="other">Other</option></select></div><div class="field wide"><label>House photos — minimum 5, maximum 10</label><input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required><p class="hint">Genuine photos of this exact house only. JPG, PNG or WebP; maximum 5 MB each. No downloaded listing photos.</p></div><div class="field wide"><label>Optional video walkthrough (one video)</label><input name="video" type="file" accept="video/mp4,video/quicktime,video/webm"><p class="hint">MP4, MOV or WebM; maximum 50 MB.</p></div><div class="field wide"><label><input type="checkbox" name="permission_confirmed" required> I confirm the owner or authorised representative gave me permission to share this house with KAA NAMI, and the house details and media are genuine.</label></div><div class="field wide"><button class="btn primary" type="submit">Submit house for verification</button></div></form><h4>Your community listings</h4><div class="dashboard-grid">'+scoutListings+'</div></div>';
+ showDashboard('Contributor dashboard','Claim customer requests and submit verified house leads. Maximum 3 active requests.',`<section class="hunter-hero"><div class="hunter-kicker">KAA NAMI FIELD ACADEMY · LEVEL 01</div><h3>🏡 THE HOUSE HUNTER CHALLENGE</h3><p>Every request is a real person looking for a place to call home. Your mission: understand their needs, find a suitable house, and help KAA NAMI verify it. Tap each mission card to unlock the playbook.</p><div class="hunter-steps"><details class="hunter-step"><summary><span class="hunter-tag">MISSION 01</span><br>Get cleared for the field</summary><p>Keep your contributor application approved and your phone reachable. Approval gives access to requests; it does not guarantee earnings.</p></details><details class="hunter-step"><summary><span class="hunter-tag">MISSION 02</span><br>Read the renter's brief</summary><p>Open an available request. Check location, budget, house type and any requirements. Only claim work you can genuinely follow up. You may hold up to 3 active requests.</p></details><details class="hunter-step"><summary><span class="hunter-tag">MISSION 03</span><br>Find the right match</summary><p>Ask around locally, check the property and speak with the owner or authorised representative. Confirm rent, availability, location and permission to share the details.</p></details><details class="hunter-step"><summary><span class="hunter-tag">MISSION 04</span><br>Submit your house lead</summary><p>Enter accurate property and landlord details in the lead form. Confirm you have permission to share them with KAA NAMI. Never invent a listing or submit a lead you cannot verify.</p></details><details class="hunter-step"><summary><span class="hunter-tag">MISSION 05</span><br>Pass the verification gate</summary><p>KAA NAMI checks the house, rent, availability and landlord willingness. The renter sees the verified property information—not private landlord contacts—and decides whether to proceed.</p></details><details class="hunter-step"><summary><span class="hunter-tag">MISSION 06</span><br>Complete the introduction</summary><p>If the renter accepts and pays the disclosed KSh 2,000 service fee, KAA NAMI verifies payment and releases the landlord contact. A successful verified introduction can create a KSh 600 contributor commission, subject to the platform's completion and approval records.</p></details></div><div class="hunter-mission"><strong>🎯 YOUR FIRST FIELD MISSION</strong><p>Pick one request you understand well. Find one genuinely available home that fits the renter's budget and needs. Quality beats speed—never promise a house before its details are confirmed.</p></div><div class="hunter-rule">FIELD RULES: Be honest · Respect landlord permission · Protect renter privacy · Never collect the renter's KAA NAMI service fee yourself.</div></section><div class="dashboard-alert">The platform enforces contributor approval and the 3-request limit. Keep landlord contact details private; KAA NAMI manages verified introductions.</div>${scoutPanel}<div class="dashboard-panel"><h3>Available customer requests ${dashboardCountBadge((av.data||[]).length,'available requests')}</h3><div class="dashboard-grid">${available}</div></div><div class="dashboard-panel"><h3>Your claims ${dashboardCountBadge((cl.data||[]).length,'active claims')}</h3><div class="dashboard-grid">${claims}</div></div><div class="dashboard-panel"><h3>Your earnings</h3><div class="dashboard-grid"><div class="dashboard-card"><strong>KSh ${dashMoney(earningsTotals.total)}</strong><p class="dashboard-muted">Eligible total · excludes rejected</p></div><div class="dashboard-card"><strong>KSh ${dashMoney(earningsTotals.pending)}</strong><p class="dashboard-muted">Pending review</p></div><div class="dashboard-card"><strong>KSh ${dashMoney(earningsTotals.approved)}</strong><p class="dashboard-muted">Approved, awaiting payout</p></div><div class="dashboard-card"><strong>KSh ${dashMoney(earningsTotals.paid)}</strong><p class="dashboard-muted">Paid out</p></div><div class="dashboard-card"><strong>KSh ${dashMoney(earningsTotals.rejected)}</strong><p class="dashboard-muted">Rejected (not payable)</p></div></div><div class="dashboard-grid">${earnings}</div><p class="dashboard-muted">Commission records are created only after KAA NAMI verifies the tenant's KSh 2,000 payment. KAA NAMI pays contributors; do not collect the tenant fee yourself.</p></div>`);
+}
+if($('dashboardContent')){
+ $('dashboardContent').addEventListener('click',async e=>{
+  const become=e.target.closest('[data-become-contributor]');if(become){become.disabled=true;become.textContent='Opening application…';const {error}=await supabase.auth.updateUser({data:{intended_profile:'contributor',intended_profile_label:'House-finding contributor'}});if(error){alert(error.message);become.disabled=false;become.textContent='Apply as a contributor';return;}const {data}=await supabase.auth.getUser();currentUser=data.user;await loadAccountDashboard();return;}
+  const c=e.target.closest('[data-claim-request]');if(c){c.disabled=true;const {error}=await supabase.rpc('claim_house_request',{p_house_request_id:c.dataset.claimRequest});if(error)alert(error.message);await loadContributorDashboard();return;}
+  const r=e.target.closest('[data-release-claim]');if(r){r.disabled=true;const {error}=await supabase.rpc('release_house_request_claim',{p_claim_id:r.dataset.releaseClaim});if(error)alert(error.message);await loadContributorDashboard();return;}
+  const reconfirm=e.target.closest('[data-reconfirm-property]');if(reconfirm){if(!confirm('Confirm that this house is still available and you still have the owner/authorised representative permission? This renews the listing for 7 days.'))return;reconfirm.disabled=true;const {error}=await supabase.rpc('reconfirm_community_property',{p_property_id:reconfirm.dataset.reconfirmProperty,p_still_available:true,p_permission_confirmed:true});if(error){alert(error.message);reconfirm.disabled=false;return;}alert('Listing renewed for 7 days.');await loadContributorDashboard();return;}
+  const s=e.target.closest('[data-scroll]');if(s){document.getElementById(s.dataset.scroll)?.scrollIntoView({behavior:'smooth'});return;}
+  const p=e.target.closest('[data-open-property]');if(p){showModal('postModal');return;}
+  const accept=e.target.closest('[data-accept-intro]');
+  if(accept){accept.disabled=true;const {error}=await supabase.rpc('customer_accept_service_introduction',{p_lead_id:accept.dataset.acceptIntro});if(error){alert(error.message);accept.disabled=false;return;}await loadRenterDashboard();return;}
+  const contact=e.target.closest('[data-release-contact]');
+  if(contact){contact.disabled=true;const {data,error}=await supabase.rpc('customer_get_paid_introduction_contact',{p_payment_id:contact.dataset.releaseContact});const target=contact.parentElement.querySelector('.contact-release');if(error){alert(error.message);contact.disabled=false;return;}if(!data?.length){target.textContent='Contact details are not available until the payment is verified.';contact.disabled=false;return;}target.innerHTML='<div class="dashboard-alert"><strong>'+dashEscape(data[0].landlord_name)+'</strong><br>'+dashEscape(data[0].landlord_phone)+'</div>';contact.remove();return;}
+
+ });
+ $('dashboardContent').addEventListener('submit',async e=>{
+  if(e.target.id==='landlordApplicationForm'){
+   e.preventDefault();const form=e.target,fd=new FormData(form),btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Submitting…';
+   const {error}=await supabase.from('landlord_applications').insert({user_id:currentUser.id,full_name:String(fd.get('full_name')).trim(),phone:String(fd.get('phone')).trim(),county:String(fd.get('county')),areas:String(fd.get('areas')).trim(),relationship:String(fd.get('relationship')),permission_confirmed:fd.get('permission_confirmed')==='on',proof_notes:String(fd.get('proof_notes')||'').trim(),status:'pending'});
+   if(error){alert('Landlord applications are not yet enabled on the connected database. '+error.message);btn.disabled=false;btn.textContent='Submit landlord application';return;}await loadAccountDashboard();return;
+  }
+  if(e.target.id==='contributorApplicationForm'){
+   e.preventDefault();const form=e.target,fd=new FormData(form),counties=Array.from(form.elements.counties.selectedOptions).map(o=>o.value);
+   if(!counties.length){alert('Select at least one county.');return;}
+   const btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Submitting…';
+   const {error}=await supabase.from('contributor_applications').insert({user_id:currentUser.id,full_name:String(fd.get('full_name')).trim(),phone:String(fd.get('phone')).trim(),counties,areas:String(fd.get('areas')).trim(),experience:String(fd.get('experience')||'').trim(),status:'pending'});
+   if(error){alert(error.message);btn.disabled=false;btn.textContent='Submit application';return;}await loadAccountDashboard();
+  }
+  if(e.target.matches('[data-payment-reference]')){
+   e.preventDefault();const form=e.target,fd=new FormData(form),btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Submitting…';
+   const {error}=await supabase.rpc('customer_submit_service_payment_reference',{p_payment_id:form.dataset.paymentReference,p_provider:'M-Pesa',p_reference:String(fd.get('reference')).trim()});
+   if(error){alert(error.message);btn.disabled=false;btn.textContent='Submit payment reference';return;}await loadRenterDashboard();
+  }
+  if(e.target.id==='communityPropertyForm'){
+   e.preventDefault();const form=e.target,fd=new FormData(form),btn=form.querySelector('button[type="submit"]'),photos=Array.from(form.elements.photos.files||[]),video=form.elements.video.files?.[0]||null;
+   if(photos.length<5||photos.length>10){alert('Upload between 5 and 10 genuine house photos.');return;}
+   for(const file of photos){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5242880){alert('Each house photo must be JPG, PNG or WebP and no larger than 5 MB.');return;}}
+   if(video&&(!['video/mp4','video/quicktime','video/webm'].includes(video.type)||video.size>52428800)){alert('The optional walkthrough must be MP4, MOV or WebM and no larger than 50 MB.');return;}
+   if(fd.get('permission_confirmed')!=='on'){alert('Confirm owner/authorised representative permission before submitting.');return;}
+   btn.disabled=true;btn.textContent='Uploading secure property evidence…';const photoPaths=[];let videoPath=null;
+   try{
+    for(const file of photos){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=crypto.randomUUID()+'.'+ext;const up=await supabase.storage.from('property-media').upload(path,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;photoPaths.push(path);}
+    if(video){const ext=video.type==='video/quicktime'?'mov':video.type==='video/webm'?'webm':'mp4';videoPath=crypto.randomUUID()+'.'+ext;const up=await supabase.storage.from('property-video').upload(videoPath,video,{contentType:video.type,upsert:false});if(up.error)throw up.error;}
+    const amenities=String(fd.get('amenities')||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,20);
+    const {error}=await supabase.rpc('submit_community_property',{p_title:String(fd.get('title')).trim(),p_description:String(fd.get('description')||'').trim(),p_property_type:String(fd.get('property_type')),p_county:String(fd.get('county')),p_town:String(fd.get('town')).trim(),p_neighbourhood:String(fd.get('neighbourhood')||'').trim(),p_monthly_rent:Number(fd.get('monthly_rent')),p_bedrooms:Number(fd.get('bedrooms'))||0,p_bathrooms:Number(fd.get('bathrooms'))||0,p_amenities:amenities,p_available_from:String(fd.get('available_from')),p_photo_paths:photoPaths,p_video_path:videoPath,p_contact_name:String(fd.get('contact_name')).trim(),p_contact_phone:String(fd.get('contact_phone')).trim(),p_permission_method:String(fd.get('permission_method'))});
+    if(error)throw error;
+    alert('House submitted for KAA NAMI verification. It will appear in public search only after approval. If approved, it stays active for 7 days before you need to reconfirm it.');
+    form.reset();await loadContributorDashboard();
+   }catch(err){if(photoPaths.length)await supabase.storage.from('property-media').remove(photoPaths);if(videoPath)await supabase.storage.from('property-video').remove([videoPath]);alert(err.message||'Property submission failed. Please try again.');}
+   finally{btn.disabled=false;btn.textContent='Submit house for verification';}
+   return;
+  }
+  if(e.target.matches('[data-lead-form]')){
+   e.preventDefault();const form=e.target,fd=new FormData(form),btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Submitting…';
+   const {error}=await supabase.rpc('submit_house_lead',{
+    p_claim_id:form.dataset.leadForm,p_property_title:String(fd.get('property_title')).trim(),p_county:String(fd.get('county')),p_town:String(fd.get('town')).trim(),p_neighbourhood:String(fd.get('neighbourhood')||'').trim(),p_property_type:String(fd.get('property_type')),p_monthly_rent:Number(fd.get('monthly_rent')),p_landlord_name:String(fd.get('landlord_name')).trim(),p_landlord_phone:String(fd.get('landlord_phone')).trim(),p_permission_confirmed:fd.get('permission_confirmed')==='on',p_notes:String(fd.get('notes')||'').trim()
+   });
+   if(error){alert(error.message);btn.disabled=false;btn.textContent='Submit house lead';return;}await loadContributorDashboard();
+  }
+ });
+}
+
+async function updateAuthUI(){const {data}=await supabase.auth.getUser();currentUser=data.user||null;$('loginBtn').textContent=currentUser?'Account':'Log in';$('signupBtn').textContent=currentUser?'Log out':'Get started';$('signupBtn').onclick=async()=>{if(currentUser){await supabase.auth.signOut();currentUser=null;await updateAuthUI()}else openAuth('signup')};if(currentUser){await loadAccountDashboard()}else{$('accountDashboard').style.display='none';$('profiles').style.display='';showAdmin(false)}}
+supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY')openAuth('recovery');updateAuthUI()});updateAuthUI();
+function renderProperties(rows,hasFilters){const root=$('propertyCards');if(!rows.length){root.innerHTML=hasFilters?'<div class="empty"><strong>No homes match those filters yet.</strong><br>Try a higher budget, another area or a different house type. You can also send us a private house request.</div>':'<div class="empty"><strong>No approved homes yet.</strong><br>Check back soon or send us a private house request.</div>';return}root.innerHTML=rows.map(p=>{const photo=Array.isArray(p.photo_urls)&&p.photo_urls.length?p.photo_urls[0]:'';return `<article class="property"><div class="property-img ${photo?'':'photo-placeholder'}" ${photo?`style="background-image:linear-gradient(0deg,#102a4320,transparent),url('${escapeHtml(photo)}')"`:''}>${photo?'':`<span class="photo-note">Genuine property photo not yet supplied</span>`}<span class="tag">KAA NAMI listing</span></div><div class="property-body"><div class="price">${money(p.monthly_rent)} <small>/ month</small></div><h3>${escapeHtml(p.title)}</h3><div class="location">⌖ ${escapeHtml([p.neighbourhood,p.town,p.county].filter(Boolean).join(', '))}</div><div class="meta"><span>⌂ ${escapeHtml(p.property_type)}</span><span>${Number(p.bedrooms)||0} bed</span><span>${Number(p.bathrooms)||0} bath</span></div>${p.video_url?'<a class="small" href="'+escapeHtml(p.video_url)+'" target="_blank" rel="noopener">View walkthrough video</a>':''}</div></article>`}).join('')}
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const hiddenPublicPropertyId='6da3eb06-6fef-4a5f-8d81-8f870b5f21c6';
-async function loadProperties(){const root=$('propertyCards');root.innerHTML='<div class="empty">Loading approved homes…</div>';let q=supabase.from('properties').select('id,title,property_type,county,town,neighbourhood,monthly_rent,bedrooms,bathrooms,status,created_at,photo_urls').eq('status','approved').order('created_at',{ascending:false});const county=$('searchCounty').value,town=$('searchTown').value.trim(),budget=Number($('searchBudget').value),type=$('searchType').value;if(county)q=q.eq('county',county);if(town)q=q.ilike('town',`%${town}%`);if(budget>0)q=q.lte('monthly_rent',budget);if(type)q=q.eq('property_type',type);const {data,error}=await q;if(error){root.innerHTML='<div class="empty">Listings are temporarily unavailable. Please try again later.</div>';console.error(error);return}const approvedHomes=(data??[]).filter(property=>property.status==='approved'&&property.id!==hiddenPublicPropertyId);renderProperties(approvedHomes,Boolean(county||town||budget>0||type))}
+async function loadProperties(){const root=$('propertyCards');root.innerHTML='<div class="empty">Loading approved homes…</div>';let q=supabase.from('available_properties').select('id,title,property_type,county,town,neighbourhood,monthly_rent,bedrooms,bathrooms,status,created_at,photo_urls,video_path,expires_at,available_from,amenities,source_type').eq('status','approved').or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).order('created_at',{ascending:false});const county=$('searchCounty').value,town=$('searchTown').value.trim(),budget=Number($('searchBudget').value),type=$('searchType').value;if(county)q=q.eq('county',county);if(town)q=q.ilike('town',`%${town}%`);if(budget>0)q=q.lte('monthly_rent',budget);if(type)q=q.eq('property_type',type);const {data,error}=await q;if(error){root.innerHTML='<div class="empty">Listings are temporarily unavailable. Please try again later.</div>';console.error(error);return}const approvedHomes=(data??[]).filter(property=>property.status==='approved'&&property.id!==hiddenPublicPropertyId);for(const property of approvedHomes){const paths=Array.isArray(property.photo_urls)?property.photo_urls:[];property.photo_urls=(await Promise.all(paths.map(async path=>{if(/^https?:\/\//i.test(path))return path;const signed=await supabase.storage.from('property-media').createSignedUrl(path,900);return signed.error?'':signed.data.signedUrl;}))).filter(Boolean);if(property.video_path){const videoSigned=await supabase.storage.from('property-video').createSignedUrl(property.video_path,1800);property.video_url=videoSigned.error?'':videoSigned.data.signedUrl;}}renderProperties(approvedHomes,Boolean(county||town||budget>0||type))}
 $('searchBtn').onclick=()=>loadProperties();$('refreshBtn').onclick=()=>loadProperties();loadProperties();
 $('requestBtn').onclick=()=>{if(!currentUser){openAuth('login');return}showModal('requestModal')};
-$('requestForm').onsubmit=async e=>{e.preventDefault();if(!currentUser){notice('requestNotice','Please log in first.',true);return}const {error}=await supabase.from('house_requests').insert({customer_id:currentUser.id,preferred_location:$('reqLocation').value.trim(),budget:Number($('reqBudget').value),property_type:$('reqType').value,move_in_date:$('moveDate').value||null,requirements:$('requirements').value.trim()});if(error){notice('requestNotice',error.message,true);return}notice('requestNotice','Your request has been saved privately. NyumbaLink will follow up when the team workflow is active.');$('requestForm').reset()};
+$('requestForm').onsubmit=async e=>{e.preventDefault();if(!currentUser){notice('requestNotice','Please log in first.',true);return}const {error}=await supabase.from('house_requests').insert({customer_id:currentUser.id,preferred_location:$('reqLocation').value.trim(),budget:Number($('reqBudget').value),property_type:$('reqType').value,move_in_date:$('moveDate').value||null,requirements:$('requirements').value.trim()});if(error){notice('requestNotice',error.message,true);return}notice('requestNotice','Your request has been saved privately. KAA NAMI will follow up when the team workflow is active.');$('requestForm').reset()};
 $('postBtn').onclick=()=>{if(!currentUser){openAuth('login');return}showModal('postModal')};
-$('postForm').onsubmit=async e=>{e.preventDefault();if(!currentUser){notice('postNotice','Please log in first.',true);return}const files=Array.from($('propertyPhotos').files||[]);if(files.length>5){notice('postNotice','Please choose no more than 5 photos.',true);return}for(const f of files){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){notice('postNotice','Each photo must be JPG, PNG or WebP and no larger than 5 MB.',true);return}}const submit=$('postForm').querySelector('button[type="submit"],button:not([type])');if(submit){submit.disabled=true;submit.textContent='Submitting…'}try{const photoUrls=[];for(const file of files){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;const {error:uploadError}=await supabase.storage.from('property-media').upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;const {data:urlData}=supabase.storage.from('property-media').getPublicUrl(path);photoUrls.push(urlData.publicUrl)}const payload={submitted_by:currentUser.id,title:$('propTitle').value.trim(),description:$('description').value.trim(),property_type:$('propType').value,county:$('county').value,town:$('town').value.trim(),neighbourhood:$('neighbourhood').value.trim(),monthly_rent:Number($('rent').value),bedrooms:Number($('bedrooms').value)||0,bathrooms:Number($('bathrooms').value)||0,status:'pending',photo_urls:photoUrls};const {error}=await supabase.from('properties').insert(payload);if(error)throw error;notice('postNotice','Property submitted successfully for review. Photos uploaded. It will appear publicly only after approval.');$('postForm').reset();}catch(err){notice('postNotice',err.message||'Submission failed. Please try again.',true)}finally{if(submit){submit.disabled=false;submit.textContent='Submit for review'}}};
+$('postForm').onsubmit=async e=>{e.preventDefault();if(!currentUser){notice('postNotice','Please log in first.',true);return}const files=Array.from($('propertyPhotos').files||[]);if(files.length>5){notice('postNotice','Please choose no more than 5 photos.',true);return}for(const f of files){if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){notice('postNotice','Each photo must be JPG, PNG or WebP and no larger than 5 MB.',true);return}}const submit=$('postForm').querySelector('button[type="submit"],button:not([type])');if(submit){submit.disabled=true;submit.textContent='Submitting…'}const photoUrls=[];try{for(const file of files){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;const {error:uploadError}=await supabase.storage.from('property-media').upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;photoUrls.push(path)}const payload={submitted_by:currentUser.id,title:$('propTitle').value.trim(),description:$('description').value.trim(),property_type:$('propType').value,county:$('county').value,town:$('town').value.trim(),neighbourhood:$('neighbourhood').value.trim(),monthly_rent:Number($('rent').value),bedrooms:Number($('bedrooms').value)||0,bathrooms:Number($('bathrooms').value)||0,status:'pending',source_type:'owner',permission_confirmed:$('propertyPermission').checked,photo_urls:photoUrls};const {error}=await supabase.from('properties').insert(payload);if(error)throw error;notice('postNotice','Property submitted successfully for review. Photos uploaded. It will appear publicly only after approval.');$('postForm').reset();}catch(err){if(photoUrls.length)await supabase.storage.from('property-media').remove(photoUrls);notice('postNotice',err.message||'Submission failed. Please try again.',true)}finally{if(submit){submit.disabled=false;submit.textContent='Submit for review'}}};
 
 // Private admin dashboard: access is checked with the Supabase admin RPC and enforced again by RLS.
 let adminEnabled=false, adminView='properties';
@@ -397,41 +795,85 @@ async function checkAdminAccess(){
   if(!currentUser)return;
   const {data,error}=await supabase.rpc('is_admin');
   if(error){console.warn('Admin access check did not complete:',error.message);return;}
-  if(data===true){showAdmin(true);await loadAdminRecords();}
+  if(data===true){showAdmin(true);await Promise.all([loadAdminRecords(),refreshAdminNotificationBadges()]);}
+}
+
+const ADMIN_NOTICE_TABS={
+ properties:{id:'adminPropertiesTab',label:'Property reviews',table:'properties',filters:[['status','pending']]},
+ requests:{id:'adminRequestsTab',label:'Customer requests',table:'house_requests',filters:[['status','open']]},
+ contributors:{id:'adminContributorsTab',label:'Contributor applications',table:'contributor_applications',filters:[['status','pending']]},
+ leads:{id:'adminLeadsTab',label:'House leads',table:'house_leads',filters:[['status',['submitted','under_review']]]},
+ landlords:{id:'adminLandlordsTab',label:'Landlord applications',table:'landlord_applications',filters:[['status','pending']]},
+ payments:{id:'adminPaymentsTab',label:'Service payments',table:'tenant_service_payments',filters:[['payment_status','processing']]},
+ commissions:{id:'adminCommissionsTab',label:'Contributor commissions',table:'commissions',filters:[['payment_status',['pending','approved']]]}
+};
+function paintAdminNotice(tab,count,failed=false){
+ const cfg=ADMIN_NOTICE_TABS[tab];
+ const targets=[$(cfg.id),...document.querySelectorAll('[data-admin-jump="'+cfg.id+'"]')].filter(Boolean);
+ targets.forEach(target=>{
+  let badge=target.querySelector('.notification-badge');
+  if(!badge){badge=document.createElement('span');badge.className='notification-badge';badge.setAttribute('aria-label','Items needing attention');target.appendChild(badge);}
+  if(failed){badge.textContent='!';badge.title='Could not refresh this count';badge.hidden=false;}
+  else if(count>0){badge.textContent=count>99?'99+':String(count);badge.title=count+' item(s) need attention';badge.hidden=false;}
+  else{badge.textContent='';badge.hidden=true;badge.title='';}
+ });
+}
+async function refreshAdminNotificationBadges(){
+ if(!adminEnabled||!currentUser)return;
+ await Promise.all(Object.entries(ADMIN_NOTICE_TABS).map(async([key,cfg])=>{
+  let query=supabase.from(cfg.table).select('id',{count:'exact',head:true});
+  for(const [column,value] of cfg.filters)query=Array.isArray(value)?query.in(column,value):query.eq(column,value);
+  const {count,error}=await query;
+  paintAdminNotice(key,count||0,!!error);
+ }));
 }
 async function loadAdminRecords(){
-  if(!adminEnabled)return;
-  const box=$('adminContent');
-  box.innerHTML='<p class="hint">Loading secure admin records…</p>';
-  if(adminView==='properties'){
-    const {data,error}=await supabase.from('properties')
-      .select('id,title,description,property_type,county,town,neighbourhood,monthly_rent,status,created_at,photo_urls')
-      .order('created_at',{ascending:false}).limit(100);
-    if(error){box.innerHTML='<p class="admin-error">Could not load property submissions: '+adminEscape(error.message)+'</p>';return;}
-    if(!data?.length){box.innerHTML='<p class="hint">No property submissions yet.</p>';return;}
-    box.innerHTML=data.map(p=>`<article class="admin-item">
-      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>${adminEscape(p.title)}</strong><span class="admin-status ${adminEscape(p.status)}">${adminEscape(p.status)}</span></div>
-      <p class="hint">${adminEscape(p.property_type||'Rental')} · ${adminEscape(p.county||'')} · ${adminEscape(p.town||'')}${p.neighbourhood?' · '+adminEscape(p.neighbourhood):''}</p>
-      <p><strong>KSh ${adminMoney(p.monthly_rent)} / month</strong></p><p>${adminEscape(p.description||'No description supplied')}</p>
-      ${Array.isArray(p.photo_urls)&&p.photo_urls.length?`<p class="hint">${p.photo_urls.length} photo(s) uploaded</p><div style="display:flex;gap:8px;flex-wrap:wrap">${p.photo_urls.map(u=>`<a href="${adminEscape(u)}" target="_blank" rel="noopener">View photo</a>`).join('')}</div>`:''}
-      ${p.status==='pending'?`<div class="admin-actions"><button class="approve" data-admin-approve="${adminEscape(p.id)}">Approve</button><button class="reject" data-admin-reject="${adminEscape(p.id)}">Reject</button></div>`:''}
-    </article>`).join('');
-    box.querySelectorAll('[data-admin-approve]').forEach(b=>b.addEventListener('click',()=>updateAdminProperty(b.dataset.adminApprove,'approved')));
-    box.querySelectorAll('[data-admin-reject]').forEach(b=>b.addEventListener('click',()=>updateAdminProperty(b.dataset.adminReject,'rejected')));
-  }else{
-    const {data,error}=await supabase.from('house_requests')
-      .select('id,preferred_location,budget,property_type,move_in_date,requirements,status,created_at')
-      .order('created_at',{ascending:false}).limit(100);
-    if(error){box.innerHTML='<p class="admin-error">Could not load customer requests: '+adminEscape(error.message)+'</p>';return;}
-    if(!data?.length){box.innerHTML='<p class="hint">No customer house requests yet.</p>';return;}
-    box.innerHTML=data.map(r=>`<article class="admin-item">
-      <strong>${adminEscape(r.property_type||'House')} request · ${adminEscape(r.preferred_location||'')}</strong>
-      <p>Budget: <strong>KSh ${adminMoney(r.budget)} / month</strong></p>
-      <p>Move-in: ${adminEscape(r.move_in_date||'Not specified')} · Status: ${adminEscape(r.status||'open')}</p>
-      <p>${adminEscape(r.requirements||'No extra requirements')}</p>
-      <p class="hint">Request reference: ${adminEscape(r.id)}</p>
-    </article>`).join('');
-  }
+ if(!adminEnabled)return;
+ const box=$('adminContent');box.innerHTML='<p class="hint">Loading secure admin records…</p>';
+ if(adminView==='properties'){
+  const {data,error}=await supabase.from('properties').select('id,title,description,property_type,county,town,neighbourhood,monthly_rent,status,created_at,photo_urls,source_type,permission_confirmed,available_from,expires_at,reconfirmed_at,amenities,video_path,submitted_by').order('created_at',{ascending:true}).limit(100);
+  if(error){box.innerHTML='<p class="admin-error">Could not load property submissions: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No property submissions yet.</p>';return;}for(const property of data){const paths=Array.isArray(property.photo_urls)?property.photo_urls:[];property.photo_urls=(await Promise.all(paths.map(async path=>{if(/^https?:\/\//i.test(path))return path;const signed=await supabase.storage.from('property-media').createSignedUrl(path,900);return signed.error?'':signed.data.signedUrl;}))).filter(Boolean);if(property.video_path){const video=await supabase.storage.from('property-video').createSignedUrl(property.video_path,1800);property.video_url=video.error?'':video.data.signedUrl;}if(property.source_type==='community_scout'){const contact=await supabase.from('property_private_contacts').select('contact_name,contact_phone,permission_method').eq('property_id',property.id).maybeSingle();property.private_contact=contact.data;const dup=await supabase.from('properties').select('id,title,created_at,monthly_rent').eq('county',property.county).eq('town',property.town).eq('property_type',property.property_type).in('status',['pending','approved']).neq('id',property.id).limit(10);property.possible_duplicates=(dup.data||[]).filter(x=>Math.abs(Number(x.monthly_rent)-Number(property.monthly_rent))<=Math.max(500,Number(property.monthly_rent)*0.05));}}
+  box.innerHTML=data.map(p=>'<article class="admin-item"><strong>'+adminEscape(p.title)+'</strong><span class="admin-status">'+adminEscape(p.status)+'</span><p class="hint">'+adminEscape(p.source_type||'owner')+' · '+adminEscape(p.property_type||'Rental')+' · '+adminEscape(p.county||'')+' · '+adminEscape(p.town||'')+' · Submitted '+adminEscape(new Date(p.created_at).toLocaleString())+'</p><p><strong>KSh '+adminMoney(p.monthly_rent)+' / month</strong></p><p>'+adminEscape(p.description||'No description supplied')+'</p>'+(p.source_type==='community_scout'?'<p class="hint">Owner permission: '+(p.permission_confirmed?'Confirmed':'Not confirmed')+' · Available from: '+adminEscape(p.available_from||'Not supplied')+' · Expires: '+adminEscape(p.expires_at||'Not approved yet')+'</p>'+(p.private_contact?'<p class="hint">PRIVATE owner contact: '+adminEscape(p.private_contact.contact_name)+' · '+adminEscape(p.private_contact.contact_phone)+' · Permission: '+adminEscape(p.private_contact.permission_method)+'</p>':'<p class="admin-error">Missing private owner contact</p>')+(p.possible_duplicates?.length?'<p class="admin-error">Possible duplicate(s): '+p.possible_duplicates.map(d=>adminEscape(d.title)+' · '+adminEscape(new Date(d.created_at).toLocaleString())).join(' | ')+'</p>':''):'')+(Array.isArray(p.photo_urls)&&p.photo_urls.length?'<p class="hint">'+p.photo_urls.length+' photo(s) uploaded</p>'+p.photo_urls.map(u=>'<a href="'+adminEscape(u)+'" target="_blank" rel="noopener">View photo</a>').join(' '):'')+(p.video_url?'<p><a href="'+adminEscape(p.video_url)+'" target="_blank" rel="noopener">View walkthrough video</a></p>':'')+(p.status==='pending'?'<div class="admin-actions"><button class="approve" data-admin-approve="'+adminEscape(p.id)+'">Approve</button><button class="reject" data-admin-reject="'+adminEscape(p.id)+'">Reject</button></div>':'')+'</article>').join('');
+  box.querySelectorAll('[data-admin-approve]').forEach(b=>b.addEventListener('click',()=>updateAdminProperty(b.dataset.adminApprove,'approved')));
+  box.querySelectorAll('[data-admin-reject]').forEach(b=>b.addEventListener('click',()=>updateAdminProperty(b.dataset.adminReject,'rejected')));
+ }else if(adminView==='requests'){
+  const {data,error}=await supabase.from('house_requests').select('id,preferred_location,budget,property_type,move_in_date,requirements,status,created_at').order('created_at',{ascending:false}).limit(100);
+  if(error){box.innerHTML='<p class="admin-error">Could not load customer requests: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No customer house requests yet.</p>';return;}
+  box.innerHTML=data.map(r=>'<article class="admin-item"><strong>'+adminEscape(r.property_type||'House')+' request · '+adminEscape(r.preferred_location||'')+'</strong><p>Budget: <strong>KSh '+adminMoney(r.budget)+' / month</strong></p><p>Move-in: '+adminEscape(r.move_in_date||'Not specified')+' · Status: '+adminEscape(r.status||'open')+'</p><p>'+adminEscape(r.requirements||'No extra requirements')+'</p><p class="hint">Request reference: '+adminEscape(r.id)+'</p></article>').join('');
+ }else if(adminView==='contributors'){
+  const {data,error}=await supabase.from('contributor_applications').select('id,full_name,phone,counties,areas,experience,status,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
+  if(error){box.innerHTML='<p class="admin-error">Could not load contributor applications: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No pending contributor applications.</p>';return;}
+  box.innerHTML=data.map(a=>'<article class="admin-item"><strong>'+adminEscape(a.full_name)+'</strong><p>'+adminEscape(a.phone)+' · '+adminEscape((a.counties||[]).join(', '))+'</p><p>'+adminEscape(a.areas)+'</p><p>'+adminEscape(a.experience||'No experience notes')+'</p><button class="approve" data-review-contributor="'+adminEscape(a.id)+'" data-review-status="approved">Approve</button> <button class="reject" data-review-contributor="'+adminEscape(a.id)+'" data-review-status="rejected">Reject</button></article>').join('');
+  box.querySelectorAll('[data-review-contributor]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;const {error}=await supabase.rpc('admin_review_contributor_application',{p_application_id:b.dataset.reviewContributor,p_status:b.dataset.reviewStatus,p_admin_notes:null});if(error){alert(error.message);b.disabled=false;return;}await loadAdminRecords();}));
+ }else if(adminView==='leads'){
+  const {data,error}=await supabase.from('house_leads').select('id,property_title,county,town,neighbourhood,property_type,monthly_rent,landlord_name,landlord_phone,permission_confirmed,notes,status,created_at').in('status',['submitted','under_review','verified']).order('created_at',{ascending:true}).limit(100);
+  if(error){box.innerHTML='<p class="admin-error">Could not load house leads: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No house leads awaiting review or tenant decision.</p>';return;}
+  box.innerHTML=data.map(l=>'<article class="admin-item"><strong>'+adminEscape(l.property_title)+'</strong><span class="admin-status">'+adminEscape(l.status)+'</span><p>'+adminEscape(l.county)+' · '+adminEscape(l.town)+' · '+adminEscape(l.neighbourhood||'')+'</p><p>'+adminEscape(l.property_type)+' · KSh '+adminMoney(l.monthly_rent)+'/month</p><p>Landlord/contact: '+adminEscape(l.landlord_name)+' · '+adminEscape(l.landlord_phone)+'</p><p>Permission confirmed: '+(l.permission_confirmed?'Yes':'No')+'</p><p>'+adminEscape(l.notes||'No notes')+'</p>'+(l.status==='submitted'||l.status==='under_review'?'<button class="approve" data-review-lead="'+adminEscape(l.id)+'" data-review-status="verified">Verify property and landlord</button> <button class="reject" data-review-lead="'+adminEscape(l.id)+'" data-review-status="rejected">Reject lead</button>':l.status==='verified'?'<p class="dashboard-alert">Verified. The renter can now view non-private details and decide whether to proceed. No fee is due unless they accept.</p><button class="reject" data-review-lead="'+adminEscape(l.id)+'" data-review-status="rejected">Reject if availability changed</button>':'')+'</article>').join('');
+  box.querySelectorAll('[data-review-lead]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;const {error}=await supabase.rpc('admin_review_house_lead',{p_lead_id:b.dataset.reviewLead,p_status:b.dataset.reviewStatus,p_admin_notes:null});if(error){alert(error.message);b.disabled=false;return;}await loadAdminRecords();}));
+ }else if(adminView==='landlords'){
+  const {data,error}=await supabase.from('landlord_applications').select('id,full_name,phone,county,areas,relationship,proof_notes,status,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
+  if(error){box.innerHTML='<p class="admin-error">Landlord applications require the proposed backend update first: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No pending landlord applications.</p>';return;}
+  box.innerHTML=data.map(a=>'<article class="admin-item"><strong>'+adminEscape(a.full_name)+'</strong><p>'+adminEscape(a.phone)+' · '+adminEscape(a.county)+'</p><p>'+adminEscape(a.relationship)+' · '+adminEscape(a.areas)+'</p><p>'+adminEscape(a.proof_notes||'No supporting notes')+'</p><button class="approve" data-review-landlord="'+adminEscape(a.id)+'" data-review-status="approved">Approve landlord</button> <button class="reject" data-review-landlord="'+adminEscape(a.id)+'" data-review-status="rejected">Reject</button></article>').join('');
+  box.querySelectorAll('[data-review-landlord]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;const {error}=await supabase.rpc('admin_review_landlord_application',{p_application_id:b.dataset.reviewLandlord,p_status:b.dataset.reviewStatus,p_admin_notes:null});if(error){alert(error.message);b.disabled=false;return;}await loadAdminRecords();}));
+ }else if(adminView==='commissions'){
+  const {data,error}=await supabase.from('commissions').select('id,contributor_id,amount,payment_status,commission_rate,created_at,approved_at,paid_at,payout_reference,admin_notes,service_payment_id').order('created_at',{ascending:false}).limit(200);
+  if(error){box.innerHTML='<p class="admin-error">Could not load contributor commissions: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No contributor commissions have been generated yet. They appear after a verified tenant payment.</p>';return;}
+  box.innerHTML=data.map(c=>'<article class="admin-item"><strong>KSh '+adminMoney(c.amount)+' · '+adminEscape(c.payment_status)+'</strong><p>Contributor: '+adminEscape(c.contributor_id)+' · Rate: '+adminEscape(c.commission_rate)+'%</p><p class="hint">Created: '+adminEscape(new Date(c.created_at).toLocaleString())+' · Service payment: '+adminEscape(c.service_payment_id||'—')+'</p>'+(c.admin_notes?'<p>Admin note: '+adminEscape(c.admin_notes)+'</p>':'')+(c.payment_status==='pending'?'<form data-commission-review="'+adminEscape(c.id)+'" class="formgrid"><input name="notes" maxlength="500" placeholder="Optional admin note"><button class="btn primary small" type="submit" name="decision" value="approve">Approve commission</button><button class="btn outline small" type="submit" name="decision" value="reject">Reject commission</button></form>':c.payment_status==='approved'?'<form data-commission-paid="'+adminEscape(c.id)+'" class="formgrid"><input name="reference" required minlength="5" maxlength="120" placeholder="M-Pesa / bank payout reference"><button class="btn primary small" type="submit">Record payout as paid</button></form>':c.payment_status==='paid'?'<p class="admin-status">Paid '+adminEscape(c.paid_at?new Date(c.paid_at).toLocaleString():'')+' · Ref '+adminEscape(c.payout_reference||'')+'</p>':'')+'</article>').join('');
+  box.querySelectorAll('[data-commission-review]').forEach(form=>form.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(form),btn=e.submitter;btn.disabled=true;const {error}=await supabase.rpc('admin_review_contributor_commission',{p_commission_id:form.dataset.commissionReview,p_decision:btn.value,p_admin_notes:String(fd.get('notes')||'').trim()||null});if(error){alert(error.message);btn.disabled=false;return;}await loadAdminRecords();}));
+  box.querySelectorAll('[data-commission-paid]').forEach(form=>form.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(form),btn=form.querySelector('button');btn.disabled=true;const {error}=await supabase.rpc('admin_mark_contributor_commission_paid',{p_commission_id:form.dataset.commissionPaid,p_payout_reference:String(fd.get('reference')).trim()});if(error){alert(error.message);btn.disabled=false;return;}await loadAdminRecords();}));
+ }else if(adminView==='payments'){
+  const {data,error}=await supabase.from('tenant_service_payments').select('id,house_lead_id,fee_amount,currency,payment_status,payment_provider,provider_reference,accepted_at,created_at,verified_at').order('created_at',{ascending:false}).limit(100);
+  if(error){box.innerHTML='<p class="admin-error">Service-payment workflow requires the proposed backend update first: '+adminEscape(error.message)+'</p>';return;}
+  if(!data?.length){box.innerHTML='<p class="hint">No service payments yet.</p>';return;}
+  box.innerHTML=data.map(p=>'<article class="admin-item"><strong>KSh '+adminMoney(p.fee_amount)+' '+adminEscape(p.currency)+'</strong><p>Status: '+adminEscape(p.payment_status)+' · Accepted: '+(p.accepted_at?'Yes':'No')+'</p><p>Provider: '+adminEscape(p.payment_provider||'Not submitted')+' · Reference: '+adminEscape(p.provider_reference||'Not submitted')+'</p><p class="hint">Payment ID: '+adminEscape(p.id)+' · Lead ID: '+adminEscape(p.house_lead_id)+'</p>'+(p.payment_status==='processing'&&p.accepted_at?'<form data-verify-payment="'+adminEscape(p.id)+'" class="formgrid"><input name="provider" required value="'+adminEscape(p.payment_provider||'')+'" placeholder="Payment provider"><input name="reference" required value="'+adminEscape(p.provider_reference||'')+'" placeholder="Confirm transaction reference"><button class="btn primary small" type="submit">Verify payment</button></form>':p.verified_at?'<p class="admin-status">Verified</p>':'')+'</article>').join('');
+  box.querySelectorAll('[data-verify-payment]').forEach(form=>form.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(form),btn=form.querySelector('button');btn.disabled=true;const {error}=await supabase.rpc('admin_verify_tenant_service_payment',{p_payment_id:form.dataset.verifyPayment,p_provider:String(fd.get('provider')).trim(),p_reference:String(fd.get('reference')).trim()});if(error){alert(error.message);btn.disabled=false;return;}await loadAdminRecords();}));
+ }
 }
 async function updateAdminProperty(id,status){
   if(!adminEnabled||!currentUser)return;
@@ -443,9 +885,22 @@ async function updateAdminProperty(id,status){
   await loadAdminRecords();
   await loadProperties();
 }
-$('adminPropertiesTab').addEventListener('click',()=>{adminView='properties';$('adminPropertiesTab').classList.add('active');$('adminRequestsTab').classList.remove('active');loadAdminRecords();});
-$('adminRequestsTab').addEventListener('click',()=>{adminView='requests';$('adminRequestsTab').classList.add('active');$('adminPropertiesTab').classList.remove('active');loadAdminRecords();});
-$('adminRefresh').addEventListener('click',loadAdminRecords);
+function setAdminView(view){
+ adminView=view;
+ const map={properties:'adminPropertiesTab',requests:'adminRequestsTab',contributors:'adminContributorsTab',leads:'adminLeadsTab',landlords:'adminLandlordsTab',payments:'adminPaymentsTab',commissions:'adminCommissionsTab'};
+ Object.entries(map).forEach(([key,id])=>$(id).classList.toggle('active',key===view));
+ loadAdminRecords();
+}
+$('adminPropertiesTab').addEventListener('click',()=>setAdminView('properties'));
+$('adminRequestsTab').addEventListener('click',()=>setAdminView('requests'));
+$('adminContributorsTab').addEventListener('click',()=>setAdminView('contributors'));
+$('adminLeadsTab').addEventListener('click',()=>setAdminView('leads'));
+$('adminLandlordsTab').addEventListener('click',()=>setAdminView('landlords'));
+$('adminPaymentsTab').addEventListener('click',()=>setAdminView('payments'));
+$('adminCommissionsTab').addEventListener('click',()=>setAdminView('commissions'));
+$('adminRefresh').addEventListener('click',async()=>{await loadAdminRecords();await refreshAdminNotificationBadges();});
+// Keep attention badges visible before a section is opened; refresh every 45 seconds while signed in.
+setInterval(()=>{if(adminEnabled)refreshAdminNotificationBadges();},45000);
 
 // Re-check permissions after login, logout, and page refresh.
 const originalUpdateAuthUI=updateAuthUI;
@@ -454,5 +909,5 @@ await updateAuthUI();
 </script>
 
 <p class="hint" id="searchBudgetHint">Shows homes at or below your monthly limit.</p>
-<script async="" src="https://bespoke-pastelito-5c2898.netlify.app/.netlify/scripts/ar" data-netlify-deploy-id="6b08be7ba2aecf78dec41e44" data-netlify-site-id="ae797def-a65c-4a91-8e48-49d1225eacbf" data-agent-runner-id="6b08b25bd098463634cfb70c"></script>
+<!-- KAA NAMI integration preview refresh: contributor apply entrypoint -->
 </body></html>
