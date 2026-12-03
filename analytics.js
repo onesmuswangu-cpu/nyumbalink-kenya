@@ -1,0 +1,92 @@
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://kpprdsdurtsvdcwrlesi.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_81_v0z8LAY0Gw3w6glfiZQ_eyiQeemk';
+const CONSENT_KEY = 'kaanami_analytics_consent_v1';
+const SESSION_KEY = 'kaanami_analytics_session_v1';
+
+function addMeta(name, content) {
+  let node = document.querySelector('meta[name="'+name+'"]');
+  if (!node) { node = document.createElement('meta'); node.name = name; document.head.appendChild(node); }
+  node.content = content;
+}
+
+const isPreview = location.hostname.endsWith('.pages.dev') || location.hostname === 'localhost';
+if (isPreview) {
+  addMeta('robots', 'noindex,nofollow');
+} else {
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
+  canonical.href = location.origin + location.pathname;
+  let ogUrl = document.querySelector('meta[property="og:url"]');
+  if (!ogUrl) { ogUrl = document.createElement('meta'); ogUrl.setAttribute('property','og:url'); document.head.appendChild(ogUrl); }
+  ogUrl.content = canonical.href;
+}
+
+if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) {
+  // Respect browser-level privacy signals and do not show an analytics prompt.
+} else {
+  const existing = (() => { try { return localStorage.getItem(CONSENT_KEY); } catch { return null; } })();
+  if (existing === 'yes') startTracking();
+  else if (existing !== 'no') showConsent();
+}
+
+function showConsent() {
+  if (!document.body || document.getElementById('kaanamiAnalyticsConsent')) return;
+  const panel = document.createElement('section');
+  panel.id = 'kaanamiAnalyticsConsent';
+  panel.setAttribute('aria-label','Anonymous analytics choice');
+  panel.style.cssText = 'position:fixed;z-index:9999;left:14px;right:14px;bottom:14px;max-width:620px;margin:auto;background:#102a43;color:#fff;padding:16px;border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.25);font:14px/1.5 system-ui,sans-serif';
+  panel.innerHTML = '<strong style="display:block;font-size:15px;margin-bottom:5px">Help us improve KAA NAMI</strong><p style="margin:0 0 12px;color:#dbe8f4">May we count anonymous page views? We do not store your IP address or personal contact details.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-choice="yes" style="border:0;border-radius:9px;padding:10px 13px;background:#a3e635;color:#18320b;font-weight:800">Allow anonymous analytics</button><button type="button" data-choice="no" style="border:1px solid #8ca3b5;border-radius:9px;padding:10px 13px;background:transparent;color:#fff;font-weight:700">Not now</button></div>';
+  document.body.appendChild(panel);
+  panel.addEventListener('click', event => {
+    const choice = event.target.closest('[data-choice]')?.dataset.choice;
+    if (!choice) return;
+    try { localStorage.setItem(CONSENT_KEY, choice); } catch {}
+    panel.remove();
+    if (choice === 'yes') startTracking();
+  });
+}
+
+function sessionId() {
+  try {
+    let id = sessionStorage.getItem(SESSION_KEY);
+    if (!id) {
+      id = crypto.randomUUID();
+      sessionStorage.setItem(SESSION_KEY, id);
+    }
+    return id;
+  } catch {
+    return crypto.randomUUID();
+  }
+}
+
+function referralSource() {
+  if (!document.referrer) return 'direct';
+  try {
+    const host = new URL(document.referrer).hostname.toLowerCase();
+    if (host === location.hostname) return 'internal';
+    return host.replace(/^www\./,'').slice(0,100) || 'referral';
+  } catch { return 'referral'; }
+}
+
+async function startTracking() {
+  try {
+    const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    await db.rpc('track_site_view', {
+      p_session_id: sessionId(),
+      p_page_path: location.pathname.slice(0,300) || '/',
+      p_source: referralSource()
+    });
+  } catch {
+    // Analytics is optional and must never block the website.
+  }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showIfNeeded, {once:true});
+function showIfNeeded() {
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
+  try {
+    if (!localStorage.getItem(CONSENT_KEY) && !document.getElementById('kaanamiAnalyticsConsent')) showConsent();
+  } catch { showConsent(); }
+}
