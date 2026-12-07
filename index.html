@@ -797,10 +797,13 @@ function openAdminRequestDetails(request){
   ['Maximum monthly budget','KSh '+adminMoney(request.budget)],
   ['Move-in date',request.move_in_date||'Not specified'],
   ['Status',request.status||'open'],
+  ['Admin verification',request.admin_confirmed?'Confirmed for contributor workflow':'Awaiting admin confirmation'],
   ['Submitted',request.created_at?new Date(request.created_at).toLocaleString():'Not available'],
   ['Other requirements',request.requirements||'None supplied']
  ];
- details.innerHTML=rows.map(([label,value])=>'<div class="field"><strong>'+adminEscape(label)+'</strong><p>'+adminEscape(value)+'</p></div>').join('')+'<p class="hint">Request reference: '+adminEscape(request.id)+'</p><p class="hint">Renter contact details are not displayed here. Assignment and status controls will be added only after secure admin backend actions are available.</p>';
+ details.innerHTML=rows.map(([label,value])=>'<div class="field"><strong>'+adminEscape(label)+'</strong><p>'+adminEscape(value)+'</p></div>').join('')+'<p class="hint">Request reference: '+adminEscape(request.id)+'</p><p class="hint">Renter contact details are not displayed here. Confirming makes this request available to approved contributors; it does not assign anyone.</p>'+(request.status==='open'&&!request.admin_confirmed?'<div class="admin-actions"><button class="approve" type="button" data-confirm-house-request="'+adminEscape(request.id)+'">Confirm request</button></div>':request.admin_confirmed?'<div class="dashboard-alert">This request is confirmed and available to approved contributors.</div>':'');
+ const confirmButton=details.querySelector('[data-confirm-house-request]');
+ if(confirmButton)confirmButton.addEventListener('click',async()=>{confirmButton.disabled=true;confirmButton.textContent='Confirming…';const {error}=await supabase.rpc('admin_confirm_house_request',{p_house_request_id:request.id});if(error){alert('Could not confirm this request: '+error.message);confirmButton.disabled=false;confirmButton.textContent='Confirm request';return;}request.admin_confirmed=true;request.admin_confirmed_at=new Date().toISOString();openAdminRequestDetails(request);await loadAdminRecords();await refreshAdminNotificationBadges();});
  showModal('adminRequestModal');
 }
 function showAdmin(enabled){
@@ -818,7 +821,7 @@ async function checkAdminAccess(){
 
 const ADMIN_NOTICE_TABS={
  properties:{id:'adminPropertiesTab',label:'Property reviews',table:'properties',filters:[['status','pending']]},
- requests:{id:'adminRequestsTab',label:'Customer requests',table:'house_requests',filters:[['status','open']]},
+ requests:{id:'adminRequestsTab',label:'Customer requests',table:'house_requests',filters:[['status','open'],['admin_confirmed',false]]},
  contributors:{id:'adminContributorsTab',label:'Contributor applications',table:'contributor_applications',filters:[['status','pending']]},
  leads:{id:'adminLeadsTab',label:'House leads',table:'house_leads',filters:[['status',['submitted','under_review']]]},
  landlords:{id:'adminLandlordsTab',label:'Landlord applications',table:'landlord_applications',filters:[['status','pending']]},
@@ -856,10 +859,10 @@ async function loadAdminRecords(){
   box.querySelectorAll('[data-admin-approve]').forEach(b=>b.addEventListener('click',()=>updateAdminProperty(b.dataset.adminApprove,'approved')));
   box.querySelectorAll('[data-admin-reject]').forEach(b=>b.addEventListener('click',()=>updateAdminProperty(b.dataset.adminReject,'rejected')));
  }else if(adminView==='requests'){
-  const {data,error}=await supabase.from('house_requests').select('id,preferred_location,budget,property_type,move_in_date,requirements,status,created_at').order('created_at',{ascending:false}).limit(100);
+  const {data,error}=await supabase.from('house_requests').select('id,preferred_location,budget,property_type,move_in_date,requirements,status,admin_confirmed,admin_confirmed_at,created_at').order('created_at',{ascending:false}).limit(100);
   if(error){box.innerHTML='<p class="admin-error">Could not load customer requests: '+adminEscape(error.message)+'</p>';return;}
   if(!data?.length){box.innerHTML='<p class="hint">No customer house requests yet.</p>';return;}
-  box.innerHTML=data.map(r=>'<article class="admin-item admin-request-card" tabindex="0" role="button" aria-label="Open '+adminEscape(r.property_type||'House')+' request in '+adminEscape(r.preferred_location||'')+'" data-admin-request="'+adminEscape(r.id)+'"><strong>'+adminEscape(r.property_type||'House')+' request · '+adminEscape(r.preferred_location||'')+'</strong><p>Budget: <strong>KSh '+adminMoney(r.budget)+' / month</strong></p><p>Move-in: '+adminEscape(r.move_in_date||'Not specified')+' · Status: '+adminEscape(r.status||'open')+'</p><p>'+adminEscape(r.requirements||'No extra requirements')+'</p><p class="hint">Tap to view full request details · Ref: '+adminEscape(r.id)+'</p></article>').join('');
+  box.innerHTML=data.map(r=>'<article class="admin-item admin-request-card" tabindex="0" role="button" aria-label="Open '+adminEscape(r.property_type||'House')+' request in '+adminEscape(r.preferred_location||'')+'" data-admin-request="'+adminEscape(r.id)+'"><strong>'+adminEscape(r.property_type||'House')+' request · '+adminEscape(r.preferred_location||'')+'</strong><p>Budget: <strong>KSh '+adminMoney(r.budget)+' / month</strong></p><p>Move-in: '+adminEscape(r.move_in_date||'Not specified')+' · Status: '+adminEscape(r.status||'open')+'</p><p>Admin check: <span class="admin-status '+(r.admin_confirmed?'approved':'pending')+'">'+(r.admin_confirmed?'Confirmed':'Awaiting confirmation')+'</span></p><p>'+adminEscape(r.requirements||'No extra requirements')+'</p><p class="hint">Tap to view full request details · Ref: '+adminEscape(r.id)+'</p></article>').join('');
   box.querySelectorAll('[data-admin-request]').forEach(card=>{
    const open=()=>{const request=data.find(r=>r.id===card.dataset.adminRequest);if(request)openAdminRequestDetails(request);};
    card.addEventListener('click',open);
